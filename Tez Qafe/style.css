@@ -1,0 +1,68 @@
+:root {
+  --brand-red: #D62828;
+  --brand-red-hover: #b81d1d;
+  --brand-yellow: #FFC300;
+  --brand-green: #3A7D44;
+  --brand-cream: #FFF8EC;
+  --brand-white: #FFFFFF;
+  --brand-brown: #5C3A21;
+  --brand-text: #1F1F1F;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--brand-text);
+  background-color: var(--brand-cream);
+}
+
+/* Custom Scrollbar for smooth menu navigation */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ebd9;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4c8ad;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-brown);
+}
+
+/* Food image card animation */
+.food-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(92, 58, 33, 0.15);
+}
+
+.badge-yellow {
+  background-color: #FFF9E6;
+  color: #B38600;
+  border: 1px solid #FFE680;
+}
+.badge-green {
+  background-color: #EBF5ED;
+  color: var(--brand-green);
+  border: 1px solid #B8E0BF;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

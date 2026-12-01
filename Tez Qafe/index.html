@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz" class="h-full bg-[#FFF8EC]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tezqafe.demo - Zamonaviy Qahxona va Restoran POS Tizimi</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="h-full flex flex-col antialiased selection:bg-[#FFC300] selection:text-[#5C3A21]">
+
+  <header class="bg-[#FFFFFF] border-b border-[#E8DFC8] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        
+        <!-- Logo & Brand -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="resetView()">
+          <div class="w-10 h-10 rounded-xl bg-[#D62828] flex items-center justify-center text-white font-black text-xl shadow-md shadow-red-200">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-[#5C3A21]">tezqafe<span class="text-[#D62828]">.demo</span></span>
+            <span class="hidden sm:block text-[10px] font-semibold tracking-wider text-[#3A7D44] uppercase">Professional POS & Order Hub</span>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-md hidden md:block">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="search-input" oninput="handleSearch(this.value)" 
+              placeholder="Taom nomi yoki ingredient bo'yicha qidirish..." 
+              class="w-full pl-10 pr-4 py-2 bg-[#FFF8EC] border border-[#E2D8C0] rounded-xl text-sm focus:outline-none focus:border-[#D62828] focus:ring-2 focus:ring-red-100 transition-all">
+          </div>
+        </div>
+
+        <!-- Quick Info & User Controls -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          
+          <!-- Hall Status Toggle -->
+          <button onclick="toggleFloorMapModal()" class="flex items-center gap-2 px-3 py-2 bg-[#FFF8EC] border border-[#E2D8C0] hover:bg-[#FCEFD5] rounded-xl text-xs sm:text-sm font-semibold text-[#5C3A21] transition-all">
+            <i class="fa-solid fa-chair text-[#3A7D44]"></i>
+            <span id="active-table-label" class="hidden sm:inline">Stol: <strong class="text-[#D62828]">04</strong></span>
+            <span class="sm:hidden">Stollar</span>
+          </button>
+
+          <!-- Notification / Orders Badge -->
+          <button onclick="scrollToCartOnMobile()" class="relative p-2.5 bg-[#FFF8EC] border border-[#E2D8C0] hover:bg-[#FCEFD5] rounded-xl text-[#5C3A21] transition-all">
+            <i class="fa-solid fa-basket-shopping text-base"></i>
+            <span id="cart-badge-count" class="absolute -top-1.5 -right-1.5 bg-[#D62828] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+          </button>
+
+          <!-- Staff Profile -->
+          <div class="flex items-center gap-2 pl-2 border-l border-gray-200">
+            <div class="w-9 h-9 rounded-full bg-[#FFC300] text-[#5C3A21] font-bold flex items-center justify-center text-sm shadow-inner">
+              AK
+            </div>
+            <div class="hidden lg:block text-left">
+              <p class="text-xs font-bold text-[#1F1F1F] leading-tight">Azizbek K.</p>
+              <p class="text-[10px] text-gray-500">Kassir / Operator</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col lg:flex-row gap-6">
+
+    <section class="flex-1 flex flex-col gap-5 min-w-0">
+
+      <!-- Hero Banner / Quick Announcements -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#5C3A21] via-[#7A4E2C] to-[#5C3A21] text-white p-5 sm:p-6 shadow-md">
+        <div class="relative z-10 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#FFC300] text-[#5C3A21] text-xs font-extrabold mb-2">
+            <i class="fa-solid fa-fire"></i> Bugungi Maxsus Taklif -15%
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#FFF8EC] leading-snug">
+            Toshkent Special Somsa & Shashlik Seti
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-100 mt-1 mb-4 opacity-90">
+            Issiq, tabiiy masalliqlardan va tandirda tayyorlangan sarxil taomlar.
+          </p>
+          <button onclick="addSpecialOfferToCart()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D62828] hover:bg-[#b81d1d] text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-900/40 transition-all active:scale-95">
+            <i class="fa-solid fa-plus"></i> Buyurtmaga Qo'shish (115 000 UZS)
+          </button>
+        </div>
+        <!-- Decorative SVG graphic -->
+        <div class="absolute -right-6 -bottom-10 opacity-20 pointer-events-none">
+          <i class="fa-solid fa-drumstick-bite text-9xl text-amber-200"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center justify-between gap-2 border-b border-[#E2D8C0] pb-3 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2" id="category-pills">
+          <!-- Dynamically populated categories -->
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar (Visible on mobile screens) -->
+      <div class="md:hidden">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input type="text" oninput="handleSearch(this.value)" 
+            placeholder="Taomlarni qidirish..." 
+            class="w-full pl-10 pr-4 py-2 bg-white border border-[#E2D8C0] rounded-xl text-sm focus:outline-none focus:border-[#D62828]">
+        </div>
+      </div>
+
+      <!-- Food Catalog Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="food-catalog-grid">
+        <!-- Dynamically rendered food item cards -->
+      </div>
+
+    </section>
+
+    <aside id="cart-sidebar" class="w-full lg:w-[380px] xl:w-[420px] bg-white rounded-2xl border border-[#E2D8C0] p-4 sm:p-5 flex flex-col shadow-sm h-fit sticky top-20">
+      
+      <!-- Cart Header & Active Table Status -->
+      <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#5C3A21] flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-[#D62828]"></i> Joriy Buyurtma
+          </h2>
+          <p class="text-xs text-gray-500" id="order-id-label">Buyurtma ID: #TQ-8092</p>
+        </div>
+        <div class="text-right">
+          <button onclick="toggleFloorMapModal()" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFF8EC] hover:bg-[#FCEFD5] border border-[#E2D8C0] rounded-lg text-xs font-bold text-[#3A7D44] transition-all">
+            <i class="fa-solid fa-utensils text-[10px]"></i>
+            <span id="sidebar-table-name">Stol 04</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div class="my-4 max-h-[320px] overflow-y-auto pr-1 flex flex-col gap-3" id="cart-items-container">
+        <!-- Cart items rendered here dynamically -->
+      </div>
+
+      <!-- Empty Cart Placeholder State -->
+      <div id="cart-empty-state" class="py-12 flex flex-col items-center justify-center text-center text-gray-400">
+        <div class="w-16 h-16 rounded-full bg-[#FFF8EC] flex items-center justify-center text-2xl text-[#5C3A21]/40 mb-3">
+          <i class="fa-solid fa-cart-flatbed"></i>
+        </div>
+        <p class="text-sm font-semibold text-gray-600">Savat hozircha bo'sh</p>
+        <p class="text-xs text-gray-400 mt-1 max-w-[200px]">Menyudan taomlarni tanlang va qo'shish tugmasini bosing</p>
+      </div>
+
+      <!-- Order Calculations & Payment Settings -->
+      <div class="pt-4 border-t border-gray-100 space-y-3">
+
+        <!-- Price Details Breakdown -->
+        <div class="space-y-1.5 text-xs text-gray-600">
+          <div class="flex justify-between">
+            <span>Taomlar summasi:</span>
+            <span class="font-semibold text-[#1F1F1F]" id="cart-subtotal">0 UZS</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Xizmat haqi (10%):</span>
+            <span class="font-semibold text-[#1F1F1F]" id="cart-service-fee">0 UZS</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-[#5C3A21] pt-2 border-t border-dashed border-gray-200">
+            <span>Yakuniy To'lov:</span>
+            <span class="text-[#D62828] text-base" id="cart-total-price">0 UZS</span>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div>
+          <label class="block text-xs font-bold text-[#5C3A21] mb-1.5">To'lov Usuli:</label>
+          <div class="grid grid-cols-4 gap-1.5" id="payment-methods">
+            <button onclick="setPaymentMethod('cash')" id="pay-cash" class="pay-btn active py-2 px-1 rounded-xl border text-center text-xs font-bold transition-all border-[#D62828] bg-red-50 text-[#D62828]">
+              <i class="fa-solid fa-money-bill-wave block text-sm mb-0.5"></i> Naqd
+            </button>
+            <button onclick="setPaymentMethod('card')" id="pay-card" class="pay-btn py-2 px-1 rounded-xl border text-center text-xs font-bold transition-all border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100">
+              <i class="fa-solid fa-credit-card block text-sm mb-0.5"></i> Karta
+            </button>
+            <button onclick="setPaymentMethod('click')" id="pay-click" class="pay-btn py-2 px-1 rounded-xl border text-center text-xs font-bold transition-all border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100">
+              <i class="fa-solid fa-mobile-screen block text-sm mb-0.5"></i> Click
+            </button>
+            <button onclick="setPaymentMethod('payme')" id="pay-payme" class="pay-btn py-2 px-1 rounded-xl border text-center text-xs font-bold transition-all border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100">
+              <i class="fa-solid fa-qrcode block text-sm mb-0.5"></i> Payme
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Action CTA Button -->
+        <button id="checkout-btn" onclick="processCheckout()" disabled class="w-full py-3.5 px-4 bg-[#D62828] hover:bg-[#b81d1d] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-extrabold text-sm rounded-xl shadow-md shadow-red-200 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-circle-check"></i> Buyurtmani Tasdiqlash va Chek Chiqarish
+        </button>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <div id="floormap-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-2xl rounded-2xl p-6 shadow-2xl border border-[#E2D8C0] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#5C3A21] flex items-center gap-2">
+            <i class="fa-solid fa-couch text-[#3A7D44]"></i> Qahxona Zali va Stollar Xaritasi
+          </h3>
+          <p class="text-xs text-gray-500">Kerakli stolni tanlang yoki uning holatini o'zgartiring</p>
+        </div>
+        <button onclick="toggleFloorMapModal()" class="text-gray-400 hover:text-gray-600 p-2 rounded-lg">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex items-center gap-4 my-4 text-xs font-medium">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-full bg-[#3A7D44]"></span> Bo'sh
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-full bg-[#D62828]"></span> Band (Buyurtma mavjud)
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-full bg-[#FFC300]"></span> Band qilingan (Bron)
+        </div>
+      </div>
+
+      <!-- Table Map Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 my-2" id="tables-grid">
+        <!-- Tables dynamic generation -->
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="toggleFloorMapModal()" class="px-5 py-2 bg-[#5C3A21] hover:bg-[#472d1a] text-white font-bold text-xs rounded-xl transition-all">
+          Yopish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="receipt-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-gray-200">
+      
+      <!-- Printable Receipt Visual Card -->
+      <div id="printable-receipt" class="bg-[#FFFDF9] border border-dashed border-gray-300 p-4 rounded-xl text-center font-mono text-xs text-gray-800">
+        <div class="text-center pb-3 border-b border-dashed border-gray-300">
+          <h2 class="text-base font-extrabold font-sans text-[#5C3A21]">tezqafe.demo</h2>
+          <p class="text-[10px] text-gray-500 font-sans">Professional Qahxona & Restoran POS</p>
+          <p class="text-[10px] text-gray-500 mt-1">Tel: +998 71 200 00 00</p>
+          <p class="text-[10px] text-gray-500" id="receipt-date-time">2026-10-09 16:30</p>
+        </div>
+
+        <div class="py-2 text-left border-b border-dashed border-gray-300 space-y-1">
+          <div class="flex justify-between font-bold">
+            <span id="receipt-table-no">Stol: #04</span>
+            <span id="receipt-order-no">Chek: #TQ-8092</span>
+          </div>
+          <div class="text-[10px] text-gray-500">Xizmatchi: Azizbek K.</div>
+        </div>
+
+        <!-- Receipt Line Items -->
+        <div class="py-3 text-left space-y-2 border-b border-dashed border-gray-300" id="receipt-items-list">
+          <!-- Item rows inserted dynamically -->
+        </div>
+
+        <!-- Totals -->
+        <div class="py-2 text-left space-y-1 font-sans">
+          <div class="flex justify-between text-xs">
+            <span>Mahsulotlar:</span>
+            <span id="receipt-subtotal-val">0 UZS</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span>Xizmat haqi (10%):</span>
+            <span id="receipt-service-val">0 UZS</span>
+          </div>
+          <div class="flex justify-between text-sm font-black text-[#D62828] pt-1">
+            <span>JAMI TO'LANDI:</span>
+            <span id="receipt-total-val">0 UZS</span>
+          </div>
+          <div class="flex justify-between text-[10px] text-gray-500 pt-1">
+            <span>To'lov turi:</span>
+            <span id="receipt-payment-type" class="font-bold uppercase">NAQD</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-dashed border-gray-300 text-center font-sans text-[11px] text-gray-500">
+          <p class="font-bold text-[#3A7D44]">Tashrifingiz uchun rahmat!</p>
+          <p class="text-[9px] mt-0.5">Yoqimli ishtaha tilaymiz 😊</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-5 flex gap-3">
+        <button onclick="window.print()" class="flex-1 py-2.5 bg-[#3A7D44] hover:bg-[#2e6336] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow">
+          <i class="fa-solid fa-print"></i> Chop Etish
+        </button>
+        <button onclick="closeReceiptModal()" class="py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl">
+          Yopish
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-[#E2D8C0] py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center sm:flex sm:justify-between sm:items-center text-xs text-gray-500">
+      <p>&copy; 2026 <strong class="text-[#5C3A21]">tezqafe.demo</strong> - Barcha huquqlar himoyalangan. Oziq-ovqat biznesi uchun mukammal brending va POS yechim.</p>
+      <div class="mt-2 sm:mt-0 flex justify-center gap-4 text-[#5C3A21]">
+        <span class="hover:text-[#D62828] cursor-pointer"><i class="fa-solid fa-headset"></i> Qo'llab-quvvatlash</span>
+        <span class="hover:text-[#D62828] cursor-pointer"><i class="fa-solid fa-shield-halved"></i> Xavfsizlik</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
