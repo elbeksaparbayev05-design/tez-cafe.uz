@@ -53,12 +53,12 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' 
   if (!isOpen) return null;
   return (
     <div
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className={`bg-white dark:bg-[#1E1E1E] w-full ${maxWidth} rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 max-h-[90vh] overflow-y-auto`}>
+      <div className={`bg-white dark:bg-[#1E1E1E] w-full ${maxWidth} rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 max-h-[92vh] overflow-y-auto`}>
         {title && (
-          <div className="flex justify-between items-center p-6 pb-4 border-b border-gray-100 dark:border-gray-800">
+          <div className="flex justify-between items-center p-4 sm:p-6 pb-3 sm:pb-4 border-b border-gray-100 dark:border-gray-800">
             <h3 className="text-base font-black font-display text-[#5C3A21] dark:text-amber-200">{title}</h3>
             <button
               onClick={onClose}
@@ -97,16 +97,16 @@ export function ConfirmDialog({
   if (!isOpen) return null;
   return (
     <div
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-3 sm:p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onCancel(); }}
     >
-      <div className="bg-white dark:bg-[#1E1E1E] w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-800 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/40 mx-auto flex items-center justify-center mb-4">
+      <div className="bg-white dark:bg-[#1E1E1E] w-full max-w-sm rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-gray-200 dark:border-gray-800 text-center">
+        <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/40 mx-auto flex items-center justify-center mb-3 sm:mb-4">
           <AlertTriangle className="w-6 h-6 text-[#D62828]" />
         </div>
-        <h4 className="text-base font-black text-[#5C3A21] dark:text-amber-200 mb-2">{title}</h4>
-        <p className="text-xs text-gray-600 dark:text-gray-300 mb-6">{message}</p>
-        <div className="flex justify-center gap-3">
+        <h4 className="text-base font-black text-[#5C3A21] dark:text-amber-200 mb-1.5 sm:mb-2">{title}</h4>
+        <p className="text-xs text-gray-600 dark:text-gray-300 mb-5 sm:mb-6 leading-relaxed">{message}</p>
+        <div className="flex justify-center gap-2.5 sm:gap-3">
           <button
             onClick={onCancel}
             className="px-5 py-2.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold text-xs rounded-xl hover:bg-gray-300 transition-all"

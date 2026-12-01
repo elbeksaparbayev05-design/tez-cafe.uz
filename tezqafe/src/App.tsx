@@ -5,6 +5,8 @@ import { AuthPage } from './features/auth/AuthPage';
 import { CustomerPOSPage } from './features/products/CustomerPOSPage';
 import { ProfilePage } from './features/profile/ProfilePage';
 import { FavoritesPage } from './features/profile/FavoritesPage';
+import { ProductManagementSection } from './features/products/ProductManagementSection';
+import { SellerReportsDashboard } from './features/reports/SellerReportsDashboard';
 import { formatMoney } from './utils/helpers';
 import { Clock, Calendar } from 'lucide-react';
 
@@ -15,8 +17,6 @@ function MainAppContent() {
     toast,
     orders,
     updateOrderStatus,
-    products,
-    deleteProduct,
   } = useApp();
 
   // Helper function to format date from ISO string or date string
@@ -166,96 +166,10 @@ function MainAppContent() {
       )}
 
       {/* Product Management / Catalog CRUD */}
-      {activeTab === 'catalog' && (
-        <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#E2D8C0] dark:border-gray-800 p-6 shadow-sm transition-colors">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b border-[#E2D8C0] dark:border-gray-800 gap-3">
-              <div>
-                <h2 className="text-xl font-black font-display text-[#5C3A21] dark:text-amber-200">
-                  Mahsulotlar Va Menyu
-                </h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Fast-food taomlarini qo'shish, tahrirlash va boshqarish
-                </p>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto mt-4">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#E2D8C0] dark:border-gray-800 text-gray-500 dark:text-gray-400 uppercase text-[10px] font-black">
-                    <th className="py-3 px-3">Rasm</th>
-                    <th className="py-3 px-3">Nomi</th>
-                    <th className="py-3 px-3">Kategoriya</th>
-                    <th className="py-3 px-3">Narxi</th>
-                    <th className="py-3 px-3 text-right">Amallar</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2D8C0] dark:divide-gray-800">
-                  {products.map((p) => (
-                    <tr
-                      key={p.id}
-                      className="hover:bg-[#FFF8EC] dark:hover:bg-gray-800/40 transition-colors"
-                    >
-                      <td className="py-3 px-3">
-                        <img
-                          src={p.image}
-                          alt={p.name}
-                          className="w-11 h-11 rounded-xl object-cover border border-[#E2D8C0] dark:border-gray-700 shadow-2xs"
-                        />
-                      </td>
-                      <td className="py-3 px-3 font-black text-[#5C3A21] dark:text-amber-100">
-                        {p.name}
-                      </td>
-                      <td className="py-3 px-3 uppercase text-[10px] text-gray-500 dark:text-gray-400 font-bold">
-                        {p.category}
-                      </td>
-                      <td className="py-3 px-3 font-black text-[#D62828]">{formatMoney(p.price)}</td>
-                      <td className="py-3 px-3 text-right space-x-2">
-                        <button
-                          onClick={() => deleteProduct(p.id)}
-                          className="px-3 py-1.5 bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-950/60 font-extrabold rounded-xl transition-colors"
-                        >
-                          O'chirish
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </main>
-      )}
+      {activeTab === 'catalog' && <ProductManagementSection />}
 
       {/* Daily Reports */}
-      {activeTab === 'reports' && (
-        <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="bg-white dark:bg-[#1E1E1E] p-6 rounded-3xl border border-[#E2D8C0] dark:border-gray-800 shadow-sm transition-colors">
-            <h2 className="text-xl font-black font-display text-[#5C3A21] dark:text-amber-200 mb-4">
-              Kunlik Moliyaviy Hisobot
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 p-4 rounded-2xl transition-colors">
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase">Bugungi Tushum</p>
-                <p className="text-2xl font-black text-[#D62828] mt-1">5 480 000 UZS</p>
-              </div>
-              <div className="bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 p-4 rounded-2xl transition-colors">
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase">Jami Buyurtmalar</p>
-                <p className="text-2xl font-black text-[#5C3A21] dark:text-amber-100 mt-1">42 ta</p>
-              </div>
-              <div className="bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 p-4 rounded-2xl transition-colors">
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase">O'rtacha Chek</p>
-                <p className="text-2xl font-black text-[#5C3A21] dark:text-amber-100 mt-1">130 500 UZS</p>
-              </div>
-              <div className="bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 p-4 rounded-2xl transition-colors">
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase">Eng Ommabop Taom</p>
-                <p className="text-base font-black text-[#3A7D44] mt-2">Double Cheese Burger</p>
-              </div>
-            </div>
-          </div>
-        </main>
-      )}
+      {activeTab === 'reports' && <SellerReportsDashboard />}
 
       {/* Admin Panel */}
       {activeTab === 'admin' && (

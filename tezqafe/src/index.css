@@ -88,6 +88,17 @@ body {
   scrollbar-width: none;
 }
 
+/* Mobile safe area padding for notch and bottom bar devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}
+
+/* Prevent horizontal pull-to-refresh glitch and unnecessary overscroll */
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media print {
   body * { visibility: hidden; }
   #printable-receipt, #printable-receipt * { visibility: visible; }

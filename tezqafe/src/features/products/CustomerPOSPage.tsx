@@ -17,9 +17,9 @@ function ProductCard({ product, onAddToCart }: { product: Product; onAddToCart: 
   const favorited = isFavorite(product.id);
 
   return (
-    <div className="fastfood-card bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col justify-between">
+    <div className="fastfood-card bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
       <div>
-        <div className="relative h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+        <div className="relative h-32 sm:h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
           <img
             src={product.image}
             alt={product.name}
@@ -27,13 +27,15 @@ function ProductCard({ product, onAddToCart }: { product: Product; onAddToCart: 
             loading="lazy"
             onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'; }}
           />
-          <div className="absolute top-2 left-2 flex gap-1">
-            <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#FFC300] text-[#5C3A21]">
-              {product.tag}
-            </span>
+          <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 flex flex-wrap gap-1">
+            {product.tag && (
+              <span className="px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-black bg-[#FFC300] text-[#5C3A21] shadow-2xs">
+                {product.tag}
+              </span>
+            )}
             {product.isSpicy && (
-              <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#D62828] text-white flex items-center gap-0.5">
-                <Flame className="w-2.5 h-2.5" /> Achchiq
+              <span className="px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-black bg-[#D62828] text-white flex items-center gap-0.5 shadow-2xs">
+                <Flame className="w-2.5 h-2.5" /> <span className="hidden xs:inline">Achchiq</span>
               </span>
             )}
           </div>
@@ -42,40 +44,42 @@ function ProductCard({ product, onAddToCart }: { product: Product; onAddToCart: 
               e.stopPropagation();
               toggleFavorite(product.id);
             }}
-            className="absolute top-2 right-2 w-8 h-8 bg-white dark:bg-[#1E1E1E] rounded-full flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
+            className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-7 h-7 sm:w-8 sm:h-8 bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-xs rounded-full flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform"
             title={favorited ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo\'shish'}
           >
-            <Heart className={`w-4 h-4 ${favorited ? 'fill-[#D62828] text-[#D62828]' : 'text-gray-400'}`} />
+            <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${favorited ? 'fill-[#D62828] text-[#D62828]' : 'text-gray-400'}`} />
           </button>
         </div>
-        <div className="p-3.5">
-          <h3 className="text-xs font-black text-[#5C3A21] dark:text-amber-100 line-clamp-1">{product.name}</h3>
-          <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">{product.description}</p>
-          <p className="text-[10px] text-gray-400 mt-1">{product.prepTime}</p>
+        <div className="p-2.5 sm:p-3.5">
+          <h3 className="text-xs sm:text-sm font-black text-[#5C3A21] dark:text-amber-100 line-clamp-1">{product.name}</h3>
+          <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 sm:mt-1 line-clamp-2 leading-relaxed">{product.description}</p>
+          <p className="text-[9px] sm:text-[10px] text-gray-400 mt-1">{product.prepTime}</p>
         </div>
       </div>
-      <div className="px-3.5 pb-3.5 pt-1 flex items-center justify-between border-t border-gray-100 dark:border-gray-800 mt-auto">
-        <span className="text-sm font-black text-[#D62828]">{formatMoney(product.price)}</span>
+      <div className="p-2.5 sm:px-3.5 sm:pb-3.5 sm:pt-1 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-1.5 sm:gap-2 border-t border-gray-100 dark:border-gray-800 mt-auto">
+        <span className="text-xs sm:text-sm font-black text-[#D62828]">{formatMoney(product.price)}</span>
         <button
           onClick={() => onAddToCart(product)}
-          className="px-3 py-1.5 rounded-xl bg-[#D62828] hover:bg-[#B81D1D] text-white text-xs font-black transition-all active:scale-95 flex items-center gap-1"
+          className="w-full xs:w-auto px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#D62828] hover:bg-[#B81D1D] text-white text-xs font-black transition-all active:scale-95 flex items-center justify-center gap-1 shadow-2xs"
         >
-          <Plus className="w-3 h-3" /> Qo'shish
+          <Plus className="w-3.5 h-3.5" />
+          <span>Qo'shish</span>
         </button>
       </div>
     </div>
   );
 }
 
-// ---- Cart Sidebar ----
 interface CartSidebarProps {
   cart: CartItem[];
   onUpdateQty: (idx: number, delta: number) => void;
   onRemove: (idx: number) => void;
   onCheckout: (type: OrderType, payment: PaymentMethod, address: string) => void;
+  isMobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }
 
-function CartSidebar({ cart, onUpdateQty, onRemove, onCheckout }: CartSidebarProps) {
+function CartSidebar({ cart, onUpdateQty, onRemove, onCheckout, isMobileOpen, onCloseMobile }: CartSidebarProps) {
   const [orderType, setOrderType] = useState<OrderType>('takeaway');
   const [payment, setPayment] = useState<PaymentMethod>('cash');
   const [address, setAddress] = useState('');
@@ -89,17 +93,29 @@ function CartSidebar({ cart, onUpdateQty, onRemove, onCheckout }: CartSidebarPro
     if (cart.length === 0) return;
     onCheckout(orderType, payment, address);
     setIsCheckoutOpen(false);
+    if (onCloseMobile) onCloseMobile();
   };
 
-  return (
-    <aside className="w-full lg:w-[380px] bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-100 dark:border-gray-800 p-4 flex flex-col shadow-sm lg:sticky lg:top-20 lg:max-h-[calc(100vh-100px)]">
-      <div className="flex items-center justify-between mb-3">
+  const sidebarContent = (
+    <div className="w-full h-full flex flex-col justify-between">
+      <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-800">
         <h2 className="text-sm font-black text-[#5C3A21] dark:text-amber-200 flex items-center gap-2">
           <ShoppingCart className="w-4 h-4 text-[#D62828]" /> Sizning Savatingiz
         </h2>
-        {cart.length > 0 && (
-          <span className="text-xs text-gray-500">{cart.length} mahsulot</span>
-        )}
+        <div className="flex items-center gap-2">
+          {cart.length > 0 && (
+            <span className="text-xs font-bold text-gray-500">{cart.length} mahsulot</span>
+          )}
+          {onCloseMobile && (
+            <button
+              onClick={onCloseMobile}
+              className="lg:hidden p-1 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+              title="Yopish"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Cart items */}
@@ -274,7 +290,30 @@ function CartSidebar({ cart, onUpdateQty, onRemove, onCheckout }: CartSidebarPro
           </div>
         </div>
       </Modal>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop aside */}
+      <aside className="hidden lg:flex w-[380px] bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-100 dark:border-gray-800 p-4 flex-col shadow-sm sticky top-20 max-h-[calc(100vh-100px)]">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile Drawer */}
+      {isMobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            onClick={onCloseMobile}
+          />
+          <div className="relative bg-white dark:bg-[#1E1E1E] rounded-t-3xl max-h-[85vh] p-4 flex flex-col shadow-2xl border-t border-gray-200 dark:border-gray-800 z-10 pb-safe">
+            <div className="w-12 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-3" />
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -348,6 +387,11 @@ export function CustomerPOSPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReceipt, setActiveReceipt] = useState<ReturnType<typeof placeOrder> | null>(null);
   const [isReceiptOpen, setIsReceiptOpen] = useState(false);
+  const [isMobileCartOpen, setIsMobileCartOpen] = useState(false);
+
+  // Total items in cart and total price
+  const cartTotalQty = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
+  const cartTotalPrice = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.qty, 0), [cart]);
 
   // Only show available products
   const availableProducts = useMemo(() => products.filter((p) => p.isAvailable), [products]);
@@ -376,23 +420,23 @@ export function CustomerPOSPage() {
   };
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row gap-5">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5 flex flex-col lg:flex-row gap-5 pb-24 lg:pb-8">
       {/* Menu section */}
-      <section className="flex-1 flex flex-col gap-4 min-w-0">
+      <section className="flex-1 flex flex-col gap-3 sm:gap-4 min-w-0">
         {/* Hero banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#D62828] to-[#5C3A21] text-white p-5 shadow-md">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#D62828] to-[#5C3A21] text-white p-4 sm:p-5 shadow-md">
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#FFC300] text-[#5C3A21] text-[11px] font-black mb-2 uppercase">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#FFC300] text-[#5C3A21] text-[10px] sm:text-[11px] font-black mb-1.5 sm:mb-2 uppercase">
               Aksiya
             </span>
-            <h1 className="text-2xl font-black font-display">
+            <h1 className="text-xl sm:text-2xl font-black font-display">
               Xush kelibsiz, {currentUser?.name?.split(' ')[0]}! 👋
             </h1>
-            <p className="text-xs text-amber-100 mt-1">
+            <p className="text-[11px] sm:text-xs text-amber-100 mt-0.5 sm:mt-1">
               Eng mazali fast-food mahsulotlarini buyurtma qiling.
             </p>
           </div>
-          <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[80px] opacity-10 select-none">🍔</div>
+          <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-5xl sm:text-[80px] opacity-10 select-none">🍔</div>
         </div>
 
         {/* Search bar */}
@@ -403,7 +447,7 @@ export function CustomerPOSPage() {
             placeholder="Taom qidirish..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl text-xs font-bold focus:outline-none focus:border-[#D62828] focus:ring-1 focus:ring-[#D62828] shadow-sm"
+            className="w-full pl-9 pr-8 py-2.5 sm:pl-10 sm:pr-10 sm:py-3 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl text-xs font-bold focus:outline-none focus:border-[#D62828] focus:ring-1 focus:ring-[#D62828] shadow-xs"
           />
           {searchQuery && (
             <button
@@ -421,7 +465,7 @@ export function CustomerPOSPage() {
           onSelectCategory={setSelectedCategory}
         />
 
-        {/* Product grid */}
+        {/* Product grid: 2 columns on mobile (Uzum/KFC style), 3 columns on desktop */}
         {filteredProducts.length === 0 ? (
           <EmptyState
             icon={<Search className="w-6 h-6" />}
@@ -429,7 +473,7 @@ export function CustomerPOSPage() {
             description={searchQuery ? `"${searchQuery}" bo'yicha natija yo'q.` : "Bu kategoriyada mahsulot mavjud emas."}
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -441,13 +485,35 @@ export function CustomerPOSPage() {
         )}
       </section>
 
-      {/* Cart */}
+      {/* Cart (Sidebar on desktop, bottom drawer on mobile) */}
       <CartSidebar
         cart={cart}
         onUpdateQty={updateCartQty}
         onRemove={removeFromCart}
         onCheckout={handleCheckout}
+        isMobileOpen={isMobileCartOpen}
+        onCloseMobile={() => setIsMobileCartOpen(false)}
       />
+
+      {/* Sticky Mobile Floating Cart Bar (KFC/Uzum style) */}
+      {cart.length > 0 && (
+        <div className="lg:hidden fixed bottom-3 left-3 right-3 z-40">
+          <button
+            onClick={() => setIsMobileCartOpen(true)}
+            className="w-full py-3.5 px-4 bg-[#D62828] hover:bg-[#B81D1D] text-white font-black text-xs rounded-2xl shadow-xl flex items-center justify-between active:scale-[0.98] transition-transform border border-red-500/30"
+          >
+            <span className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-black">
+                {cartTotalQty}
+              </span>
+              <span>Savatni ko'rish</span>
+            </span>
+            <span className="text-amber-200 text-xs font-black">
+              {formatMoney(cartTotalPrice)} →
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* Receipt modal */}
       <ReceiptModal

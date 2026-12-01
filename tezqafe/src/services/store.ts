@@ -39,6 +39,14 @@ function initStorage(): void {
   }
   if (!localStorage.getItem(STORAGE_KEYS.orders)) {
     saveToStorage(STORAGE_KEYS.orders, SEED_ORDERS);
+  } else {
+    // If existing localStorage only had the legacy 2 orders, upgrade with seed orders
+    const existing = loadFromStorage<Order[]>(STORAGE_KEYS.orders, []);
+    if (existing.length <= 2) {
+      const existingIds = new Set(existing.map((o) => o.orderId));
+      const merged = [...existing, ...SEED_ORDERS.filter((o) => !existingIds.has(o.orderId))];
+      saveToStorage(STORAGE_KEYS.orders, merged);
+    }
   }
   if (!localStorage.getItem(STORAGE_KEYS.users)) {
     saveToStorage(STORAGE_KEYS.users, DEMO_USERS);

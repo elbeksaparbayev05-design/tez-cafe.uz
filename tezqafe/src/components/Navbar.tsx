@@ -53,13 +53,13 @@ export function Navbar() {
     currentUser.role === 'customer' ? 'pos' : currentUser.role === 'seller' ? 'catalog' : 'admin';
 
   return (
-    <header className="bg-white dark:bg-[#1E1E1E] border-b border-[#E2D8C0] dark:border-gray-800 sticky top-0 z-30 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-3">
+    <header className="bg-white dark:bg-[#1E1E1E] border-b border-[#E2D8C0] dark:border-gray-800 sticky top-0 z-30 shadow-xs transition-colors">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-3">
           {/* Logo */}
           <button
             onClick={() => setActiveTab(homeTab)}
-            className="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2 cursor-pointer hover:opacity-85 transition-opacity"
           >
             <TezQafeLogo size="sm" />
           </button>
@@ -92,12 +92,13 @@ export function Navbar() {
           </nav>
 
           {/* Right side controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Cart badge for customer */}
             {currentUser.role === 'customer' && cartCount > 0 && (
               <button
                 onClick={() => setActiveTab('pos')}
-                className="relative p-2 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 rounded-xl text-[#D62828]"
+                className="relative p-2 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 rounded-xl text-[#D62828] active:scale-95 transition-transform"
+                title="Savatni ko'rish"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D62828] text-white text-[9px] font-black rounded-full flex items-center justify-center">
@@ -109,17 +110,17 @@ export function Navbar() {
             {/* Dark mode toggle */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 rounded-xl text-[#5C3A21] dark:text-amber-200 hover:opacity-80 transition-opacity"
+              className="p-2 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700 rounded-xl text-[#5C3A21] dark:text-amber-200 hover:opacity-80 active:scale-95 transition-all"
               title={isDarkMode ? 'Yorug\' rejim' : 'Tungi rejim'}
             >
               {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {/* User info & logout */}
-            <div className="flex items-center gap-2 pl-2 border-l border-gray-200 dark:border-gray-700">
+            <div className="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-2 border-l border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => setActiveTab('profile')}
-                className="w-8 h-8 rounded-full bg-[#FFC300] text-[#5C3A21] font-black flex items-center justify-center text-xs cursor-pointer hover:scale-105 transition-transform flex-shrink-0 overflow-hidden"
+                className="w-8 h-8 rounded-full bg-[#FFC300] text-[#5C3A21] font-black flex items-center justify-center text-xs cursor-pointer hover:scale-105 active:scale-95 transition-transform flex-shrink-0 overflow-hidden"
                 title="Profilni ochish"
               >
                 {currentUser.avatar ? (
@@ -137,7 +138,7 @@ export function Navbar() {
               <button
                 onClick={logout}
                 title="Tizimdan chiqish"
-                className="p-1.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-950/50 text-[#D62828] rounded-xl ml-1 transition-all"
+                className="p-1.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-950/50 text-[#D62828] rounded-xl transition-all active:scale-95"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -145,16 +146,16 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <div className="flex md:hidden items-center gap-1 overflow-x-auto pb-2 border-t border-gray-100 dark:border-gray-800 pt-2">
+        {/* Mobile Navigation Strip (Compact scrollable pill strip for quick thumb switching) */}
+        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1.5 border-t border-gray-100 dark:border-gray-800/80 -mx-3 px-3">
           {navItems.map((item) => (
             <button
               key={item.tab}
               onClick={() => setActiveTab(item.tab)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1 ${
+              className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 active:scale-95 ${
                 activeTab === item.tab
-                  ? 'bg-[#D62828] text-white'
-                  : 'text-[#5C3A21] dark:text-gray-300 bg-gray-100 dark:bg-gray-800'
+                  ? 'bg-[#D62828] text-white shadow-xs'
+                  : 'text-[#5C3A21] dark:text-gray-300 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700/60'
               }`}
             >
               {item.icon}
@@ -163,10 +164,10 @@ export function Navbar() {
           ))}
           <button
             onClick={() => setActiveTab('profile')}
-            className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1 ${
+            className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all active:scale-95 ${
               activeTab === 'profile'
-                ? 'bg-[#D62828] text-white'
-                : 'text-[#5C3A21] dark:text-gray-300 bg-gray-100 dark:bg-gray-800'
+                ? 'bg-[#D62828] text-white shadow-xs'
+                : 'text-[#5C3A21] dark:text-gray-300 bg-[#FFF8EC] dark:bg-[#2A2A2A] border border-[#E2D8C0] dark:border-gray-700/60'
             }`}
           >
             <User className="w-3.5 h-3.5" /> Profil
