@@ -26,7 +26,7 @@ function PaymentBrandBadge({ brand }: { brand: PaymentBrand }) {
   }
   if (brand === 'mastercard') {
     return (
-      <span className="h-9 w-13 rounded-lg bg-[#1C1F26] border border-white/10 flex items-center justify-center">
+      <span className="h-9 w-13 rounded-lg bg-[#111318] flex items-center justify-center">
         <span className="h-4 w-4 rounded-full bg-[#EB001B] -mr-1.5 opacity-90" />
         <span className="h-4 w-4 rounded-full bg-[#F79E1B] opacity-90" />
       </span>
@@ -41,13 +41,13 @@ function PaymentBrandBadge({ brand }: { brand: PaymentBrand }) {
   }
   if (brand === 'applepay') {
     return (
-      <span className="h-9 w-13 rounded-lg bg-white text-black font-semibold text-xs flex items-center justify-center gap-0.5">
+      <span className="h-9 w-13 rounded-lg bg-[#111318] text-white font-semibold text-xs flex items-center justify-center gap-0.5">
         <Smartphone size={12} /> Pay
       </span>
     );
   }
   return (
-    <span className="h-9 w-13 rounded-lg bg-[#75B943]/20 text-[#75B943] flex items-center justify-center">
+    <span className="h-9 w-13 rounded-lg bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center">
       <Banknote size={18} />
     </span>
   );
@@ -125,13 +125,15 @@ export const CheckoutPage: React.FC = () => {
           type="button"
           onClick={goBack}
           aria-label="Savatchaga qaytish"
-          className="h-10 w-10 rounded-full bg-[#171B20] border border-white/10 flex items-center justify-center text-white hover:border-white/25 cursor-pointer"
+          className="h-10 w-10 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center text-[#111318] hover:border-[#D1D5DB] shadow-2xs cursor-pointer"
         >
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-white">Rasmiylashtirish va To‘lov</h1>
-          <p className="text-xs text-[#A0A5AD]">
+          <h1 className="font-display text-2xl font-extrabold text-[#111318]">
+            Rasmiylashtirish va To‘lov
+          </h1>
+          <p className="text-xs text-[#6B7280]">
             Namoyish rejimidagi to‘lov — haqiqiy mablag‘ yechilmaydi
           </p>
         </div>
@@ -140,9 +142,9 @@ export const CheckoutPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-5">
           {/* Delivery Address */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-3">
-            <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
-              <MapPin size={17} className="text-[#FF650D]" />
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-3 shadow-xs">
+            <h2 className="font-display text-base font-bold text-[#111318] flex items-center gap-2">
+              <MapPin size={17} className="text-[#D97706]" />
               Yetkazib berish manzili
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -155,13 +157,13 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => setSelectedAddressId(addr.id)}
                     className={`text-left rounded-2xl p-3.5 border transition-all cursor-pointer ${
                       selected
-                        ? 'bg-[#FF650D]/12 border-[#FF650D] text-white'
-                        : 'bg-[#111418] border-white/[0.06] text-[#A0A5AD] hover:text-white'
+                        ? 'bg-[#FFFDF5] border-[#FFC107] ring-1 ring-[#FFC107]'
+                        : 'bg-[#F8F9FB] border-[#EAECEF] hover:border-[#D1D5DB]'
                     }`}
                   >
-                    <p className="text-xs font-bold text-white">{addr.label}</p>
-                    <p className="text-xs text-white/85 mt-1 truncate">{addr.street}</p>
-                    <p className="text-[11px] text-[#A0A5AD] truncate">{addr.cityZip}</p>
+                    <p className="text-xs font-bold text-[#111318]">{addr.label}</p>
+                    <p className="text-xs text-[#111318] mt-1 truncate">{addr.street}</p>
+                    <p className="text-[11px] text-[#6B7280] truncate">{addr.cityZip}</p>
                   </button>
                 );
               })}
@@ -169,44 +171,44 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-3">
-            <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
-              <User size={17} className="text-[#FF8A24]" />
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-3 shadow-xs">
+            <h2 className="font-display text-base font-bold text-[#111318] flex items-center gap-2">
+              <User size={17} className="text-[#D97706]" />
               Aloqa ma’lumotlari
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] text-[#A0A5AD] mb-1">To‘liq ism</label>
+                <label className="block text-[11px] text-[#6B7280] mb-1">To‘liq ism</label>
                 <input
                   type="text"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
-                  className="w-full rounded-xl bg-[#111418] border border-white/10 focus:border-[#FF650D] px-3.5 py-2.5 text-sm text-white focus:outline-none"
+                  className="w-full rounded-xl bg-[#F8F9FB] border border-[#EAECEF] focus:border-[#FFC107] px-3.5 py-2.5 text-sm text-[#111318] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#A0A5AD] mb-1">Telefon raqami</label>
+                <label className="block text-[11px] text-[#6B7280] mb-1">Telefon raqami</label>
                 <input
                   type="tel"
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  className="w-full rounded-xl bg-[#111418] border border-white/10 focus:border-[#FF650D] px-3.5 py-2.5 text-sm text-white focus:outline-none"
+                  className="w-full rounded-xl bg-[#F8F9FB] border border-[#EAECEF] focus:border-[#FFC107] px-3.5 py-2.5 text-sm text-[#111318] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Payment Methods */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-3">
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
-                <CreditCard size={17} className="text-[#FF650D]" />
+              <h2 className="font-display text-base font-bold text-[#111318] flex items-center gap-2">
+                <CreditCard size={17} className="text-[#D97706]" />
                 To‘lov usullari
               </h2>
               <button
                 type="button"
                 onClick={() => setCardModalOpen(true)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF8A24] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#D97706] hover:underline cursor-pointer"
               >
                 <Plus size={14} /> Yangi karta qo‘shish
               </button>
@@ -222,23 +224,23 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => setSelectedPaymentMethodId(method.id)}
                     className={`w-full flex items-center justify-between rounded-2xl p-3.5 border transition-all cursor-pointer ${
                       selected
-                        ? 'bg-[#FF650D]/10 border-[#FF650D]'
-                        : 'bg-[#111418] border-white/[0.06] hover:border-white/15'
+                        ? 'bg-[#FFFDF5] border-[#FFC107] ring-1 ring-[#FFC107]'
+                        : 'bg-[#F8F9FB] border-[#EAECEF] hover:border-[#D1D5DB]'
                     }`}
                   >
                     <div className="flex items-center gap-3 text-left">
                       <PaymentBrandBadge brand={method.brand} />
                       <div>
-                        <p className="text-sm font-semibold text-white">{method.title}</p>
-                        <p className="text-xs text-[#A0A5AD]">{method.subtitle}</p>
+                        <p className="text-sm font-bold text-[#111318]">{method.title}</p>
+                        <p className="text-xs text-[#6B7280]">{method.subtitle}</p>
                       </div>
                     </div>
 
                     <span
                       className={`h-5 w-5 rounded-full border flex items-center justify-center ${
                         selected
-                          ? 'bg-[#FF650D] border-[#FF650D] text-white'
-                          : 'border-white/25'
+                          ? 'bg-[#FFC107] border-[#FFC107] text-[#111318]'
+                          : 'border-[#D1D5DB] bg-white'
                       }`}
                     >
                       {selected && <Check size={12} strokeWidth={3} />}
@@ -251,49 +253,49 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         {/* Right: Order Summary + Pay Now */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
-          <h2 className="font-display text-lg font-bold text-white">Buyurtma tafsiloti</h2>
+        <div className="lg:col-span-5 rounded-3xl bg-white border border-[#EAECEF] p-5 sm:p-6 space-y-5 lg:sticky lg:top-24 shadow-sm">
+          <h2 className="font-display text-lg font-bold text-[#111318]">Buyurtma tafsiloti</h2>
 
           <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
             {cart.map((item) => (
               <div key={item.cartItemId} className="flex items-center justify-between text-xs">
                 <div className="min-w-0 pr-3">
-                  <p className="text-white font-medium truncate">
+                  <p className="text-[#111318] font-semibold truncate">
                     {item.quantity}× {item.name}
                   </p>
                   {item.selectedExtras.length > 0 && (
-                    <p className="text-[11px] text-[#A0A5AD] truncate">
+                    <p className="text-[11px] text-[#6B7280] truncate">
                       {item.selectedExtras.map((e) => e.name).join(', ')}
                     </p>
                   )}
                 </div>
-                <span className="text-white font-semibold shrink-0">
+                <span className="text-[#111318] font-bold shrink-0">
                   {formatCurrency(item.unitTotal * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-white/[0.08] space-y-2 text-sm">
-            <div className="flex justify-between text-[#A0A5AD]">
+          <div className="pt-4 border-t border-[#EAECEF] space-y-2 text-sm">
+            <div className="flex justify-between text-[#6B7280]">
               <span>Taomlar narxi</span>
-              <span className="text-white">{formatCurrency(pricing.subtotal)}</span>
+              <span className="text-[#111318] font-medium">{formatCurrency(pricing.subtotal)}</span>
             </div>
-            <div className="flex justify-between text-[#A0A5AD]">
+            <div className="flex justify-between text-[#6B7280]">
               <span>Yetkazib berish haqi</span>
-              <span className="text-white">
+              <span className="text-[#111318] font-medium">
                 {pricing.deliveryFee === 0 ? 'Bepul' : formatCurrency(pricing.deliveryFee)}
               </span>
             </div>
             {pricing.discount > 0 && (
-              <div className="flex justify-between text-[#75B943]">
+              <div className="flex justify-between text-[#16A34A] font-semibold">
                 <span>Chegirma</span>
                 <span>-{formatCurrency(pricing.discount)}</span>
               </div>
             )}
-            <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="font-display font-bold text-white">To‘lanadigan summa</span>
-              <span className="font-display text-2xl font-extrabold text-white">
+            <div className="pt-3 border-t border-[#EAECEF] flex items-center justify-between">
+              <span className="font-display font-bold text-[#111318]">To‘lanadigan summa</span>
+              <span className="font-display text-2xl font-extrabold text-[#111318]">
                 {formatCurrency(pricing.total)}
               </span>
             </div>
@@ -303,14 +305,14 @@ export const CheckoutPage: React.FC = () => {
             type="button"
             disabled={processing}
             onClick={handlePayNow}
-            className="w-full h-13 rounded-2xl bg-gradient-to-r from-[#FF650D] to-[#FF8A24] hover:brightness-105 disabled:opacity-60 text-white font-display font-bold text-base flex items-center justify-center gap-2 shadow-xl shadow-[#FF650D]/25 cursor-pointer"
+            className="w-full h-13 rounded-full bg-[#FFC107] hover:bg-[#FFB300] disabled:opacity-60 text-[#111318] font-display font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-[#FFC107]/25 cursor-pointer"
           >
             <Lock size={17} />
             {processing ? 'Buyurtma tasdiqlanmoqda...' : `Hozir to‘lash • ${formatCurrency(pricing.total)}`}
           </button>
 
-          <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#A0A5AD]">
-            <ShieldCheck size={14} className="text-[#75B943]" />
+          <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">
+            <ShieldCheck size={14} className="text-[#16A34A]" />
             Demo rejim: Simulyatsiya qilingan to‘lov tasdiqlanishi
           </p>
         </div>
@@ -332,8 +334,8 @@ export const CheckoutPage: React.FC = () => {
                 onClick={() => setCardBrand(b)}
                 className={`rounded-xl py-2.5 text-xs font-bold uppercase border cursor-pointer ${
                   cardBrand === b
-                    ? 'bg-[#FF650D]/15 border-[#FF650D] text-white'
-                    : 'bg-[#171B20] border-white/10 text-[#A0A5AD]'
+                    ? 'bg-[#FFFDF5] border-[#FFC107] text-[#111318]'
+                    : 'bg-[#F8F9FB] border-[#EAECEF] text-[#6B7280]'
                 }`}
               >
                 {b}
@@ -341,7 +343,7 @@ export const CheckoutPage: React.FC = () => {
             ))}
           </div>
           <div>
-            <label className="block text-xs text-[#A0A5AD] mb-1">Karta raqami (Demo)</label>
+            <label className="block text-xs text-[#6B7280] mb-1">Karta raqami (Demo)</label>
             <input
               type="text"
               maxLength={19}
@@ -349,23 +351,23 @@ export const CheckoutPage: React.FC = () => {
               value={cardNumber}
               onChange={(e) => setCardNumber(e.target.value)}
               placeholder="4242 4242 4242 1234"
-              className="w-full rounded-xl bg-[#171B20] border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#FF650D] focus:outline-none"
+              className="w-full rounded-xl bg-[#F8F9FB] border border-[#EAECEF] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#FFC107] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs text-[#A0A5AD] mb-1">Amal qilish muddati</label>
+            <label className="block text-xs text-[#6B7280] mb-1">Amal qilish muddati</label>
             <input
               type="text"
               maxLength={5}
               value={cardExpiry}
               onChange={(e) => setCardExpiry(e.target.value)}
               placeholder="10/29"
-              className="w-full rounded-xl bg-[#171B20] border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#FF650D] focus:outline-none"
+              className="w-full rounded-xl bg-[#F8F9FB] border border-[#EAECEF] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#FFC107] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="w-full h-12 rounded-2xl bg-[#FF650D] hover:bg-[#FF8A24] text-sm font-bold text-white cursor-pointer"
+            className="w-full h-12 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-sm font-bold text-[#111318] cursor-pointer"
           >
             Kartani saqlash
           </button>

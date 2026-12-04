@@ -1,205 +1,282 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Search, SlidersHorizontal, Sparkles, Tag } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Clock,
+  Flame,
+  ListFilter,
+  Sparkles,
+  Star,
+} from 'lucide-react';
 import { DishCard } from '../components/cards/DishCard';
-import { RestaurantCard } from '../components/cards/RestaurantCard';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { FoodImage } from '../components/ui/FoodImage';
 import { useApp } from '../context/AppContext';
-import { DISHES, FOOD_CATEGORIES, RESTAURANTS } from '../data/mockData';
+import { DISHES, DISPLAY_CATEGORIES } from '../data/mockData';
 import type { FoodCategory } from '../types';
 
 export const HomePage: React.FC = () => {
-  const { profile, navigate } = useApp();
+  const { navigate, applyPromoCode } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<FoodCategory>('All');
-  const [quickSearch, setQuickSearch] = useState('');
-
-  const firstName = profile.name.split(' ')[0] || 'Olivia';
+  const [onlyPopular, setOnlyPopular] = useState(false);
 
   const selectedCategoryLabel =
-    FOOD_CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
+    DISPLAY_CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? 'Barcha Taomlar';
 
-  const filteredRestaurants = useMemo(() => {
-    if (selectedCategory === 'All') return RESTAURANTS;
-    return RESTAURANTS.filter((r) => r.categories.includes(selectedCategory));
-  }, [selectedCategory]);
-
-  const filteredDishes = useMemo(() => {
-    const base =
+  const visibleDishes = useMemo(() => {
+    let list =
       selectedCategory === 'All'
         ? DISHES
         : DISHES.filter((d) => d.category === selectedCategory);
-    return base;
-  }, [selectedCategory]);
+    if (onlyPopular) {
+      const pop = list.filter((d) => d.isPopular);
+      if (pop.length > 0) list = pop;
+    }
+    return list;
+  }, [selectedCategory, onlyPopular]);
 
-  const handleQuickSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate('search', { searchQuery: quickSearch.trim() });
+  const handlePromoOrder = () => {
+    applyPromoCode('WELCOME20');
+    navigate('cart');
   };
 
   return (
-    <div className="space-y-8">
-      {/* Greeting & Search Hero */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#171B20] via-[#111418] to-[#0D1014] border border-white/[0.06] p-5 sm:p-7 shadow-xl">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="flex items-center gap-3 lg:hidden mb-1">
-              <BrandLogo size="sm" onClick={() => navigate('home')} />
-            </div>
-            <p className="text-sm font-medium text-[#A0A5AD]">
-              Salom, {firstName} <span aria-hidden="true">👋</span>
-            </p>
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Bugun nima tanovul qilishni xohlaysiz?
+    <div className="space-y-12">
+      {/* Hero Section matching reference website */}
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F2F3F6] via-[#F9FAFB] to-white border border-[#EAECEF] px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left Copy & CTA */}
+          <div className="lg:col-span-6 space-y-5 relative z-10">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111318] tracking-tight leading-[1.08]">
+              Mazali taom,
+              <br />
+              a’lo{' '}
+              <span className="font-mood text-[#F59E0B] font-bold">
+                kayfiyat
+              </span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#A0A5AD]">
-              Eng sara restoranlarni kashf eting, buyurtmangizni jonli kuzating va kunlik aksiyalardan foydalaning.
+
+            <p className="text-sm sm:text-base text-[#6B7280] max-w-md leading-relaxed">
+              Do‘konimizning eng sara burger, pitsa, pasta va salqin ichimliklarini issiq holda to‘g‘ridan-to‘g‘ri eshigingizgacha buyurtma qiling.
             </p>
+
+            {/* Primary + Outlined Pills */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => navigate('cart')}
+                className="inline-flex items-center gap-2 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-[#111318] px-6 py-3 text-sm font-bold shadow-md shadow-[#FFC107]/30 transition-all cursor-pointer"
+              >
+                <span>Buyurtma berish</span>
+                <span className="h-5 w-5 rounded-full border border-[#111318]/40 flex items-center justify-center">
+                  <ArrowRight size={12} />
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('search')}
+                className="inline-flex items-center gap-2 rounded-full bg-white border-2 border-[#111318] hover:bg-[#111318] text-[#111318] hover:text-white px-6 py-2.5 text-sm font-bold transition-colors cursor-pointer"
+              >
+                <span>Menyuni ko‘rish</span>
+                <ListFilter size={15} />
+              </button>
+            </div>
+
+            {/* Trust Stats Row */}
+            <div className="pt-4 flex flex-wrap items-center gap-6 sm:gap-8">
+              <div className="flex items-center gap-2.5">
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
+                  <Clock size={18} />
+                </span>
+                <div>
+                  <p className="font-display text-sm font-extrabold text-[#111318]">20-30 daq</p>
+                  <p className="text-[11px] text-[#6B7280]">Tez yetkazish</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
+                  <Award size={18} />
+                </span>
+                <div>
+                  <p className="font-display text-sm font-extrabold text-[#111318]">100%</p>
+                  <p className="text-[11px] text-[#6B7280]">Yangi mahsulot</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
+                  <Star size={18} className="fill-[#D97706]" />
+                </span>
+                <div>
+                  <p className="font-display text-sm font-extrabold text-[#111318]">4.9 / 5.0</p>
+                  <p className="text-[11px] text-[#6B7280]">Mijozlar bahosi</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Search bar + orange filter action */}
-          <form
-            onSubmit={handleQuickSearchSubmit}
-            className="flex items-center gap-2.5 w-full lg:max-w-md"
-          >
-            <div className="relative flex-1">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A0A5AD]"
-              />
-              <input
-                type="text"
-                value={quickSearch}
-                onChange={(e) => setQuickSearch(e.target.value)}
-                placeholder="Restoran yoki taom qidirish..."
-                className="w-full rounded-2xl bg-[#080A0C] border border-white/10 focus:border-[#FF650D] pl-11 pr-4 py-3.5 text-sm text-white placeholder-[#A0A5AD] focus:outline-none transition-colors"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('search', { searchQuery: quickSearch.trim() })}
-              aria-label="Qidiruv va filtrlarni ochish"
-              className="h-12 w-12 shrink-0 rounded-2xl bg-[#FF650D] hover:bg-[#FF8A24] text-white flex items-center justify-center shadow-lg shadow-[#FF650D]/25 transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal size={19} />
-            </button>
-          </form>
-        </div>
+          {/* Right Circular Plate + Floating Promo Card */}
+          <div className="lg:col-span-6 relative flex items-center justify-center">
+            <div className="relative">
+              {/* Decorative floating garnish dots */}
+              <span className="hidden sm:block absolute -top-3 left-6 h-3 w-3 rounded-full bg-[#EF4444]/80" />
+              <span className="hidden sm:block absolute top-10 -right-5 h-4 w-4 rounded-full bg-[#22C55E]/80" />
+              <span className="hidden sm:block absolute bottom-12 -left-6 h-4 w-4 rounded-full border-2 border-[#EF4444]/70" />
 
-        {/* Promo strip inside hero */}
-        <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl bg-[#16271A]/70 border border-[#75B943]/25 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <span className="h-9 w-9 rounded-xl bg-[#75B943]/20 text-[#75B943] flex items-center justify-center shrink-0">
-              <Sparkles size={18} />
-            </span>
-            <div>
-              <p className="text-xs sm:text-sm font-bold text-white">
-                Birinchi buyurtmangiz uchun $10 gacha 50% CHEGIRMA
-              </p>
-              <p className="text-[11px] text-[#A0A5AD]">
-                <span className="font-mono font-semibold text-[#75B943]">WELCOME50</span> promokodidan foydalaning yoki bugungi aksiyalarni ko‘ring
-              </p>
+              {/* Elevated White Plate */}
+              <div className="h-64 w-64 sm:h-80 sm:w-80 lg:h-[360px] lg:w-[360px] rounded-full bg-white p-4 sm:p-6 shadow-[0_24px_60px_rgba(15,23,42,0.10)] border border-[#EAECEF]">
+                <FoodImage
+                  src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80"
+                  alt="Flavoro maxsus taomi"
+                  className="h-full w-full rounded-full"
+                />
+              </div>
+
+              {/* Overlapping Floating Deal Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-6 w-48 sm:w-52 rounded-2xl bg-white border border-[#EAECEF] p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.12)]"
+              >
+                <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D97706]">
+                  <Flame size={12} className="fill-[#F59E0B] text-[#F59E0B]" />
+                  Issiq taklif
+                </p>
+                <p className="font-display text-lg font-extrabold text-[#111318] mt-0.5">
+                  20% CHEGIRMA
+                </p>
+                <p className="text-[11px] text-[#6B7280]">Birinchi buyurtmangizga</p>
+                <button
+                  type="button"
+                  onClick={handlePromoOrder}
+                  className="mt-2.5 w-full rounded-full bg-[#FFC107] hover:bg-[#FFB300] py-1.5 text-xs font-bold text-[#111318] transition-colors cursor-pointer"
+                >
+                  Hozir buyurtma
+                </button>
+              </motion.div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('offers')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#75B943] hover:bg-[#82c94f] text-[#080A0C] px-3.5 py-2 text-xs font-bold transition-colors shrink-0 cursor-pointer"
-          >
-            <Tag size={13} />
-            Aksiyalarni ko‘rish
-          </button>
         </div>
       </section>
 
-      {/* Categories */}
+      {/* Categories Section */}
       <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display text-lg font-bold text-white">Toifalar</h2>
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+            Toifalar
+          </h2>
           <button
             type="button"
             onClick={() => setSelectedCategory('All')}
-            className="text-xs font-semibold text-[#FF8A24] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
           >
-            Barchasi
+            <span>Barchasi</span>
+            <span className="h-5 w-5 rounded-full bg-[#FFC107] text-[#111318] flex items-center justify-center">
+              <ArrowRight size={11} />
+            </span>
           </button>
         </div>
 
-        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1">
-          {FOOD_CATEGORIES.map((cat) => {
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+          {DISPLAY_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
               <motion.button
                 key={cat.id}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.97 }}
                 type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`flex flex-col items-center justify-center min-w-[76px] sm:min-w-[92px] rounded-2xl px-3 py-3 border transition-all cursor-pointer ${
+                onClick={() => setSelectedCategory(active ? 'All' : cat.id)}
+                className={`group flex flex-col items-center rounded-2xl bg-white p-3 border transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#FF650D]/15 border-[#FF650D] text-white shadow-lg shadow-[#FF650D]/10'
-                    : 'bg-[#171B20] border-white/[0.06] text-[#A0A5AD] hover:border-white/15 hover:text-white'
+                    ? 'border-[#FFC107] ring-2 ring-[#FFC107]/40 bg-[#FFFDF5] shadow-md'
+                    : 'border-[#EAECEF] hover:border-[#D1D5DB] shadow-[0_4px_16px_rgba(15,23,42,0.03)]'
                 }`}
               >
-                <span className="text-2xl mb-1.5" aria-hidden="true">
-                  {cat.emoji}
+                <div className="w-full h-24 rounded-xl overflow-hidden bg-[#F5F6F8]">
+                  <FoodImage
+                    src={cat.image}
+                    alt={cat.label}
+                    className="h-full w-full transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="mt-2.5 font-display text-sm font-bold text-[#111318]">
+                  {cat.label}
                 </span>
-                <span className="text-xs font-semibold">{cat.label}</span>
               </motion.button>
             );
           })}
         </div>
       </section>
 
-      {/* Popular Restaurants */}
+      {/* All Dishes Section */}
       <section>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="font-display text-lg font-bold text-white">
-              Mashhur Restoranlar
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+              {selectedCategory === 'All' ? 'Barcha Taomlar' : selectedCategoryLabel}
             </h2>
-            <p className="text-xs text-[#A0A5AD]">
-              {selectedCategory === 'All'
-                ? 'Tez yetkazib berish uchun saralangan eng yaxshi oshxonalar'
-                : `Yaqin atrofdagi "${selectedCategoryLabel}" restoranlari`}
-            </p>
           </div>
           <button
             type="button"
-            onClick={() => navigate('search')}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF8A24] hover:underline cursor-pointer"
+            onClick={() => setOnlyPopular((v) => !v)}
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
           >
-            Barchasi <ArrowRight size={13} />
+            <span>{onlyPopular ? 'Barchasini ko‘rsatish' : 'Ommaboplari'}</span>
+            <span className="h-5 w-5 rounded-full bg-[#FFC107] text-[#111318] flex items-center justify-center">
+              <Sparkles size={11} />
+            </span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-          {filteredRestaurants.map((restaurant) => (
-            <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {visibleDishes.map((dish) => (
+            <DishCard key={dish.id} dish={dish} />
           ))}
         </div>
       </section>
 
-      {/* Popular Dishes */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="font-display text-lg font-bold text-white">Mashhur Taomlar</h2>
-            <p className="text-xs text-[#A0A5AD]">
-              Savatchangizga qo‘shishga tayyor yangi pishirilgan taomlar
+      {/* Bottom Golden Promo Banner matching reference */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FFC107] via-[#FFB800] to-[#FFA000] px-6 py-8 sm:px-10 sm:py-10 shadow-lg shadow-[#FFC107]/20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-7 space-y-3 relative z-10">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/95">
+              <Sparkles size={13} />
+              Cheklangan muddatli taklif
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              20% CHEGIRMA
+            </h2>
+            <p className="text-sm sm:text-base font-semibold text-[#111318]">
+              birinchi buyurtmangiz uchun
             </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={handlePromoOrder}
+                className="inline-flex items-center gap-2 rounded-full bg-[#111318] hover:bg-[#232730] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
+              >
+                <span>Buyurtma berish</span>
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('search')}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF8A24] hover:underline cursor-pointer"
-          >
-            Barchasi <ArrowRight size={13} />
-          </button>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          {filteredDishes.map((dish) => (
-            <DishCard key={dish.id} dish={dish} />
-          ))}
+          <div className="md:col-span-5 flex items-center justify-center md:justify-end gap-3">
+            <FoodImage
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80"
+              alt="Mazali burger"
+              className="h-36 w-36 sm:h-44 sm:w-44 rounded-3xl border-4 border-white/40 shadow-xl"
+            />
+            <FoodImage
+              src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=500&q=80"
+              alt="Qarsildoq kartoshka fri"
+              className="hidden sm:block h-32 w-32 rounded-3xl border-4 border-white/40 shadow-xl -ml-6 mt-6"
+            />
+          </div>
         </div>
       </section>
     </div>

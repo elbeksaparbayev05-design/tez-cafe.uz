@@ -8,7 +8,7 @@ import {
   DEFAULT_SETTINGS,
   DISHES,
   PROMO_OFFERS,
-  RESTAURANTS,
+  SHOP_INFO,
 } from '../data/mockData';
 import type {
   Address,
@@ -29,7 +29,6 @@ import { calculateCartPricing, formatCurrentTime, generateOrderId } from '../uti
 import { clearAppStorage, loadFromStorage, saveToStorage } from '../utils/storage';
 
 interface NavigateParams {
-  restaurantId?: string;
   dishId?: string;
   orderId?: string;
   searchQuery?: string;
@@ -37,7 +36,6 @@ interface NavigateParams {
 
 interface AppContextValue {
   route: PageRoute;
-  selectedRestaurantId: string;
   selectedDishId: string;
   selectedOrderId: string;
   searchInitialQuery: string;
@@ -60,9 +58,7 @@ interface AppContextValue {
   removePromoCode: () => void;
 
   // Favorites
-  favoriteRestaurantIds: string[];
   favoriteDishIds: string[];
-  toggleFavoriteRestaurant: (id: string) => void;
   toggleFavoriteDish: (id: string) => void;
 
   // Orders & Tracking
@@ -103,66 +99,47 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 const INITIAL_CART: CartItem[] = [
   {
-    cartItemId: 'dish-alfredo-pasta__',
-    dishId: 'dish-alfredo-pasta',
-    restaurantId: 'rest-pasta-bowl',
-    restaurantName: 'The Pasta Bowl',
-    name: DISHES[2].name,
-    image: DISHES[2].image,
-    basePrice: 12.49,
+    cartItemId: 'dish-cheese-burger__',
+    dishId: 'dish-cheese-burger',
+    name: DISHES[0].name,
+    category: DISHES[0].category,
+    image: DISHES[0].image,
+    basePrice: 8.99,
     selectedExtras: [],
     quantity: 1,
-    unitTotal: 12.49,
+    unitTotal: 8.99,
   },
   {
     cartItemId: 'dish-margherita-pizza__',
     dishId: 'dish-margherita-pizza',
-    restaurantId: 'rest-pasta-bowl',
-    restaurantName: 'The Pasta Bowl',
-    name: DISHES[3].name,
-    image: DISHES[3].image,
-    basePrice: 11.99,
-    selectedExtras: [],
-    quantity: 1,
-    unitTotal: 11.99,
-  },
-  {
-    cartItemId: 'dish-garlic-bread__',
-    dishId: 'dish-garlic-bread',
-    restaurantId: 'rest-pasta-bowl',
-    restaurantName: 'The Pasta Bowl',
     name: DISHES[4].name,
+    category: DISHES[4].category,
     image: DISHES[4].image,
-    basePrice: 4.49,
+    basePrice: 11.49,
     selectedExtras: [],
     quantity: 1,
-    unitTotal: 4.49,
+    unitTotal: 11.49,
   },
 ];
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [routeHistory, setRouteHistory] = useState<PageRoute[]>(['home']);
-  const [selectedRestaurantId, setSelectedRestaurantId] = useState<string>('rest-pasta-bowl');
-  const [selectedDishId, setSelectedDishId] = useState<string>('dish-classic-cheeseburger');
+  const [selectedDishId, setSelectedDishId] = useState<string>('dish-cheese-burger');
   const [selectedOrderId, setSelectedOrderId] = useState<string>('#FLV12345678');
   const [searchInitialQuery, setSearchInitialQuery] = useState<string>('');
 
   const [cart, setCart] = useState<CartItem[]>(() => loadFromStorage('cart', INITIAL_CART));
   const [orderNote, setOrderNote] = useState<string>(() => loadFromStorage('orderNote', ''));
   const [activePromo, setActivePromo] = useState<PromoOffer | null>(() =>
-    loadFromStorage('activePromo', PROMO_OFFERS[3]),
+    loadFromStorage('activePromo', PROMO_OFFERS[0]),
   );
 
-  const [favoriteRestaurantIds, setFavoriteRestaurantIds] = useState<string[]>(() =>
-    loadFromStorage('favRestaurants', [
-      'rest-burger-house',
-      'rest-sushi-world',
-      'rest-pasta-bowl',
-      'rest-healthy-bites',
-    ]),
-  );
   const [favoriteDishIds, setFavoriteDishIds] = useState<string[]>(() =>
-    loadFromStorage('favDishes', ['dish-classic-cheeseburger', 'dish-alfredo-pasta']),
+    loadFromStorage('favDishes', [
+      'dish-cheese-burger',
+      'dish-alfredo-pasta',
+      'dish-strawberry-cheesecake',
+    ]),
   );
 
   const [orders, setOrders] = useState<Order[]>(() => loadFromStorage('orders', DEFAULT_ORDERS));
@@ -191,7 +168,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => saveToStorage('cart', cart), [cart]);
   useEffect(() => saveToStorage('orderNote', orderNote), [orderNote]);
   useEffect(() => saveToStorage('activePromo', activePromo), [activePromo]);
-  useEffect(() => saveToStorage('favRestaurants', favoriteRestaurantIds), [favoriteRestaurantIds]);
   useEffect(() => saveToStorage('favDishes', favoriteDishIds), [favoriteDishIds]);
   useEffect(() => saveToStorage('orders', orders), [orders]);
   useEffect(() => saveToStorage('profile', profile), [profile]);
@@ -200,6 +176,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => saveToStorage('paymentMethods', paymentMethods), [paymentMethods]);
   useEffect(() => saveToStorage('selectedPaymentMethodId', selectedPaymentMethodId), [selectedPaymentMethodId]);
   useEffect(() => saveToStorage('settings', settings), [settings]);
+  useEffect(() => {
+    const isDark = settings.theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  }, [settings.theme]);
   useEffect(() => saveToStorage('notifications', notifications), [notifications]);
 
   const dismissToast = useCallback((id: string) => {
@@ -218,7 +199,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const navigate = useCallback((nextRoute: PageRoute, params?: NavigateParams) => {
-    if (params?.restaurantId) setSelectedRestaurantId(params.restaurantId);
     if (params?.dishId) setSelectedDishId(params.dishId);
     if (params?.orderId) setSelectedOrderId(params.orderId);
     if (params?.searchQuery !== undefined) setSearchInitialQuery(params.searchQuery);
@@ -239,20 +219,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const primaryRestaurant = useMemo(() => {
-    const firstId = cart[0]?.restaurantId;
-    return RESTAURANTS.find((r) => r.id === firstId) ?? RESTAURANTS[0];
-  }, [cart]);
-
   const pricing = useMemo(
     () =>
       calculateCartPricing(
         cart,
-        primaryRestaurant?.deliveryFee ?? 1.99,
-        primaryRestaurant?.freeDeliveryOver,
+        SHOP_INFO.deliveryFee,
+        SHOP_INFO.freeDeliveryOver,
         activePromo,
       ),
-    [cart, primaryRestaurant, activePromo],
+    [cart, activePromo],
   );
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
@@ -279,9 +254,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           {
             cartItemId,
             dishId: dish.id,
-            restaurantId: dish.restaurantId,
-            restaurantName: dish.restaurantName,
             name: dish.name,
+            category: dish.category,
             image: dish.image,
             basePrice: dish.price,
             selectedExtras,
@@ -348,22 +322,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast('Promokod olib tashlandi', undefined, 'info');
   }, [showToast]);
 
-  const toggleFavoriteRestaurant = useCallback(
-    (id: string) => {
-      const target = RESTAURANTS.find((r) => r.id === id);
-      setFavoriteRestaurantIds((prev) => {
-        const exists = prev.includes(id);
-        showToast(
-          exists ? 'Sevimlilardan olib tashlandi' : 'Sevimlilarga saqlandi',
-          target?.name,
-          exists ? 'info' : 'success',
-        );
-        return exists ? prev.filter((item) => item !== id) : [id, ...prev];
-      });
-    },
-    [showToast],
-  );
-
   const toggleFavoriteDish = useCallback(
     (id: string) => {
       const target = DISHES.find((d) => d.id === id);
@@ -408,15 +366,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (cart.length === 0) return null;
       const addr = addresses.find((a) => a.id === addressId) ?? addresses[0];
       const pay = paymentMethods.find((p) => p.id === paymentMethodId) ?? paymentMethods[0];
-      const rest = primaryRestaurant;
       const newOrderId = generateOrderId();
 
       const newOrder: Order = {
         id: newOrderId,
-        restaurantId: rest.id,
-        restaurantName: rest.name,
-        restaurantImage: rest.heroImage,
-        restaurantAddress: rest.address,
+        coverImage: cart[0].image,
         items: [...cart],
         subtotal: pricing.subtotal,
         deliveryFee: pricing.deliveryFee,
@@ -427,7 +381,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         address: addr,
         paymentMethodTitle: pay.title,
         status: 'confirmed',
-        estimatedDelivery: rest.deliveryTime,
+        estimatedDelivery: SHOP_INFO.deliveryTime,
         createdAt: `Bugun • ${formatCurrentTime()}`,
         courier: {
           name: 'John Doe',
@@ -452,7 +406,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         {
           id: `notif-${Date.now()}`,
           title: `Buyurtma ${newOrder.id} tasdiqlandi`,
-          message: `${rest.name} buyurtmangizni qabul qildi. Taxminiy vaqt: ${rest.deliveryTime}.`,
+          message: `${SHOP_INFO.kitchenName} buyurtmangizni qabul qildi. Taxminiy vaqt: ${SHOP_INFO.deliveryTime}.`,
           time: 'Hozirgina',
           read: false,
           type: 'order',
@@ -463,7 +417,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActivePromo(null);
       return newOrder;
     },
-    [cart, addresses, paymentMethods, primaryRestaurant, pricing, activePromo, orderNote, clearCart],
+    [cart, addresses, paymentMethods, pricing, activePromo, orderNote, clearCart],
   );
 
   // Automatic simulated progression for the latest confirmed/preparing order
@@ -487,7 +441,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           cartItemId: `${item.dishId}__reorder_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
         })),
       );
-      showToast('Buyurtma savatchaga qo‘shildi', `${order.restaurantName} taomlari rasmiylashtirishga tayyor`);
+      showToast('Buyurtma savatchaga qo‘shildi', 'Taomlar rasmiylashtirishga tayyor');
       navigate('cart');
     },
     [navigate, showToast],
@@ -571,7 +525,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const value: AppContextValue = {
     route,
-    selectedRestaurantId,
     selectedDishId,
     selectedOrderId,
     searchInitialQuery,
@@ -590,9 +543,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     clearCart,
     applyPromoCode,
     removePromoCode,
-    favoriteRestaurantIds,
     favoriteDishIds,
-    toggleFavoriteRestaurant,
     toggleFavoriteDish,
     orders,
     lastConfirmedOrderId,

@@ -15,10 +15,10 @@ import type { Order, OrderStatus } from '../types';
 import { formatCurrency } from '../utils/format';
 
 const STATUS_BADGE: Record<OrderStatus, { label: string; cls: string }> = {
-  confirmed: { label: 'Tasdiqlandi', cls: 'bg-sky-500/15 text-sky-400' },
-  preparing: { label: 'Tayyorlanmoqda', cls: 'bg-[#FF8A24]/15 text-[#FF8A24]' },
-  on_the_way: { label: 'Yo‘lda', cls: 'bg-[#75B943]/15 text-[#75B943]' },
-  delivered: { label: 'Yetkazib berildi', cls: 'bg-[#75B943]/15 text-[#75B943]' },
+  confirmed: { label: 'Tasdiqlandi', cls: 'bg-sky-100 text-sky-700' },
+  preparing: { label: 'Tayyorlanmoqda', cls: 'bg-[#FFF4CC] text-[#B45309]' },
+  on_the_way: { label: 'Yo‘lda', cls: 'bg-[#DCFCE7] text-[#15803D]' },
+  delivered: { label: 'Yetkazib berildi', cls: 'bg-[#DCFCE7] text-[#15803D]' },
 };
 
 export const OrdersPage: React.FC = () => {
@@ -42,20 +42,22 @@ export const OrdersPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">Buyurtmalar</h1>
-          <p className="text-xs sm:text-sm text-[#A0A5AD] mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
+            Buyurtmalar
+          </h1>
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Faol yetkazmalarni kuzating yoki avvalgi sevimli buyurtmalarni takrorlang
           </p>
         </div>
 
-        <div className="inline-flex rounded-2xl bg-[#111418] border border-white/[0.07] p-1 self-start">
+        <div className="inline-flex rounded-full bg-white border border-[#EAECEF] p-1 self-start shadow-2xs">
           <button
             type="button"
             onClick={() => setTab('current')}
-            className={`rounded-xl px-5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`rounded-full px-5 py-2 text-xs font-bold transition-colors cursor-pointer ${
               tab === 'current'
-                ? 'bg-[#FF650D] text-white'
-                : 'text-[#A0A5AD] hover:text-white'
+                ? 'bg-[#FFC107] text-[#111318]'
+                : 'text-[#6B7280] hover:text-[#111318]'
             }`}
           >
             Joriy ({currentOrders.length})
@@ -63,8 +65,8 @@ export const OrdersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setTab('past')}
-            className={`rounded-xl px-5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              tab === 'past' ? 'bg-[#FF650D] text-white' : 'text-[#A0A5AD] hover:text-white'
+            className={`rounded-full px-5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+              tab === 'past' ? 'bg-[#FFC107] text-[#111318]' : 'text-[#6B7280] hover:text-[#111318]'
             }`}
           >
             Avvalgi ({pastOrders.length})
@@ -78,7 +80,7 @@ export const OrdersPage: React.FC = () => {
             icon={ReceiptText}
             title="Hozircha faol buyurtmalar yo‘q"
             description="Buyurtma berganingizda uning jonli holatini shu yerda kuzatishingiz mumkin."
-            actionLabel="Restoranlarni ko‘rish"
+            actionLabel="Menyuni ko‘rish"
             onAction={() => navigate('home')}
           />
         ) : (
@@ -89,34 +91,38 @@ export const OrdersPage: React.FC = () => {
               return (
                 <div
                   key={order.id}
-                  className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-5"
+                  className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-5 shadow-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <FoodImage
-                        src={order.restaurantImage}
-                        alt={order.restaurantName}
+                        src={order.coverImage}
+                        alt={order.id}
                         className="h-14 w-14 rounded-2xl shrink-0"
                       />
                       <div>
-                        <h3 className="font-display text-base font-bold text-white">
-                          {order.restaurantName}
+                        <h3 className="font-display text-base font-bold text-[#111318]">
+                          Buyurtma {order.id}
                         </h3>
-                        <p className="text-xs text-[#A0A5AD]">Buyurtma ID: {order.id}</p>
-                        <p className="text-xs text-white/80 mt-0.5">{order.estimatedDelivery}</p>
+                        <p className="text-xs text-[#6B7280] truncate max-w-[210px]">
+                          {order.items.map((i) => i.name).join(', ')}
+                        </p>
+                        <p className="text-xs text-[#111318] font-medium mt-0.5">
+                          {order.estimatedDelivery}
+                        </p>
                       </div>
                     </div>
-                    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.cls}`}>
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${badge.cls}`}>
                       {badge.label}
                     </span>
                   </div>
 
-                  {/* Horizontal 4-step tracker matching reference */}
+                  {/* Horizontal 4-step tracker */}
                   <div className="relative flex items-center justify-between px-2">
-                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-white/10" />
+                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#EAECEF]" />
                     <div
                       style={{ width: `${(activeIdx / 3) * 84}%` }}
-                      className="absolute left-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#FF650D] transition-all duration-500"
+                      className="absolute left-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#FFC107] transition-all duration-500"
                     />
                     {statusSteps.map((step, i) => {
                       const Icon = step.icon;
@@ -126,8 +132,8 @@ export const OrdersPage: React.FC = () => {
                           key={step.key}
                           className={`relative z-10 h-9 w-9 rounded-full flex items-center justify-center transition-colors ${
                             done
-                              ? 'bg-[#FF650D] text-white shadow-md shadow-[#FF650D]/30'
-                              : 'bg-[#111418] border border-white/15 text-[#A0A5AD]'
+                              ? 'bg-[#FFC107] text-[#111318] shadow-sm'
+                              : 'bg-[#F8F9FB] border border-[#E5E7EB] text-[#9CA3AF]'
                           }`}
                         >
                           <Icon size={16} />
@@ -136,18 +142,18 @@ export const OrdersPage: React.FC = () => {
                     })}
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#EAECEF]">
                     <button
                       type="button"
                       onClick={() => setDetailOrder(order)}
-                      className="text-xs font-semibold text-[#A0A5AD] hover:text-white cursor-pointer"
+                      className="text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
                     >
                       Tafsilotlarni ko‘rish ({order.items.length} ta taom)
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('tracking', { orderId: order.id })}
-                      className="rounded-xl bg-[#FF650D] hover:bg-[#FF8A24] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                      className="rounded-full bg-[#111318] hover:bg-[#232730] px-4 py-2 text-xs font-bold text-white cursor-pointer"
                     >
                       Kuzatish →
                     </button>
@@ -170,42 +176,44 @@ export const OrdersPage: React.FC = () => {
           {pastOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-4 sm:p-5 flex flex-col justify-between gap-4"
+              className="rounded-3xl bg-white border border-[#EAECEF] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3.5">
                   <FoodImage
-                    src={order.restaurantImage}
-                    alt={order.restaurantName}
+                    src={order.coverImage}
+                    alt={order.id}
                     className="h-16 w-16 rounded-2xl shrink-0"
                   />
                   <div>
-                    <h3 className="font-display text-base font-bold text-white">
-                      {order.restaurantName}
+                    <h3 className="font-display text-base font-bold text-[#111318]">
+                      {order.items.map((i) => i.name).join(', ')}
                     </h3>
-                    <p className="text-xs text-[#A0A5AD] mt-0.5">{order.createdAt}</p>
+                    <p className="text-xs text-[#6B7280] mt-0.5">
+                      {order.id} • {order.createdAt}
+                    </p>
                     <div className="flex items-center gap-2.5 mt-1.5">
-                      <span className="font-display text-sm font-bold text-white">
+                      <span className="font-display text-sm font-extrabold text-[#111318]">
                         {formatCurrency(order.total)}
                       </span>
-                      <span className="text-xs font-semibold text-[#75B943]">Yetkazib berildi</span>
+                      <span className="text-xs font-bold text-[#16A34A]">Yetkazib berildi</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#EAECEF]">
                 <button
                   type="button"
                   onClick={() => setDetailOrder(order)}
-                  className="text-xs font-semibold text-[#A0A5AD] hover:text-white cursor-pointer"
+                  className="text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
                 >
                   Buyurtma tafsilotlari
                 </button>
                 <button
                   type="button"
                   onClick={() => reorder(order)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF650D]/15 border border-[#FF650D]/40 hover:bg-[#FF650D] text-[#FF8A24] hover:text-white px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-[#111318] px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   Qayta buyurtma
@@ -220,33 +228,33 @@ export const OrdersPage: React.FC = () => {
       <Modal
         open={Boolean(detailOrder)}
         onClose={() => setDetailOrder(null)}
-        title={detailOrder?.restaurantName ?? 'Buyurtma tafsilotlari'}
-        subtitle={detailOrder ? `${detailOrder.id} • ${detailOrder.createdAt}` : undefined}
+        title={detailOrder ? `Buyurtma ${detailOrder.id}` : 'Buyurtma tafsilotlari'}
+        subtitle={detailOrder ? detailOrder.createdAt : undefined}
       >
         {detailOrder && (
           <div className="space-y-4 text-sm">
             <div className="space-y-2.5">
               {detailOrder.items.map((item) => (
                 <div key={item.cartItemId} className="flex justify-between text-xs">
-                  <span className="text-white">
+                  <span className="text-[#111318] font-medium">
                     {item.quantity}× {item.name}
                   </span>
-                  <span className="text-white font-semibold">
+                  <span className="text-[#111318] font-bold">
                     {formatCurrency(item.unitTotal * item.quantity)}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="pt-3 border-t border-white/[0.08] space-y-1.5 text-xs">
-              <div className="flex justify-between text-[#A0A5AD]">
+            <div className="pt-3 border-t border-[#EAECEF] space-y-1.5 text-xs">
+              <div className="flex justify-between text-[#6B7280]">
                 <span>To‘lov usuli</span>
-                <span className="text-white">{detailOrder.paymentMethodTitle}</span>
+                <span className="text-[#111318] font-medium">{detailOrder.paymentMethodTitle}</span>
               </div>
-              <div className="flex justify-between text-[#A0A5AD]">
+              <div className="flex justify-between text-[#6B7280]">
                 <span>Manzil</span>
-                <span className="text-white">{detailOrder.address.street}</span>
+                <span className="text-[#111318] font-medium">{detailOrder.address.street}</span>
               </div>
-              <div className="flex justify-between font-bold text-sm text-white pt-2">
+              <div className="flex justify-between font-bold text-sm text-[#111318] pt-2">
                 <span>Jami</span>
                 <span>{formatCurrency(detailOrder.total)}</span>
               </div>
@@ -258,7 +266,7 @@ export const OrdersPage: React.FC = () => {
                 setDetailOrder(null);
                 reorder(target);
               }}
-              className="w-full h-11 rounded-2xl bg-[#FF650D] hover:bg-[#FF8A24] text-xs font-bold text-white cursor-pointer"
+              className="w-full h-11 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-xs font-bold text-[#111318] cursor-pointer"
             >
               Barchasini qayta buyurtma qilish
             </button>

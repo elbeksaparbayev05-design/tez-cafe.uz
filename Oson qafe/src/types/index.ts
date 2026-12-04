@@ -1,6 +1,5 @@
 export type PageRoute =
   | 'home'
-  | 'restaurant'
   | 'food'
   | 'search'
   | 'offers'
@@ -12,7 +11,14 @@ export type PageRoute =
   | 'orders'
   | 'profile';
 
-export type FoodCategory = 'All' | 'Burger' | 'Pizza' | 'Sushi' | 'Healthy' | 'Pasta';
+export type FoodCategory =
+  | 'All'
+  | 'Burger'
+  | 'Pizza'
+  | 'Pasta'
+  | 'Salad'
+  | 'Desserts'
+  | 'Drinks';
 
 export interface DishExtra {
   id: string;
@@ -29,8 +35,6 @@ export interface NutritionInfo {
 
 export interface Dish {
   id: string;
-  restaurantId: string;
-  restaurantName: string;
   name: string;
   description: string;
   category: Exclude<FoodCategory, 'All'>;
@@ -49,42 +53,11 @@ export interface Dish {
   nutrition: NutritionInfo;
 }
 
-export interface RestaurantReview {
-  id: string;
-  author: string;
-  avatar: string;
-  rating: number;
-  date: string;
-  comment: string;
-}
-
-export interface Restaurant {
-  id: string;
-  name: string;
-  cuisines: string[];
-  categories: Exclude<FoodCategory, 'All'>[];
-  rating: number;
-  reviewCount: number;
-  deliveryTime: string;
-  deliveryFee: number;
-  freeDeliveryOver?: number;
-  distance: string;
-  address: string;
-  hours: string;
-  promoBanner?: string;
-  heroImage: string;
-  thumbnailImage: string;
-  galleryImages: string[];
-  isPopular?: boolean;
-  reviews: RestaurantReview[];
-}
-
 export interface CartItem {
   cartItemId: string;
   dishId: string;
-  restaurantId: string;
-  restaurantName: string;
   name: string;
+  category: Exclude<FoodCategory, 'All'>;
   image: string;
   basePrice: number;
   selectedExtras: DishExtra[];
@@ -141,10 +114,7 @@ export interface OrderTimelineStep {
 
 export interface Order {
   id: string;
-  restaurantId: string;
-  restaurantName: string;
-  restaurantImage: string;
-  restaurantAddress: string;
+  coverImage: string;
   items: CartItem[];
   subtotal: number;
   deliveryFee: number;
@@ -175,7 +145,10 @@ export interface UserProfile {
   memberSince: string;
 }
 
+export type ThemeMode = 'light' | 'dark';
+
 export interface AppSettings {
+  theme: ThemeMode;
   pushNotifications: boolean;
   orderUpdatesSms: boolean;
   promoEmails: boolean;

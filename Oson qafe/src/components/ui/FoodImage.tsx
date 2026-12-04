@@ -14,18 +14,18 @@ export const FoodImage: React.FC<FoodImageProps> = ({ src, alt, className = '' }
   if (errored || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#1C2128] to-[#111418] text-[#A0A5AD] ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F3F4F6] text-[#6B7280] ${className}`}
         aria-label={alt}
       >
-        <UtensilsCrossed size={24} className="text-[#FF650D]/70 mb-1" />
+        <UtensilsCrossed size={24} className="text-[#F59E0B] mb-1" />
         <span className="text-[10px] font-medium px-2 text-center line-clamp-1">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#171B20] ${className}`}>
-      {!loaded && <div className="absolute inset-0 animate-pulse bg-[#1E232A]" />}
+    <div className={`relative overflow-hidden bg-[#F3F4F6] ${className}`}>
+      {!loaded && <div className="absolute inset-0 animate-pulse bg-[#EAECEF]" />}
       <img
         src={src}
         alt={alt}

@@ -14,42 +14,44 @@ export const OrderConfirmedPage: React.FC = () => {
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 16 }}
-        className="mx-auto h-28 w-28 rounded-full bg-[#75B943]/15 border border-[#75B943]/30 flex items-center justify-center relative"
+        className="mx-auto h-28 w-28 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] flex items-center justify-center relative"
       >
-        <div className="h-20 w-20 rounded-full bg-[#75B943] text-[#080A0C] flex items-center justify-center shadow-2xl shadow-[#75B943]/35">
+        <div className="h-20 w-20 rounded-full bg-[#16A34A] text-white flex items-center justify-center shadow-xl shadow-[#16A34A]/25">
           <Check size={40} strokeWidth={3} />
         </div>
       </motion.div>
 
       <div className="space-y-2">
-        <h1 className="font-display text-3xl font-extrabold text-white">Buyurtma tasdiqlandi!</h1>
-        <p className="text-sm text-[#A0A5AD]">
-          Ajoyib! <span className="text-white font-semibold">{order.restaurantName}</span> restoranidan buyurtmangiz muvaffaqiyatli qabul qilindi.
+        <h1 className="font-display text-3xl font-extrabold text-[#111318]">
+          Buyurtma tasdiqlandi!
+        </h1>
+        <p className="text-sm text-[#6B7280]">
+          Ajoyib! <span className="text-[#111318] font-semibold">Flavoro Oshxonasi</span> buyurtmangizni muvaffaqiyatli qabul qildi.
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-3 text-sm text-left">
+      <div className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-3 text-sm text-left shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-[#A0A5AD]">Buyurtma ID</span>
-          <span className="font-mono font-bold text-white">{order.id}</span>
+          <span className="text-[#6B7280]">Buyurtma ID</span>
+          <span className="font-mono font-bold text-[#111318]">{order.id}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-[#A0A5AD]">Taxminiy yetkazish vaqti</span>
-          <span className="font-semibold text-[#75B943]">{order.estimatedDelivery}</span>
+          <span className="text-[#6B7280]">Taxminiy yetkazish vaqti</span>
+          <span className="font-bold text-[#16A34A]">{order.estimatedDelivery}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-[#A0A5AD]">To‘lov usuli</span>
-          <span className="text-white">{order.paymentMethodTitle}</span>
+          <span className="text-[#6B7280]">To‘lov usuli</span>
+          <span className="text-[#111318] font-medium">{order.paymentMethodTitle}</span>
         </div>
-        <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-          <span className="font-semibold text-white">Jami to‘landi</span>
-          <span className="font-display font-bold text-lg text-[#FF8A24]">
+        <div className="pt-3 border-t border-[#EAECEF] flex items-center justify-between">
+          <span className="font-bold text-[#111318]">Jami to‘landi</span>
+          <span className="font-display font-extrabold text-lg text-[#D97706]">
             {formatCurrency(order.total)}
           </span>
         </div>
       </div>
 
-      <p className="text-xs text-[#A0A5AD]">
+      <p className="text-xs text-[#6B7280]">
         Buyurtma holati haqida jonli bildirishnomalar va kuzatuv sahifasida xabar olasiz.
       </p>
 
@@ -57,7 +59,7 @@ export const OrderConfirmedPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('home')}
-          className="w-full h-13 rounded-2xl bg-gradient-to-r from-[#FF650D] to-[#FF8A24] hover:brightness-105 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-[#FF650D]/25 cursor-pointer"
+          className="w-full h-13 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-[#111318] font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#FFC107]/25 cursor-pointer"
         >
           <ShoppingBag size={18} />
           Xaridni davom ettirish
@@ -66,9 +68,9 @@ export const OrderConfirmedPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('tracking', { orderId: order.id })}
-          className="w-full h-13 rounded-2xl bg-[#171B20] border border-white/10 hover:border-[#FF650D]/50 text-white font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-13 rounded-full bg-[#111318] hover:bg-[#232730] text-white font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
-          <Navigation size={17} className="text-[#FF650D]" />
+          <Navigation size={17} className="text-[#FFC107]" />
           Buyurtma holatini ko‘rish
         </button>
       </div>

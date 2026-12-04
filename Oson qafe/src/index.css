@@ -1,32 +1,46 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-bg-primary: #080A0C;
-  --color-bg-secondary: #111418;
-  --color-bg-card: #171B20;
-  --color-bg-elevated: #1E232A;
-  --color-accent: #FF650D;
-  --color-accent-warm: #FF8A24;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #A0A5AD;
-  --color-success: #75B943;
-  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-bg-primary: #F8F9FB;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-elevated: #F2F4F7;
+  --color-accent: #FFC107;
+  --color-accent-warm: #F59E0B;
+  --color-ink: #111318;
+  --color-text-secondary: #6B7280;
+  --color-success: #16A34A;
+  --color-border-subtle: #EAECEF;
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif-italic: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #080A0C;
-    color: #FFFFFF;
+    background-color: #F8F9FB;
+    color: #111318;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
-  body {
+  html.dark {
     background-color: #080A0C;
     color: #FFFFFF;
+  }
+
+  body {
+    background-color: #F8F9FB;
+    color: #111318;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #080A0C;
+    color: #FFFFFF;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -34,26 +48,38 @@
   }
 }
 
-/* Custom sleek dark scrollbar */
+.font-mood {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+html.dark ::-webkit-scrollbar-track {
   background: #080A0C;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232830;
+  background: #D1D5DB;
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #FF650D;
+html.dark ::-webkit-scrollbar-thumb {
+  background: #232830;
 }
 
-/* Hide scrollbars for horizontal carousels while keeping scroll functional */
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC107;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

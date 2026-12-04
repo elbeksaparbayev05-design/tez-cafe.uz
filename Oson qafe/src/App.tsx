@@ -15,18 +15,15 @@ import { OrderConfirmedPage } from './pages/OrderConfirmedPage';
 import { OrdersPage } from './pages/OrdersPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { ProfilePage } from './pages/ProfilePage';
-import { RestaurantDetailPage } from './pages/RestaurantDetailPage';
 import { SearchPage } from './pages/SearchPage';
 
 const AppShell: React.FC = () => {
-  const { route, selectedRestaurantId, selectedDishId, selectedOrderId } = useApp();
+  const { route, selectedDishId, selectedOrderId } = useApp();
 
   const renderPage = () => {
     switch (route) {
       case 'home':
         return <HomePage />;
-      case 'restaurant':
-        return <RestaurantDetailPage key={selectedRestaurantId} />;
       case 'food':
         return <FoodDetailsPage key={selectedDishId} />;
       case 'search':
@@ -53,7 +50,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080A0C] text-white flex">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#111318] flex">
       <DesktopSidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">

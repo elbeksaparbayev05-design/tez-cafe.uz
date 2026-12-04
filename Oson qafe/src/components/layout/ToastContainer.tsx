@@ -19,10 +19,10 @@ export const ToastContainer: React.FC = () => {
 
           const accent =
             toast.variant === 'warning'
-              ? 'text-[#FF8A24]'
+              ? 'text-[#D97706]'
               : toast.variant === 'info'
-                ? 'text-sky-400'
-                : 'text-[#75B943]';
+                ? 'text-sky-600'
+                : 'text-[#16A34A]';
 
           return (
             <motion.div
@@ -30,19 +30,19 @@ export const ToastContainer: React.FC = () => {
               initial={{ opacity: 0, x: 40, scale: 0.96 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.96 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-[#171B20]/95 backdrop-blur-xl border border-white/10 p-3.5 shadow-2xl"
+              className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-white border border-[#EAECEF] p-3.5 shadow-xl"
             >
               <Icon size={19} className={`${accent} shrink-0 mt-0.5`} />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-white">{toast.title}</p>
+                <p className="text-xs font-bold text-[#111318]">{toast.title}</p>
                 {toast.description && (
-                  <p className="text-[11px] text-[#A0A5AD] mt-0.5">{toast.description}</p>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">{toast.description}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="text-[#A0A5AD] hover:text-white cursor-pointer"
+                className="text-[#9CA3AF] hover:text-[#111318] cursor-pointer"
                 aria-label="Bildirishnomani yopish"
               >
                 <X size={15} />

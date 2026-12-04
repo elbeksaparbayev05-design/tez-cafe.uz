@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Modal } from '../components/ui/Modal';
 import { useApp } from '../context/AppContext';
+import { SHOP_INFO } from '../data/mockData';
 import type { OrderStatus } from '../types';
 
 const STATUS_PROGRESS: Record<OrderStatus, { x: number; y: number; title: string; subtitle: string }> = {
@@ -21,7 +22,7 @@ const STATUS_PROGRESS: Record<OrderStatus, { x: number; y: number; title: string
     x: 24,
     y: 72,
     title: 'Buyurtma tasdiqlandi',
-    subtitle: 'Restoran buyurtmangizni ko‘rib chiqmoqda.',
+    subtitle: 'Oshxonamiz buyurtmangizni ko‘rib chiqmoqda.',
   },
   preparing: {
     x: 42,
@@ -78,14 +79,16 @@ export const OrderTrackingPage: React.FC = () => {
             type="button"
             onClick={goBack}
             aria-label="Orqaga"
-            className="h-10 w-10 rounded-full bg-[#171B20] border border-white/10 flex items-center justify-center text-white hover:border-white/25 cursor-pointer"
+            className="h-10 w-10 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center text-[#111318] hover:border-[#D1D5DB] shadow-2xs cursor-pointer"
           >
             <ArrowLeft size={18} />
           </button>
           <div>
-            <h1 className="font-display text-2xl font-extrabold text-white">Buyurtmani kuzatish</h1>
-            <p className="text-xs text-[#A0A5AD]">
-              {order.id} • {order.restaurantName}
+            <h1 className="font-display text-2xl font-extrabold text-[#111318]">
+              Buyurtmani kuzatish
+            </h1>
+            <p className="text-xs text-[#6B7280]">
+              {order.id} • {SHOP_INFO.kitchenName}
             </p>
           </div>
         </div>
@@ -94,7 +97,7 @@ export const OrderTrackingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => advanceOrderStatus(order.id)}
-            className="rounded-xl bg-[#171B20] border border-[#FF650D]/40 hover:bg-[#FF650D]/15 px-3.5 py-2 text-xs font-semibold text-[#FF8A24] transition-colors cursor-pointer"
+            className="rounded-full bg-[#FFF9E6] border border-[#FDE68A] hover:bg-[#FFC107]/30 px-4 py-2 text-xs font-bold text-[#B45309] transition-colors cursor-pointer"
           >
             Keyingi bosqichni sinash →
           </button>
@@ -102,62 +105,61 @@ export const OrderTrackingPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Map-style Live Tracking Interface */}
-        <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-[#14181F] border border-white/[0.08] h-80 sm:h-[420px] shadow-2xl">
-          {/* Stylized City Map Grid SVG */}
+        {/* Map-style Live Tracking Interface (Light Map) */}
+        <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-[#F3F4F6] border border-[#EAECEF] h-80 sm:h-[420px] shadow-md">
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            className="h-full w-full opacity-80"
+            className="h-full w-full"
           >
             <defs>
-              <pattern id="cityGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <pattern id="cityGridLight" width="10" height="10" patternUnits="userSpaceOnUse">
                 <path
                   d="M 10 0 L 0 0 0 10"
                   fill="none"
-                  stroke="rgba(255,255,255,0.05)"
+                  stroke="rgba(17,24,39,0.05)"
                   strokeWidth="0.35"
                 />
               </pattern>
             </defs>
-            <rect width="100" height="100" fill="#12161C" />
-            <rect width="100" height="100" fill="url(#cityGrid)" />
+            <rect width="100" height="100" fill="#F1F3F6" />
+            <rect width="100" height="100" fill="url(#cityGridLight)" />
 
             {/* Stylized avenues & park block */}
-            <rect x="12" y="18" width="22" height="16" rx="2" fill="#16221B" />
-            <rect x="52" y="60" width="26" height="18" rx="2" fill="#181D25" />
-            <path d="M 0 48 L 100 42" stroke="#1E2530" strokeWidth="2.5" />
-            <path d="M 35 0 L 42 100" stroke="#1E2530" strokeWidth="2" />
-            <path d="M 72 0 L 68 100" stroke="#1E2530" strokeWidth="1.6" />
+            <rect x="12" y="18" width="22" height="16" rx="2" fill="#DCFCE7" />
+            <rect x="52" y="60" width="26" height="18" rx="2" fill="#E5E7EB" />
+            <path d="M 0 48 L 100 42" stroke="#FFFFFF" strokeWidth="3.2" />
+            <path d="M 35 0 L 42 100" stroke="#FFFFFF" strokeWidth="2.4" />
+            <path d="M 72 0 L 68 100" stroke="#FFFFFF" strokeWidth="2" />
 
             {/* Route Line */}
             <path
               d="M 22 74 Q 44 62 56 48 T 82 30"
               fill="none"
-              stroke="#FF650D"
-              strokeWidth="1.4"
+              stroke="#F59E0B"
+              strokeWidth="1.6"
               strokeDasharray="2.2 1.8"
             />
           </svg>
 
           {/* Estimated Arrival Floating Pill */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 rounded-2xl bg-[#080A0C]/90 backdrop-blur-md border border-white/10 px-5 py-2.5 text-center shadow-xl">
-            <p className="text-[11px] text-[#A0A5AD]">Taxminiy yetib kelish</p>
-            <p className="font-display text-lg font-extrabold text-white">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EAECEF] px-5 py-2.5 text-center shadow-lg">
+            <p className="text-[11px] text-[#6B7280]">Taxminiy yetib kelish</p>
+            <p className="font-display text-lg font-extrabold text-[#111318]">
               {order.status === 'delivered' ? 'Yetib keldi' : order.estimatedDelivery}
             </p>
           </div>
 
-          {/* Restaurant Pin */}
+          {/* Kitchen Pin */}
           <div
             style={{ left: '22%', top: '74%' }}
             className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
           >
-            <div className="h-9 w-9 rounded-full bg-[#171B20] border-2 border-[#FF8A24] text-[#FF8A24] flex items-center justify-center shadow-lg">
+            <div className="h-9 w-9 rounded-full bg-white border-2 border-[#FFC107] text-[#D97706] flex items-center justify-center shadow-md">
               <Store size={16} />
             </div>
-            <span className="mt-1 rounded-md bg-[#080A0C]/85 px-2 py-0.5 text-[10px] font-semibold text-white whitespace-nowrap">
-              {order.restaurantName}
+            <span className="mt-1 rounded-md bg-white/95 border border-[#EAECEF] px-2 py-0.5 text-[10px] font-bold text-[#111318] whitespace-nowrap shadow-xs">
+              {SHOP_INFO.kitchenName}
             </span>
           </div>
 
@@ -166,10 +168,10 @@ export const OrderTrackingPage: React.FC = () => {
             style={{ left: '82%', top: '30%' }}
             className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
           >
-            <div className="h-9 w-9 rounded-full bg-[#FF650D] text-white flex items-center justify-center shadow-lg shadow-[#FF650D]/40">
+            <div className="h-9 w-9 rounded-full bg-[#111318] text-[#FFC107] flex items-center justify-center shadow-lg">
               <Home size={16} />
             </div>
-            <span className="mt-1 rounded-md bg-[#080A0C]/85 px-2 py-0.5 text-[10px] font-semibold text-white whitespace-nowrap">
+            <span className="mt-1 rounded-md bg-white/95 border border-[#EAECEF] px-2 py-0.5 text-[10px] font-bold text-[#111318] whitespace-nowrap shadow-xs">
               Sizning manzilingiz
             </span>
           </div>
@@ -181,8 +183,8 @@ export const OrderTrackingPage: React.FC = () => {
             className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
           >
             <div className="relative">
-              <span className="absolute inset-0 rounded-full bg-[#75B943]/40 animate-ping" />
-              <div className="relative h-10 w-10 rounded-full bg-[#75B943] text-[#080A0C] flex items-center justify-center shadow-xl border-2 border-[#080A0C]">
+              <span className="absolute inset-0 rounded-full bg-[#16A34A]/35 animate-ping" />
+              <div className="relative h-10 w-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center shadow-xl border-2 border-white">
                 <Bike size={18} strokeWidth={2.5} />
               </div>
             </div>
@@ -192,19 +194,19 @@ export const OrderTrackingPage: React.FC = () => {
         {/* Right Panel: Rider + Timeline + Info */}
         <div className="lg:col-span-5 space-y-4">
           {/* Status Banner */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 space-y-4">
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-4 shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-[#75B943]/15 text-[#75B943] flex items-center justify-center shrink-0">
+              <div className="h-11 w-11 rounded-2xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                 <Bike size={22} />
               </div>
               <div>
-                <h2 className="font-display text-base font-bold text-white">{stage.title}</h2>
-                <p className="text-xs text-[#A0A5AD]">{stage.subtitle}</p>
+                <h2 className="font-display text-base font-bold text-[#111318]">{stage.title}</h2>
+                <p className="text-xs text-[#6B7280]">{stage.subtitle}</p>
               </div>
             </div>
 
             {/* Courier Card */}
-            <div className="rounded-2xl bg-[#111418] border border-white/[0.06] p-3.5 flex items-center justify-between gap-3">
+            <div className="rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] p-3.5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={order.courier.avatar}
@@ -212,10 +214,10 @@ export const OrderTrackingPage: React.FC = () => {
                   className="h-11 w-11 rounded-full object-cover shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">{order.courier.name}</p>
-                  <div className="flex items-center gap-1.5 text-xs text-[#A0A5AD]">
-                    <Star size={12} className="fill-[#FF8A24] text-[#FF8A24]" />
-                    <span className="text-white font-medium">{order.courier.rating}</span>
+                  <p className="text-sm font-bold text-[#111318] truncate">{order.courier.name}</p>
+                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
+                    <Star size={12} className="fill-[#FFC107] text-[#FFC107]" />
+                    <span className="text-[#111318] font-semibold">{order.courier.rating}</span>
                     <span>• {order.courier.vehicle}</span>
                   </div>
                 </div>
@@ -226,7 +228,7 @@ export const OrderTrackingPage: React.FC = () => {
                   type="button"
                   onClick={() => setChatOpen(true)}
                   aria-label="Kuryerga xabar yozish"
-                  className="h-9 w-9 rounded-full bg-[#171B20] border border-white/10 flex items-center justify-center text-white hover:border-[#FF650D] cursor-pointer"
+                  className="h-9 w-9 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center text-[#111318] hover:border-[#FFC107] cursor-pointer"
                 >
                   <MessageSquare size={15} />
                 </button>
@@ -236,7 +238,7 @@ export const OrderTrackingPage: React.FC = () => {
                     showToast(`${order.courier.name} ga qo‘ng‘iroq qilinmoqda`, order.courier.phone, 'info')
                   }
                   aria-label="Kuryerga qo‘ng‘iroq qilish"
-                  className="h-9 w-9 rounded-full bg-[#FF650D] text-white flex items-center justify-center hover:bg-[#FF8A24] cursor-pointer"
+                  className="h-9 w-9 rounded-full bg-[#FFC107] text-[#111318] flex items-center justify-center hover:bg-[#FFB300] cursor-pointer"
                 >
                   <Phone size={15} />
                 </button>
@@ -253,12 +255,12 @@ export const OrderTrackingPage: React.FC = () => {
                     <div className="flex items-start gap-3">
                       <div className="flex flex-col items-center">
                         <span
-                          className={`h-6 w-6 rounded-full flex items-center justify-center text-xs ${
+                          className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold ${
                             step.completed
                               ? isCurrent && order.status !== 'delivered'
-                                ? 'bg-[#FF650D] text-white ring-4 ring-[#FF650D]/20'
-                                : 'bg-[#75B943] text-[#080A0C]'
-                              : 'bg-[#111418] border border-white/15 text-[#A0A5AD]'
+                                ? 'bg-[#FFC107] text-[#111318] ring-4 ring-[#FFC107]/25'
+                                : 'bg-[#16A34A] text-white'
+                              : 'bg-[#F3F4F6] border border-[#E5E7EB] text-[#9CA3AF]'
                           }`}
                         >
                           {step.completed ? <Check size={13} strokeWidth={3} /> : idx + 1}
@@ -266,40 +268,40 @@ export const OrderTrackingPage: React.FC = () => {
                         {!isLast && (
                           <span
                             className={`w-0.5 h-6 mt-1 ${
-                              step.completed ? 'bg-[#75B943]/50' : 'bg-white/10'
+                              step.completed ? 'bg-[#16A34A]/40' : 'bg-[#E5E7EB]'
                             }`}
                           />
                         )}
                       </div>
                       <span
                         className={`text-sm pt-0.5 ${
-                          step.completed ? 'font-semibold text-white' : 'text-[#A0A5AD]'
+                          step.completed ? 'font-bold text-[#111318]' : 'text-[#9CA3AF]'
                         }`}
                       >
                         {step.label}
                       </span>
                     </div>
-                    <span className="text-xs text-[#A0A5AD] pt-1">{step.time}</span>
+                    <span className="text-xs text-[#6B7280] pt-1">{step.time}</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Restaurant & Delivery Info */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-4 space-y-2.5 text-xs">
+          {/* Kitchen & Delivery Info */}
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-4 space-y-2.5 text-xs shadow-xs">
             <div className="flex items-start gap-2.5">
-              <Store size={15} className="text-[#FF8A24] shrink-0 mt-0.5" />
+              <Store size={15} className="text-[#D97706] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">{order.restaurantName}</p>
-                <p className="text-[#A0A5AD]">{order.restaurantAddress}</p>
+                <p className="font-bold text-[#111318]">{SHOP_INFO.kitchenName}</p>
+                <p className="text-[#6B7280]">{SHOP_INFO.address}</p>
               </div>
             </div>
-            <div className="flex items-start gap-2.5 pt-2 border-t border-white/[0.06]">
-              <MapPin size={15} className="text-[#75B943] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 pt-2 border-t border-[#EAECEF]">
+              <MapPin size={15} className="text-[#16A34A] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Topshirish manzili ({order.address.label})</p>
-                <p className="text-[#A0A5AD]">{order.address.street}</p>
+                <p className="font-bold text-[#111318]">Topshirish manzili ({order.address.label})</p>
+                <p className="text-[#6B7280]">{order.address.street}</p>
               </div>
             </div>
           </div>
@@ -307,9 +309,9 @@ export const OrderTrackingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
-            className="w-full h-12 rounded-2xl bg-[#171B20] border border-white/10 hover:border-[#FF650D]/50 text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-12 rounded-full bg-white border border-[#EAECEF] hover:border-[#111318] text-sm font-bold text-[#111318] flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
           >
-            <Headphones size={17} className="text-[#FF650D]" />
+            <Headphones size={17} className="text-[#D97706]" />
             Yordam olish
           </button>
         </div>
@@ -323,11 +325,11 @@ export const OrderTrackingPage: React.FC = () => {
         subtitle={order.courier.vehicle}
       >
         <div className="space-y-4">
-          <div className="rounded-2xl bg-[#171B20] p-3.5 space-y-2 max-h-56 overflow-y-auto text-xs">
+          <div className="rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] p-3.5 space-y-2 max-h-56 overflow-y-auto text-xs">
             {chatHistory.map((msg, i) => (
               <p
                 key={i}
-                className={msg.startsWith('Siz:') ? 'text-[#FF8A24] font-medium' : 'text-white'}
+                className={msg.startsWith('Siz:') ? 'text-[#D97706] font-semibold' : 'text-[#111318]'}
               >
                 {msg}
               </p>
@@ -339,11 +341,11 @@ export const OrderTrackingPage: React.FC = () => {
               value={chatMessage}
               onChange={(e) => setChatMessage(e.target.value)}
               placeholder="Yetkazish bo‘yicha ko‘rsatma yozing..."
-              className="flex-1 rounded-xl bg-[#171B20] border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#FF650D] focus:outline-none"
+              className="flex-1 rounded-xl bg-[#F8F9FB] border border-[#EAECEF] px-3.5 py-2.5 text-sm text-[#111318] focus:border-[#FFC107] focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#FF650D] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+              className="rounded-xl bg-[#FFC107] px-4 py-2.5 text-xs font-bold text-[#111318] cursor-pointer"
             >
               Yuborish
             </button>
@@ -371,7 +373,7 @@ export const OrderTrackingPage: React.FC = () => {
                 setHelpOpen(false);
                 showToast('Yordam so‘rovi yuborildi', topic, 'info');
               }}
-              className="w-full text-left rounded-2xl bg-[#171B20] border border-white/[0.06] hover:border-[#FF650D]/50 px-4 py-3 text-white cursor-pointer"
+              className="w-full text-left rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] hover:border-[#FFC107] px-4 py-3 text-[#111318] font-medium cursor-pointer"
             >
               {topic}
             </button>

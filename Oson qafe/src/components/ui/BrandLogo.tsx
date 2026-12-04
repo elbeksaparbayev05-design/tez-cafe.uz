@@ -9,15 +9,15 @@ interface BrandLogoProps {
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', showText = true, onClick }) => {
   const boxSizes = {
-    sm: 'h-8 w-8 rounded-lg',
-    md: 'h-10 w-10 rounded-xl',
-    lg: 'h-12 w-12 rounded-2xl',
+    sm: 'h-8 w-8 rounded-full',
+    md: 'h-9 w-9 rounded-full',
+    lg: 'h-11 w-11 rounded-full',
   };
 
   const iconSizes = {
-    sm: 16,
-    md: 20,
-    lg: 24,
+    sm: 15,
+    md: 17,
+    lg: 20,
   };
 
   const textSizes = {
@@ -30,16 +30,16 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', showText = tr
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2.5 text-left focus:outline-none group"
+      className="inline-flex items-center gap-2 text-left focus:outline-none group cursor-pointer"
     >
       <span
-        className={`${boxSizes[size]} flex items-center justify-center bg-gradient-to-br from-[#FF8A24] to-[#FF650D] text-white shadow-lg shadow-[#FF650D]/25 transition-transform duration-200 group-hover:scale-105`}
+        className={`${boxSizes[size]} flex items-center justify-center bg-[#FFC107] text-[#111318] shadow-sm shadow-[#FFC107]/40 transition-transform duration-200 group-hover:scale-105`}
       >
         <Utensils size={iconSizes[size]} strokeWidth={2.4} />
       </span>
       {showText && (
-        <span className={`${textSizes[size]} font-display font-bold tracking-tight text-white`}>
-          Flavoro
+        <span className={`${textSizes[size]} font-display font-extrabold tracking-tight text-[#111318]`}>
+          Flavoro<span className="text-[#FFC107]">.</span>
         </span>
       )}
     </button>

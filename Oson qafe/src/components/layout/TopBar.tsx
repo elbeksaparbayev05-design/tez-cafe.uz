@@ -25,7 +25,7 @@ export const TopBar: React.FC = () => {
   const currentAddress = addresses.find((a) => a.id === selectedAddressId) ?? addresses[0];
 
   return (
-    <header className="sticky top-0 z-30 bg-[#080A0C]/85 backdrop-blur-xl border-b border-white/[0.06]">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAECEF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Left: Mobile Logo + Address Selector */}
         <div className="flex items-center gap-3 min-w-0">
@@ -40,23 +40,23 @@ export const TopBar: React.FC = () => {
                 setAddrOpen((v) => !v);
                 setNotifOpen(false);
               }}
-              className="flex items-center gap-2 rounded-2xl bg-[#111418] border border-white/[0.07] hover:border-[#FF650D]/40 px-3 py-1.5 text-left transition-colors cursor-pointer max-w-[210px] sm:max-w-xs"
+              className="flex items-center gap-2 rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] hover:border-[#FFC107] px-3 py-1.5 text-left transition-colors cursor-pointer max-w-[215px] sm:max-w-xs"
             >
-              <MapPin size={15} className="text-[#FF650D] shrink-0" />
+              <MapPin size={15} className="text-[#D97706] shrink-0" />
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-[#A0A5AD] leading-none">
+                <p className="text-[10px] uppercase tracking-wider text-[#6B7280] leading-none">
                   Yetkazish manzili
                 </p>
-                <p className="text-xs font-semibold text-white truncate mt-0.5">
+                <p className="text-xs font-bold text-[#111318] truncate mt-0.5">
                   {currentAddress.street}
                 </p>
               </div>
-              <ChevronDown size={14} className="text-[#A0A5AD] shrink-0" />
+              <ChevronDown size={14} className="text-[#6B7280] shrink-0" />
             </button>
 
             {addrOpen && (
-              <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#171B20] border border-white/10 p-2 shadow-2xl z-40">
-                <p className="px-2.5 py-1.5 text-[11px] font-semibold text-[#A0A5AD] uppercase tracking-wider">
+              <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-white border border-[#EAECEF] p-2 shadow-xl z-40">
+                <p className="px-2.5 py-1.5 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">
                   Saqlangan manzillar
                 </p>
                 {addresses.map((addr) => (
@@ -69,11 +69,11 @@ export const TopBar: React.FC = () => {
                     }}
                     className={`w-full text-left rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer ${
                       addr.id === currentAddress.id
-                        ? 'bg-[#FF650D]/15 text-white border border-[#FF650D]/40'
-                        : 'text-[#A0A5AD] hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#FFFDF5] text-[#111318] border border-[#FFC107]'
+                        : 'text-[#6B7280] hover:bg-[#F8F9FB] hover:text-[#111318]'
                     }`}
                   >
-                    <p className="font-semibold text-white">{addr.label}</p>
+                    <p className="font-bold text-[#111318]">{addr.label}</p>
                     <p className="truncate mt-0.5">{addr.street}</p>
                   </button>
                 ))}
@@ -83,7 +83,7 @@ export const TopBar: React.FC = () => {
                     setAddrOpen(false);
                     navigate('profile');
                   }}
-                  className="w-full mt-1 rounded-xl px-3 py-2 text-xs font-semibold text-[#FF8A24] hover:bg-white/5 text-left cursor-pointer"
+                  className="w-full mt-1 rounded-xl px-3 py-2 text-xs font-bold text-[#D97706] hover:bg-[#FFF9E6] text-left cursor-pointer"
                 >
                   + Profildan manzillarni boshqarish
                 </button>
@@ -98,7 +98,7 @@ export const TopBar: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('offers')}
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#75B943]/15 border border-[#75B943]/30 px-3 py-1.5 text-xs font-semibold text-[#75B943] hover:bg-[#75B943]/25 transition-colors cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] px-3 py-1.5 text-xs font-bold text-[#16A34A] hover:bg-[#BBF7D0]/60 transition-colors cursor-pointer"
             >
               <Tag size={13} />
               <span>{activePromo.code} faol</span>
@@ -114,22 +114,22 @@ export const TopBar: React.FC = () => {
                 setAddrOpen(false);
               }}
               aria-label="Bildirishnomalar"
-              className="relative h-10 w-10 rounded-full bg-[#111418] border border-white/[0.07] hover:border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="relative h-10 w-10 rounded-full bg-[#F8F9FB] border border-[#EAECEF] hover:border-[#D1D5DB] flex items-center justify-center text-[#111318] transition-colors cursor-pointer"
             >
               <Bell size={18} />
               {unreadNotificationsCount > 0 && (
-                <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-[#FF650D] ring-2 ring-[#111418]" />
+                <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-[#EF4444] ring-2 ring-[#F8F9FB]" />
               )}
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-[#171B20] border border-white/10 p-3 shadow-2xl z-40">
+              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white border border-[#EAECEF] p-3 shadow-xl z-40">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-white">Bildirishnomalar</span>
+                  <span className="text-xs font-bold text-[#111318]">Bildirishnomalar</span>
                   <button
                     type="button"
                     onClick={markAllNotificationsRead}
-                    className="text-[11px] font-medium text-[#FF8A24] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-[#D97706] hover:underline cursor-pointer"
                   >
                     Barchasini o‘qilgan qilish
                   </button>
@@ -139,14 +139,14 @@ export const TopBar: React.FC = () => {
                     <div
                       key={n.id}
                       className={`rounded-xl p-2.5 text-xs ${
-                        n.read ? 'bg-[#111418]/60' : 'bg-[#111418] border border-[#FF650D]/25'
+                        n.read ? 'bg-[#F8F9FB]' : 'bg-[#FFFDF5] border border-[#FDE68A]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-white">{n.title}</span>
-                        <span className="text-[10px] text-[#A0A5AD] shrink-0">{n.time}</span>
+                        <span className="font-bold text-[#111318]">{n.title}</span>
+                        <span className="text-[10px] text-[#6B7280] shrink-0">{n.time}</span>
                       </div>
-                      <p className="text-[#A0A5AD] mt-1">{n.message}</p>
+                      <p className="text-[#6B7280] mt-1">{n.message}</p>
                     </div>
                   ))}
                 </div>
@@ -158,12 +158,12 @@ export const TopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('cart')}
-            className="inline-flex items-center gap-2 rounded-full bg-[#171B20] border border-white/10 hover:border-[#FF650D]/50 px-3 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#FFC107] hover:bg-[#FFB300] px-3.5 py-1.5 text-xs font-bold text-[#111318] shadow-xs transition-colors cursor-pointer"
           >
             <div className="relative">
-              <ShoppingBag size={17} className="text-[#FF650D]" />
+              <ShoppingBag size={16} />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 h-4 min-w-[16px] px-1 rounded-full bg-[#FF650D] text-[10px] font-bold text-white flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-2 h-4 min-w-[16px] px-1 rounded-full bg-[#111318] text-[10px] font-bold text-white flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -176,7 +176,7 @@ export const TopBar: React.FC = () => {
             type="button"
             onClick={() => navigate('profile')}
             aria-label="Profilni ochish"
-            className="h-9 w-9 rounded-full overflow-hidden border-2 border-[#FF650D]/60 hover:border-[#FF650D] transition-colors shrink-0 cursor-pointer"
+            className="h-9 w-9 rounded-full overflow-hidden border-2 border-[#FFC107] hover:border-[#F59E0B] transition-colors shrink-0 cursor-pointer"
           >
             <img src={profile.avatar} alt={profile.name} className="h-full w-full object-cover" />
           </button>

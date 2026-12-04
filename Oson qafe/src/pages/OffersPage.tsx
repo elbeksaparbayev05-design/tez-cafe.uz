@@ -23,15 +23,15 @@ export const OffersPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <section className="rounded-3xl bg-gradient-to-r from-[#1D1510] via-[#171B20] to-[#111418] border border-[#FF650D]/25 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <section className="rounded-3xl bg-gradient-to-r from-[#FFF9E6] via-white to-[#FFF5D6] border border-[#FDE68A] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF650D]/15 border border-[#FF650D]/30 px-3 py-1 text-xs font-semibold text-[#FF8A24]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC107]/25 px-3 py-1 text-xs font-bold text-[#B45309]">
             <Sparkles size={13} /> Maxsus mijoz aksiyalari
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
             Aksiyalar va Promokodlar
           </h1>
-          <p className="text-xs sm:text-sm text-[#A0A5AD]">
+          <p className="text-xs sm:text-sm text-[#6B7280]">
             Chegirma kodini to‘g‘ridan-to‘g‘ri savatchangizga qo‘llang yoki keyingi buyurtma uchun nusxalab oling.
           </p>
         </div>
@@ -40,24 +40,24 @@ export const OffersPage: React.FC = () => {
         <form onSubmit={handleApplyInput} className="w-full md:w-80 space-y-2">
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Tag size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A0A5AD]" />
+              <Tag size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
               <input
                 type="text"
                 value={customCode}
                 onChange={(e) => setCustomCode(e.target.value.toUpperCase())}
                 placeholder="Promokodni kiriting"
-                className="w-full rounded-2xl bg-[#080A0C] border border-white/10 focus:border-[#FF650D] pl-10 pr-3 py-3 text-xs font-mono uppercase text-white placeholder-[#A0A5AD] focus:outline-none"
+                className="w-full rounded-2xl bg-white border border-[#E5E7EB] focus:border-[#FFC107] pl-10 pr-3 py-3 text-xs font-mono uppercase text-[#111318] placeholder-[#9CA3AF] focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-2xl bg-[#FF650D] hover:bg-[#FF8A24] px-4 py-3 text-xs font-bold text-white transition-colors cursor-pointer"
+              className="rounded-2xl bg-[#111318] hover:bg-[#232730] px-4 py-3 text-xs font-bold text-white transition-colors cursor-pointer"
             >
               Qo‘llash
             </button>
           </div>
           {feedback && (
-            <p className={`text-xs ${feedback.ok ? 'text-[#75B943]' : 'text-[#FF8A24]'}`}>
+            <p className={`text-xs font-medium ${feedback.ok ? 'text-[#16A34A]' : 'text-[#D97706]'}`}>
               {feedback.text}
             </p>
           )}
@@ -66,24 +66,24 @@ export const OffersPage: React.FC = () => {
 
       {/* Active Promo Banner */}
       {activePromo && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#75B943]/15 border border-[#75B943]/35 px-4 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F0FDF4] border border-[#BBF7D0] px-4 py-3.5">
           <div className="text-xs sm:text-sm">
-            <span className="font-bold text-[#75B943]">{activePromo.code}</span>{' '}
-            <span className="text-white">hozir savatchangizga qo‘llanilgan</span>{' '}
-            <span className="text-[#A0A5AD]">({activePromo.title})</span>
+            <span className="font-bold text-[#16A34A]">{activePromo.code}</span>{' '}
+            <span className="text-[#111318]">hozir savatchangizga qo‘llanilgan</span>{' '}
+            <span className="text-[#6B7280]">({activePromo.title})</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => navigate('cart')}
-              className="rounded-xl bg-[#75B943] text-[#080A0C] px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+              className="rounded-full bg-[#16A34A] text-white px-4 py-1.5 text-xs font-bold cursor-pointer"
             >
               Savatchaga o‘tish
             </button>
             <button
               type="button"
               onClick={removePromoCode}
-              className="rounded-xl bg-white/10 text-white px-3 py-1.5 text-xs font-medium hover:bg-white/15 cursor-pointer"
+              className="rounded-full bg-white border border-[#EAECEF] text-[#111318] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#F3F4F6] cursor-pointer"
             >
               Olib tashlash
             </button>
@@ -93,7 +93,7 @@ export const OffersPage: React.FC = () => {
 
       {/* Exclusive Deals */}
       <section>
-        <h2 className="font-display text-lg font-bold text-white mb-4">Eksklyuziv takliflar</h2>
+        <h2 className="font-display text-lg font-bold text-[#111318] mb-4">Eksklyuziv takliflar</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {exclusiveDeals.map((offer) => (
             <OfferCard key={offer.id} offer={offer} />
@@ -103,7 +103,7 @@ export const OffersPage: React.FC = () => {
 
       {/* More Offers */}
       <section>
-        <h2 className="font-display text-lg font-bold text-white mb-4">Haftalik chegirmalar</h2>
+        <h2 className="font-display text-lg font-bold text-[#111318] mb-4">Haftalik chegirmalar</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {allOtherDeals.map((offer) => (
             <OfferCard key={offer.id} offer={offer} />

@@ -9,7 +9,7 @@ export const MobileBottomNav: React.FC = () => {
 
   const tabs: { id: PageRoute; label: string; icon: React.FC<{ size?: number }> }[] = [
     { id: 'home', label: 'Asosiy', icon: Home },
-    { id: 'search', label: 'Qidiruv', icon: Search },
+    { id: 'search', label: 'Menyu', icon: Search },
     { id: 'orders', label: 'Buyurtma', icon: ReceiptText },
     { id: 'favorites', label: 'Sevimli', icon: Heart },
     { id: 'profile', label: 'Profil', icon: User },
@@ -25,13 +25,13 @@ export const MobileBottomNav: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('cart')}
-            className="w-full flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#FF650D] to-[#FF8A24] px-4 py-3 text-white shadow-xl shadow-[#FF650D]/30 cursor-pointer"
+            className="w-full flex items-center justify-between rounded-2xl bg-[#111318] px-4 py-3 text-white shadow-xl cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 text-sm font-bold">
-              <ShoppingBag size={17} />
+              <ShoppingBag size={17} className="text-[#FFC107]" />
               Savatchani ko‘rish
             </span>
-            <span className="text-xs font-semibold bg-black/20 rounded-full px-3 py-1">
+            <span className="text-xs font-bold bg-[#FFC107] text-[#111318] rounded-full px-3 py-1">
               {cartCount} ta • {formatCurrency(pricing.total)}
             </span>
           </button>
@@ -40,14 +40,14 @@ export const MobileBottomNav: React.FC = () => {
 
       <nav
         aria-label="Mobil pastki navigatsiya"
-        className="pointer-events-auto bg-[#111418]/95 backdrop-blur-xl border-t border-white/[0.08] px-2 pb-[env(safe-area-inset-bottom)]"
+        className="pointer-events-auto bg-white/95 backdrop-blur-xl border-t border-[#EAECEF] px-2 pb-[env(safe-area-inset-bottom)] shadow-lg"
       >
         <div className="grid grid-cols-5 h-16">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active =
               route === tab.id ||
-              (tab.id === 'home' && (route === 'restaurant' || route === 'offers')) ||
+              (tab.id === 'home' && (route === 'food' || route === 'offers')) ||
               (tab.id === 'orders' && route === 'tracking');
 
             return (
@@ -56,11 +56,11 @@ export const MobileBottomNav: React.FC = () => {
                 type="button"
                 onClick={() => navigate(tab.id)}
                 className={`flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  active ? 'text-[#FF650D]' : 'text-[#A0A5AD] hover:text-white'
+                  active ? 'text-[#D97706] font-semibold' : 'text-[#6B7280] hover:text-[#111318]'
                 }`}
               >
                 <Icon size={20} />
-                <span className="text-[11px] font-medium">{tab.label}</span>
+                <span className="text-[11px]">{tab.label}</span>
               </button>
             );
           })}

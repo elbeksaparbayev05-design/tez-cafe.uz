@@ -9,12 +9,12 @@ interface RatingBadgeProps {
 
 export const RatingBadge: React.FC<RatingBadgeProps> = ({ rating, reviewCount, compact = false }) => {
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-medium text-white">
-      <Star size={13} className="fill-[#FF8A24] text-[#FF8A24]" />
+    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#111318]">
+      <Star size={13} className="fill-[#FFC107] text-[#FFC107]" />
       <span>{rating.toFixed(1)}</span>
       {!compact && reviewCount !== undefined && (
-        <span className="text-[#A0A5AD]">
-          ({reviewCount >= 1000 ? `${(reviewCount / 1000).toFixed(1)}k` : reviewCount} sharh)
+        <span className="text-[#6B7280] font-normal">
+          ({reviewCount >= 1000 ? `${(reviewCount / 1000).toFixed(1)}k` : reviewCount})
         </span>
       )}
     </span>

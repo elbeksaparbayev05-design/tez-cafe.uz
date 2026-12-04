@@ -13,7 +13,7 @@ import { FoodImage } from '../components/ui/FoodImage';
 import { QuantityStepper } from '../components/ui/QuantityStepper';
 import { RatingBadge } from '../components/ui/RatingBadge';
 import { useApp } from '../context/AppContext';
-import { DISHES } from '../data/mockData';
+import { CATEGORY_LABELS, DISHES } from '../data/mockData';
 import type { DishExtra } from '../types';
 import { formatCurrency } from '../utils/format';
 
@@ -77,7 +77,7 @@ export const FoodDetailsPage: React.FC = () => {
         <button
           type="button"
           onClick={goBack}
-          className="inline-flex items-center gap-2 rounded-full bg-[#171B20] border border-white/10 px-4 py-2 text-xs font-semibold text-white hover:border-white/25 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-white border border-[#EAECEF] px-4 py-2 text-xs font-semibold text-[#111318] hover:border-[#D1D5DB] shadow-2xs transition-colors cursor-pointer"
         >
           <ArrowLeft size={16} />
           Orqaga
@@ -88,18 +88,18 @@ export const FoodDetailsPage: React.FC = () => {
             type="button"
             onClick={() => toggleFavoriteDish(dish.id)}
             aria-label="Sevimli taomni belgilash"
-            className="h-10 w-10 rounded-full bg-[#171B20] border border-white/10 flex items-center justify-center hover:border-[#FF650D]/50 cursor-pointer"
+            className="h-10 w-10 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center hover:border-[#FFC107] shadow-2xs cursor-pointer"
           >
             <Heart
               size={18}
-              className={isFav ? 'fill-[#FF650D] text-[#FF650D]' : 'text-white'}
+              className={isFav ? 'fill-[#EF4444] text-[#EF4444]' : 'text-[#6B7280]'}
             />
           </button>
           <button
             type="button"
             onClick={handleShare}
             aria-label="Taomni ulashish"
-            className="h-10 w-10 rounded-full bg-[#171B20] border border-white/10 flex items-center justify-center text-white hover:border-white/25 cursor-pointer"
+            className="h-10 w-10 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center text-[#111318] hover:border-[#D1D5DB] shadow-2xs cursor-pointer"
           >
             <Share2 size={18} />
           </button>
@@ -110,19 +110,18 @@ export const FoodDetailsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Image & Nutrition */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative overflow-hidden rounded-3xl bg-[#171B20] border border-white/[0.06] aspect-[4/3] shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl bg-white border border-[#EAECEF] aspect-[4/3] shadow-md">
             <FoodImage src={dish.image} alt={dish.name} className="h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
             {dish.isSpicy && (
-              <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#FF650D] px-3 py-1 text-xs font-bold text-white">
+              <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#EF4444] px-3 py-1 text-xs font-bold text-white shadow">
                 <Flame size={13} /> Achchiq taom
               </span>
             )}
           </div>
 
           {/* Nutrition Facts */}
-          <div className="rounded-3xl bg-[#171B20] border border-white/[0.06] p-4">
-            <p className="text-xs font-semibold text-[#A0A5AD] uppercase tracking-wider mb-3">
+          <div className="rounded-3xl bg-white border border-[#EAECEF] p-4 shadow-xs">
+            <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-3">
               Ozuqaviy qiymati (1 porsiya)
             </p>
             <div className="grid grid-cols-4 gap-2 text-center">
@@ -134,10 +133,10 @@ export const FoodDetailsPage: React.FC = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl bg-[#111418] border border-white/[0.05] py-2.5 px-2"
+                  className="rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] py-2.5 px-2"
                 >
-                  <p className="font-display text-sm font-bold text-white">{stat.value}</p>
-                  <p className="text-[11px] text-[#A0A5AD] mt-0.5">{stat.label}</p>
+                  <p className="font-display text-sm font-bold text-[#111318]">{stat.value}</p>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -145,41 +144,37 @@ export const FoodDetailsPage: React.FC = () => {
         </div>
 
         {/* Details, Ingredients, Extras, CTA */}
-        <div className="lg:col-span-6 rounded-3xl bg-[#171B20] border border-white/[0.06] p-5 sm:p-7 space-y-6">
+        <div className="lg:col-span-6 rounded-3xl bg-white border border-[#EAECEF] p-5 sm:p-7 space-y-6 shadow-sm">
           <div>
-            <button
-              type="button"
-              onClick={() => navigate('restaurant', { restaurantId: dish.restaurantId })}
-              className="text-xs font-semibold text-[#FF8A24] hover:underline cursor-pointer"
-            >
-              {dish.restaurantName} →
-            </button>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span className="inline-block rounded-full bg-[#FFF4CC] px-3 py-1 text-[11px] font-bold text-[#B45309]">
+              {CATEGORY_LABELS[dish.category]}
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318] mt-2">
               {dish.name}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 mt-2.5 text-xs text-[#A0A5AD]">
+            <div className="flex flex-wrap items-center gap-3 mt-2.5 text-xs text-[#6B7280]">
               <RatingBadge rating={dish.rating} reviewCount={dish.reviewCount} />
               <span>•</span>
-              <span className="inline-flex items-center gap-1 text-white">
-                <Clock size={13} className="text-[#FF8A24]" />
+              <span className="inline-flex items-center gap-1 text-[#111318] font-medium">
+                <Clock size={13} className="text-[#F59E0B]" />
                 Tayyorlash {dish.prepTime}
               </span>
             </div>
 
-            <p className="text-sm text-[#A0A5AD] leading-relaxed mt-4">{dish.description}</p>
+            <p className="text-sm text-[#6B7280] leading-relaxed mt-4">{dish.description}</p>
           </div>
 
           {/* Ingredients */}
           <div>
-            <h2 className="text-xs font-semibold text-[#A0A5AD] uppercase tracking-wider mb-2.5">
+            <h2 className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-2.5">
               Asosiy masalliqlar
             </h2>
             <div className="flex flex-wrap gap-2">
               {dish.ingredients.map((ing) => (
                 <span
                   key={ing}
-                  className="rounded-full bg-[#111418] border border-white/[0.07] px-3 py-1 text-xs text-white/90"
+                  className="rounded-full bg-[#F8F9FB] border border-[#EAECEF] px-3 py-1 text-xs font-medium text-[#111318]"
                 >
                   {ing}
                 </span>
@@ -190,8 +185,8 @@ export const FoodDetailsPage: React.FC = () => {
           {/* Add Extras */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display text-base font-bold text-white">Qo‘shimchalar</h2>
-              <span className="text-xs text-[#A0A5AD]">Ixtiyoriy</span>
+              <h2 className="font-display text-base font-bold text-[#111318]">Qo‘shimchalar</h2>
+              <span className="text-xs text-[#6B7280]">Ixtiyoriy</span>
             </div>
             <div className="space-y-2.5">
               {dish.extras.map((extra) => {
@@ -203,23 +198,23 @@ export const FoodDetailsPage: React.FC = () => {
                     onClick={() => toggleExtra(extra.id)}
                     className={`w-full flex items-center justify-between rounded-2xl px-4 py-3 border transition-all cursor-pointer ${
                       checked
-                        ? 'bg-[#FF650D]/10 border-[#FF650D]/60 text-white'
-                        : 'bg-[#111418] border-white/[0.06] text-[#A0A5AD] hover:border-white/15 hover:text-white'
+                        ? 'bg-[#FFFDF5] border-[#FFC107] text-[#111318]'
+                        : 'bg-[#F8F9FB] border-[#EAECEF] text-[#6B7280] hover:border-[#D1D5DB] hover:text-[#111318]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <span
                         className={`h-5 w-5 rounded-md flex items-center justify-center border transition-colors ${
                           checked
-                            ? 'bg-[#FF650D] border-[#FF650D] text-white'
-                            : 'border-white/25 bg-transparent'
+                            ? 'bg-[#FFC107] border-[#FFC107] text-[#111318]'
+                            : 'border-[#D1D5DB] bg-white'
                         }`}
                       >
                         {checked && <Check size={13} strokeWidth={3} />}
                       </span>
-                      <span className="text-sm font-medium text-white">{extra.name}</span>
+                      <span className="text-sm font-medium text-[#111318]">{extra.name}</span>
                     </span>
-                    <span className="text-sm font-semibold text-white">
+                    <span className="text-sm font-bold text-[#111318]">
                       +{formatCurrency(extra.price)}
                     </span>
                   </button>
@@ -229,16 +224,16 @@ export const FoodDetailsPage: React.FC = () => {
           </div>
 
           {/* Quantity + Add to Cart */}
-          <div className="pt-4 border-t border-white/[0.08] space-y-4">
+          <div className="pt-4 border-t border-[#EAECEF] space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-[#A0A5AD]">Umumiy narx</p>
+                <p className="text-xs text-[#6B7280]">Umumiy narx</p>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display text-2xl font-extrabold text-white">
+                  <span className="font-display text-2xl font-extrabold text-[#111318]">
                     {formatCurrency(totalPrice)}
                   </span>
                   {dish.originalPrice && (
-                    <span className="text-sm text-[#A0A5AD] line-through">
+                    <span className="text-sm text-[#9CA3AF] line-through">
                       {formatCurrency(dish.originalPrice * quantity)}
                     </span>
                   )}
@@ -258,11 +253,11 @@ export const FoodDetailsPage: React.FC = () => {
                 type="button"
                 onClick={() => toggleFavoriteDish(dish.id)}
                 aria-label="Taomni saqlash"
-                className="h-13 w-13 shrink-0 rounded-2xl bg-[#111418] border border-white/10 flex items-center justify-center hover:border-[#FF650D]/50 transition-colors cursor-pointer"
+                className="h-13 w-13 shrink-0 rounded-2xl bg-[#F8F9FB] border border-[#EAECEF] flex items-center justify-center hover:border-[#FFC107] transition-colors cursor-pointer"
               >
                 <Heart
                   size={20}
-                  className={isFav ? 'fill-[#FF650D] text-[#FF650D]' : 'text-[#A0A5AD]'}
+                  className={isFav ? 'fill-[#EF4444] text-[#EF4444]' : 'text-[#6B7280]'}
                 />
               </button>
 
@@ -270,7 +265,7 @@ export const FoodDetailsPage: React.FC = () => {
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={handleAdd}
-                className="flex-1 h-13 rounded-2xl bg-gradient-to-r from-[#FF650D] to-[#FF8A24] hover:brightness-105 text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-[#FF650D]/25 cursor-pointer"
+                className="flex-1 h-13 rounded-full bg-[#FFC107] hover:bg-[#FFB300] text-[#111318] font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[#FFC107]/25 cursor-pointer"
               >
                 <ShoppingBag size={18} />
                 Savatchaga qo‘shish • {formatCurrency(totalPrice)}

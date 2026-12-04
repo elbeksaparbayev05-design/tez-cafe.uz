@@ -10,10 +10,10 @@ interface OfferCardProps {
 }
 
 const THEME_STYLES: Record<PromoOffer['theme'], string> = {
-  green: 'from-[#16301D] via-[#122217] to-[#171B20] border-[#75B943]/30',
-  amber: 'from-[#311F10] via-[#1E1712] to-[#171B20] border-[#FF8A24]/30',
-  slate: 'from-[#1D2532] via-[#151A22] to-[#171B20] border-white/10',
-  orange: 'from-[#33180B] via-[#1F1410] to-[#171B20] border-[#FF650D]/30',
+  amber: 'from-[#FFF9E6] via-[#FFFDF7] to-white border-[#FDE68A]',
+  orange: 'from-[#FFF5ED] via-[#FFFAF5] to-white border-[#FED7AA]',
+  green: 'from-[#F0FDF4] via-[#F7FEF9] to-white border-[#BBF7D0]',
+  slate: 'from-[#F3F4F6] via-[#F9FAFB] to-white border-[#E5E7EB]',
 };
 
 export const OfferCard: React.FC<OfferCardProps> = ({ offer }) => {
@@ -41,38 +41,38 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer }) => {
   return (
     <motion.div
       whileHover={{ y: -3 }}
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${THEME_STYLES[offer.theme]} border p-5 shadow-xl`}
+      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${THEME_STYLES[offer.theme]} border p-5 shadow-sm`}
     >
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white mb-2.5">
-            <Sparkles size={11} className="text-[#FF8A24]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#EAECEF] px-2.5 py-0.5 text-[11px] font-semibold text-[#111318] mb-2.5 shadow-2xs">
+            <Sparkles size={11} className="text-[#F59E0B]" />
             <span>{offer.badge}</span>
           </div>
 
-          <h3 className="font-display text-2xl font-extrabold text-white leading-tight">
+          <h3 className="font-display text-2xl font-extrabold text-[#111318] leading-tight">
             {offer.title}
           </h3>
-          <p className="text-lg font-bold text-[#FF8A24] mt-0.5">{offer.highlight}</p>
-          <p className="text-xs text-[#A0A5AD] mt-1.5 max-w-xs">{offer.subtitle}</p>
+          <p className="text-base font-bold text-[#D97706] mt-0.5">{offer.highlight}</p>
+          <p className="text-xs text-[#6B7280] mt-1.5 max-w-xs">{offer.subtitle}</p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#080A0C]/70 border border-white/15 px-3 py-2 text-xs font-mono font-semibold text-white hover:border-white/30 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#E5E7EB] px-3 py-2 text-xs font-mono font-bold text-[#111318] hover:border-[#111318]/30 transition-colors cursor-pointer"
             >
               <span>{offer.code}</span>
-              {copied ? <Check size={13} className="text-[#75B943]" /> : <Copy size={13} className="text-[#A0A5AD]" />}
+              {copied ? <Check size={13} className="text-[#16A34A]" /> : <Copy size={13} className="text-[#6B7280]" />}
             </button>
 
             <button
               type="button"
               onClick={handleApply}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                 isApplied
-                  ? 'bg-[#75B943] text-[#080A0C]'
-                  : 'bg-[#FF650D] hover:bg-[#FF8A24] text-white shadow-md shadow-[#FF650D]/25'
+                  ? 'bg-[#16A34A] text-white'
+                  : 'bg-[#FFC107] hover:bg-[#FFB300] text-[#111318] shadow-xs'
               }`}
             >
               {isApplied ? 'Qo‘llanildi ✓' : 'Taklifni qo‘llash'}
@@ -83,13 +83,13 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer }) => {
         <FoodImage
           src={offer.image}
           alt={offer.title}
-          className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-2xl border border-white/10 shadow-lg"
+          className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-2xl border border-white shadow-md"
         />
       </div>
 
-      <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#A0A5AD]">
+      <div className="mt-3 pt-3 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-[#6B7280]">
         <span>Min. buyurtma ${offer.minOrder}</span>
-        <span className="text-white/80 font-medium">{offer.expiresIn}</span>
+        <span className="text-[#111318] font-semibold">{offer.expiresIn}</span>
       </div>
     </motion.div>
   );
