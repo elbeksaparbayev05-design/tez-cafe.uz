@@ -1,0 +1,115 @@
+import React, { useState } from 'react';
+import { Sparkles, Tag } from 'lucide-react';
+import { OfferCard } from '../components/cards/OfferCard';
+import { useApp } from '../context/AppContext';
+import { PROMO_OFFERS } from '../data/mockData';
+
+export const OffersPage: React.FC = () => {
+  const { activePromo, applyPromoCode, removePromoCode, navigate } = useApp();
+  const [customCode, setCustomCode] = useState('');
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const exclusiveDeals = PROMO_OFFERS.filter((o) => o.isExclusive);
+  const allOtherDeals = PROMO_OFFERS.filter((o) => !o.isExclusive);
+
+  const handleApplyInput = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customCode.trim()) return;
+    const res = applyPromoCode(customCode);
+    setFeedback({ ok: res.ok, text: res.message });
+    if (res.ok) setCustomCode('');
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Header Banner */}
+      <section className="rounded-3xl bg-gradient-to-r from-[#1D1510] via-[#171B20] to-[#111418] border border-[#FF650D]/25 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF650D]/15 border border-[#FF650D]/30 px-3 py-1 text-xs font-semibold text-[#FF8A24]">
+            <Sparkles size={13} /> Maxsus mijoz aksiyalari
+          </span>
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Aksiyalar va Promokodlar
+          </h1>
+          <p className="text-xs sm:text-sm text-[#A0A5AD]">
+            Chegirma kodini to‘g‘ridan-to‘g‘ri savatchangizga qo‘llang yoki keyingi buyurtma uchun nusxalab oling.
+          </p>
+        </div>
+
+        {/* Custom Code Form */}
+        <form onSubmit={handleApplyInput} className="w-full md:w-80 space-y-2">
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Tag size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A0A5AD]" />
+              <input
+                type="text"
+                value={customCode}
+                onChange={(e) => setCustomCode(e.target.value.toUpperCase())}
+                placeholder="Promokodni kiriting"
+                className="w-full rounded-2xl bg-[#080A0C] border border-white/10 focus:border-[#FF650D] pl-10 pr-3 py-3 text-xs font-mono uppercase text-white placeholder-[#A0A5AD] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="rounded-2xl bg-[#FF650D] hover:bg-[#FF8A24] px-4 py-3 text-xs font-bold text-white transition-colors cursor-pointer"
+            >
+              Qo‘llash
+            </button>
+          </div>
+          {feedback && (
+            <p className={`text-xs ${feedback.ok ? 'text-[#75B943]' : 'text-[#FF8A24]'}`}>
+              {feedback.text}
+            </p>
+          )}
+        </form>
+      </section>
+
+      {/* Active Promo Banner */}
+      {activePromo && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#75B943]/15 border border-[#75B943]/35 px-4 py-3.5">
+          <div className="text-xs sm:text-sm">
+            <span className="font-bold text-[#75B943]">{activePromo.code}</span>{' '}
+            <span className="text-white">hozir savatchangizga qo‘llanilgan</span>{' '}
+            <span className="text-[#A0A5AD]">({activePromo.title})</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('cart')}
+              className="rounded-xl bg-[#75B943] text-[#080A0C] px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+            >
+              Savatchaga o‘tish
+            </button>
+            <button
+              type="button"
+              onClick={removePromoCode}
+              className="rounded-xl bg-white/10 text-white px-3 py-1.5 text-xs font-medium hover:bg-white/15 cursor-pointer"
+            >
+              Olib tashlash
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Exclusive Deals */}
+      <section>
+        <h2 className="font-display text-lg font-bold text-white mb-4">Eksklyuziv takliflar</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          {exclusiveDeals.map((offer) => (
+            <OfferCard key={offer.id} offer={offer} />
+          ))}
+        </div>
+      </section>
+
+      {/* More Offers */}
+      <section>
+        <h2 className="font-display text-lg font-bold text-white mb-4">Haftalik chegirmalar</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          {allOtherDeals.map((offer) => (
+            <OfferCard key={offer.id} offer={offer} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
