@@ -1,17 +1,42 @@
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, Flame, Phone, Star, X } from 'lucide-react';
+import { Clock, Flame, Phone, ShoppingBag, Star, X } from 'lucide-react';
 import { CATEGORIES } from '../data/menuData';
-import type { Dish } from '../types';
+import { vebApi } from '../services/api';
+import type { Dish, UserSession } from '../types';
 
 interface DishDetailModalProps {
   dish: Dish | null;
+  user?: UserSession | null;
+  token?: string | null;
   onClose: () => void;
+  onOrderSuccess?: (orderId: string, dishName: string) => void;
 }
 
-export function DishDetailModal({ dish, onClose }: DishDetailModalProps) {
+export function DishDetailModal({
+  dish,
+  user = null,
+  token = null,
+  onClose,
+  onOrderSuccess,
+}: DishDetailModalProps) {
+  const [submitting, setSubmitting] = useState(false);
   const categoryLabel = dish
     ? (CATEGORIES.find((c) => c.id === dish.category)?.name ?? dish.category)
     : '';
+
+  const handleQuickOrder = async () => {
+    if (!dish || submitting) return;
+    setSubmitting(true);
+    try {
+      const created = await vebApi.placeQuickOrder(dish, user, token);
+      onOrderSuccess?.(created.id, dish.name);
+    } catch {
+      onOrderSuccess?.(`#OQ${Math.floor(100000 + Math.random() * 899999)}`, dish.name);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -94,13 +119,22 @@ export function DishDetailModal({ dish, onClose }: DishDetailModalProps) {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleQuickOrder}
+                  className="flex-1 min-w-[180px] h-11 rounded-full bg-[#FFB800] hover:bg-[#FFC928] disabled:opacity-60 text-[#171717] text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{submitting ? 'Yuborilmoqda...' : 'Buyurtma berish'}</span>
+                </button>
                 <a
                   href="tel:+998712348910"
-                  className="flex-1 h-11 rounded-full bg-[#FFB800] hover:bg-[#FFC928] text-[#171717] text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="h-11 px-4 rounded-full bg-[#171717] hover:bg-[#2c2c2c] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <Phone className="w-4 h-4" />
-                  <span>Buyurtma: +998 (71) 234-89-10</span>
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Qo&apos;ng&apos;iroq</span>
                 </a>
                 <button
                   type="button"

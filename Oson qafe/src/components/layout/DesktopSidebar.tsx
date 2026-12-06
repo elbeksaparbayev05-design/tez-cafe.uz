@@ -46,11 +46,11 @@ export const DesktopSidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="hidden lg:flex lg:w-64 xl:w-72 shrink-0 flex-col justify-between bg-white border-r border-[#EAECEF] h-screen sticky top-0 p-5">
+    <aside className="hidden lg:flex lg:w-64 xl:w-72 shrink-0 flex-col justify-between bg-white dark:bg-[#111418] border-r border-[#EAECEF] dark:border-white/[0.06] h-screen sticky top-0 p-5 transition-colors">
       <div>
-        <div className="px-2 pb-5 border-b border-[#EAECEF]">
+        <div className="px-2 pb-5 border-b border-[#EAECEF] dark:border-white/[0.06]">
           <BrandLogo size="md" onClick={() => navigate('home')} />
-          <p className="text-[11px] text-[#6B7280] mt-2">
+          <p className="text-[11px] text-[#6B7280] dark:text-[#A0A5AD] mt-2">
             Sara fastfud taomlari — tez va issiq yetkazib berish.
           </p>
         </div>
@@ -75,7 +75,7 @@ export const DesktopSidebar: React.FC = () => {
                 className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl text-sm transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#FFC107] text-[#111318] font-bold shadow-sm shadow-[#FFC107]/30'
-                    : 'text-[#6B7280] font-medium hover:text-[#111318] hover:bg-[#F8F9FB]'
+                    : 'text-[#6B7280] dark:text-[#A0A5AD] font-medium hover:text-[#111318] dark:hover:text-white hover:bg-[#F8F9FB] dark:hover:bg-[#171B20]'
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -88,8 +88,8 @@ export const DesktopSidebar: React.FC = () => {
                       isActive
                         ? 'bg-[#111318] text-white'
                         : item.badge === 'Jonli'
-                          ? 'bg-[#DCFCE7] text-[#16A34A]'
-                          : 'bg-[#F3F4F6] text-[#111318]'
+                          ? 'bg-[#DCFCE7] dark:bg-[#75B943]/20 text-[#16A34A] dark:text-[#75B943]'
+                          : 'bg-[#F3F4F6] dark:bg-[#171B20] text-[#111318] dark:text-[#A0A5AD]'
                     }`}
                   >
                     {item.badge}
@@ -106,19 +106,21 @@ export const DesktopSidebar: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('tracking', { orderId: activeOrder.id })}
-            className="w-full text-left rounded-2xl bg-[#F0FDF4] border border-[#BBF7D0] p-3.5 hover:border-[#86EFAC] transition-colors cursor-pointer"
+            className="w-full text-left rounded-2xl bg-[#F0FDF4] dark:bg-[#171B20] border border-[#BBF7D0] dark:border-[#75B943]/30 p-3.5 hover:border-[#86EFAC] dark:hover:border-[#75B943]/60 transition-colors cursor-pointer"
           >
             <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#16A34A]">
-                <span className="h-2 w-2 rounded-full bg-[#16A34A] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#16A34A] dark:text-[#75B943]">
+                <span className="h-2 w-2 rounded-full bg-[#16A34A] dark:bg-[#75B943] animate-pulse" />
                 Buyurtma yo‘lda
               </span>
-              <span className="text-[#6B7280] font-medium">{activeOrder.estimatedDelivery}</span>
+              <span className="text-[#6B7280] dark:text-[#A0A5AD] font-medium">
+                {activeOrder.estimatedDelivery}
+              </span>
             </div>
-            <p className="text-xs font-bold text-[#111318] mt-1 truncate">
+            <p className="text-xs font-bold text-[#111318] dark:text-white mt-1 truncate">
               {activeOrder.id} • {activeOrder.items.length} ta taom
             </p>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D97706] mt-1">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D97706] dark:text-[#FFC107] mt-1">
               <MapPin size={11} />
               Kuryerni jonli kuzatish →
             </span>
@@ -128,7 +130,7 @@ export const DesktopSidebar: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('cart')}
-          className="w-full flex items-center justify-between rounded-2xl bg-[#111318] hover:bg-[#1F242D] p-3.5 text-white shadow-md transition-all cursor-pointer"
+          className="w-full flex items-center justify-between rounded-2xl bg-[#111318] dark:bg-[#171B20] hover:bg-[#1F242D] dark:hover:bg-[#1E232A] border border-transparent dark:border-white/10 p-3.5 text-white shadow-md transition-all cursor-pointer"
         >
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-[#FFC107] text-[#111318] flex items-center justify-center">

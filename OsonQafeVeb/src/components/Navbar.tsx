@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Search, UtensilsCrossed, X } from 'lucide-react';
+import type { UserSession } from '../types';
 
 interface NavbarProps {
+  user: UserSession | null;
   onOpenSearch: () => void;
+  onOpenAuth: () => void;
 }
 
 const NAV_LINKS = [
@@ -14,13 +17,13 @@ const NAV_LINKS = [
   { label: 'Aloqa', href: '#contact' },
 ];
 
-export function Navbar({ onOpenSearch }: NavbarProps) {
+export function Navbar({ user, onOpenSearch, onOpenAuth }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FAFAF7]/90 backdrop-blur-md border-b border-[#F0F0EB]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
-        {/* Left: Yummy Brand Logo */}
+        {/* Left: Oson Qafe Brand Logo */}
         <a
           href="#home"
           className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
@@ -29,7 +32,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             <UtensilsCrossed className="w-4 h-4 text-[#171717]" strokeWidth={2.4} />
           </span>
           <span className="text-[22px] font-extrabold tracking-tight text-[#171717]">
-            Yummy<span className="text-[#FFB800]">.</span>
+            Oson Qafe<span className="text-[#FFB800]">.</span>
           </span>
         </a>
 
@@ -49,8 +52,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Right: Search & Mobile Menu */}
-        <div className="flex items-center gap-2">
+        {/* Right: Search + Kirish + Mobile Menu */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenSearch}
@@ -58,6 +61,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             className="w-9 h-9 rounded-full bg-white border border-[#F0F0EB] flex items-center justify-center text-[#171717] hover:border-[#FFB800] hover:bg-[#FFB800]/10 transition-colors cursor-pointer"
           >
             <Search className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className="inline-flex items-center justify-center h-9 px-4 sm:px-5 rounded-full bg-[#111111] hover:bg-[#2a2a2a] text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            {user ? user.name.split(' ')[0] : 'Kirish'}
           </button>
 
           <button

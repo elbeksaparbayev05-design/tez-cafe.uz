@@ -44,10 +44,10 @@ export const SearchPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318] dark:text-white">
           Menyu va Qidiruv
         </h1>
-        <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+        <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A0A5AD] mt-1">
           Do‘konimiz menyusidan taomlar, toifalar va masalliqlar bo‘yicha qidiring
         </p>
       </div>
@@ -64,14 +64,14 @@ export const SearchPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Taom nomi yoki masalliq bo‘yicha qidirish..."
-            className="w-full rounded-2xl bg-white border border-[#EAECEF] focus:border-[#FFC107] pl-11 pr-10 py-3.5 text-sm text-[#111318] placeholder-[#9CA3AF] focus:outline-none shadow-2xs transition-colors"
+            className="w-full rounded-2xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/10 focus:border-[#FFC107] pl-11 pr-10 py-3.5 text-sm text-[#111318] dark:text-white placeholder-[#9CA3AF] focus:outline-none shadow-2xs transition-colors"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Qidiruvni tozalash"
-              className="absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-[#F3F4F6] flex items-center justify-center text-[#6B7280] hover:text-[#111318] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-white/10 flex items-center justify-center text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white cursor-pointer"
             >
               <X size={14} />
             </button>
@@ -82,13 +82,13 @@ export const SearchPage: React.FC = () => {
         <div className="relative sm:w-64">
           <ArrowUpDown
             size={15}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#D97706] pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#D97706] dark:text-[#FFC107] pointer-events-none"
           />
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
             aria-label="Natijalarni saralash"
-            className="w-full h-full rounded-2xl bg-white border border-[#EAECEF] pl-10 pr-4 py-3.5 text-sm text-[#111318] focus:border-[#FFC107] focus:outline-none shadow-2xs cursor-pointer"
+            className="w-full h-full rounded-2xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/10 pl-10 pr-4 py-3.5 text-sm text-[#111318] dark:text-white focus:border-[#FFC107] focus:outline-none shadow-2xs cursor-pointer"
           >
             <option value="recommended">Saralash: Tavsiya etilgan</option>
             <option value="rating">Saralash: Yuqori reyting</option>
@@ -100,7 +100,7 @@ export const SearchPage: React.FC = () => {
 
       {/* Popular Searches */}
       <div>
-        <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-2.5">
+        <p className="text-xs font-semibold text-[#6B7280] dark:text-[#A0A5AD] uppercase tracking-wider mb-2.5">
           Ommabop qidiruvlar
         </p>
         <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export const SearchPage: React.FC = () => {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#FFC107] border-[#FFC107] text-[#111318]'
-                    : 'bg-white border-[#EAECEF] text-[#6B7280] hover:text-[#111318] hover:border-[#D1D5DB]'
+                    : 'bg-white dark:bg-[#171B20] border-[#EAECEF] dark:border-white/[0.07] text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white hover:border-[#D1D5DB]'
                 }`}
               >
                 {term}
@@ -135,8 +135,8 @@ export const SearchPage: React.FC = () => {
               onClick={() => setCategory(cat.id)}
               className={`rounded-full px-4 py-2 text-xs font-bold border shrink-0 transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#111318] border-[#111318] text-white'
-                  : 'bg-white border-[#EAECEF] text-[#6B7280] hover:text-[#111318]'
+                  ? 'bg-[#111318] dark:bg-[#FFC107] border-[#111318] dark:border-[#FFC107] text-white dark:text-[#111318]'
+                  : 'bg-white dark:bg-[#111418] border-[#EAECEF] dark:border-white/[0.07] text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white'
               }`}
             >
               {cat.label}
@@ -157,8 +157,10 @@ export const SearchPage: React.FC = () => {
       ) : (
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-lg font-bold text-[#111318]">Taomlar</h2>
-            <span className="text-xs text-[#6B7280]">{matchingDishes.length} ta taom</span>
+            <h2 className="font-display text-lg font-bold text-[#111318] dark:text-white">Taomlar</h2>
+            <span className="text-xs text-[#6B7280] dark:text-[#A0A5AD]">
+              {matchingDishes.length} ta taom
+            </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {matchingDishes.map((dish) => (

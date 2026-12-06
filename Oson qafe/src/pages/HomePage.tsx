@@ -43,20 +43,20 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-12">
       {/* Hero Section matching reference website */}
-      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F2F3F6] via-[#F9FAFB] to-white border border-[#EAECEF] px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F2F3F6] via-[#F9FAFB] to-white dark:from-[#171B20] dark:via-[#111418] dark:to-[#0D1014] border border-[#EAECEF] dark:border-white/[0.06] px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Copy & CTA */}
           <div className="lg:col-span-6 space-y-5 relative z-10">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111318] tracking-tight leading-[1.08]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111318] dark:text-white tracking-tight leading-[1.08]">
               Mazali taom,
               <br />
               a’lo{' '}
-              <span className="font-mood text-[#F59E0B] font-bold">
+              <span className="font-mood text-[#F59E0B] dark:text-[#FFC107] font-bold">
                 kayfiyat
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#6B7280] max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#A0A5AD] max-w-md leading-relaxed">
               Do‘konimizning eng sara burger, pitsa, pasta va salqin ichimliklarini issiq holda to‘g‘ridan-to‘g‘ri eshigingizgacha buyurtma qiling.
             </p>
 
@@ -76,7 +76,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('search')}
-                className="inline-flex items-center gap-2 rounded-full bg-white border-2 border-[#111318] hover:bg-[#111318] text-[#111318] hover:text-white px-6 py-2.5 text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#171B20] border-2 border-[#111318] dark:border-white/25 hover:bg-[#111318] dark:hover:bg-white text-[#111318] dark:text-white hover:text-white dark:hover:text-[#111318] px-6 py-2.5 text-sm font-bold transition-colors cursor-pointer"
               >
                 <span>Menyuni ko‘rish</span>
                 <ListFilter size={15} />
@@ -86,32 +86,38 @@ export const HomePage: React.FC = () => {
             {/* Trust Stats Row */}
             <div className="pt-4 flex flex-wrap items-center gap-6 sm:gap-8">
               <div className="flex items-center gap-2.5">
-                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] dark:bg-[#FFC107]/15 text-[#D97706] dark:text-[#FFC107] flex items-center justify-center shrink-0">
                   <Clock size={18} />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-extrabold text-[#111318]">20-30 daq</p>
-                  <p className="text-[11px] text-[#6B7280]">Tez yetkazish</p>
+                  <p className="font-display text-sm font-extrabold text-[#111318] dark:text-white">
+                    20-30 daq
+                  </p>
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#A0A5AD]">Tez yetkazish</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] dark:bg-[#FFC107]/15 text-[#D97706] dark:text-[#FFC107] flex items-center justify-center shrink-0">
                   <Award size={18} />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-extrabold text-[#111318]">100%</p>
-                  <p className="text-[11px] text-[#6B7280]">Yangi mahsulot</p>
+                  <p className="font-display text-sm font-extrabold text-[#111318] dark:text-white">
+                    100%
+                  </p>
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#A0A5AD]">Yangi mahsulot</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] text-[#D97706] flex items-center justify-center shrink-0">
-                  <Star size={18} className="fill-[#D97706]" />
+                <span className="h-10 w-10 rounded-full bg-[#FFF4CC] dark:bg-[#FFC107]/15 text-[#D97706] dark:text-[#FFC107] flex items-center justify-center shrink-0">
+                  <Star size={18} className="fill-[#D97706] dark:fill-[#FFC107]" />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-extrabold text-[#111318]">4.9 / 5.0</p>
-                  <p className="text-[11px] text-[#6B7280]">Mijozlar bahosi</p>
+                  <p className="font-display text-sm font-extrabold text-[#111318] dark:text-white">
+                    4.9 / 5.0
+                  </p>
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#A0A5AD]">Mijozlar bahosi</p>
                 </div>
               </div>
             </div>
@@ -126,10 +132,10 @@ export const HomePage: React.FC = () => {
               <span className="hidden sm:block absolute bottom-12 -left-6 h-4 w-4 rounded-full border-2 border-[#EF4444]/70" />
 
               {/* Elevated White Plate */}
-              <div className="h-64 w-64 sm:h-80 sm:w-80 lg:h-[360px] lg:w-[360px] rounded-full bg-white p-4 sm:p-6 shadow-[0_24px_60px_rgba(15,23,42,0.10)] border border-[#EAECEF]">
+              <div className="h-64 w-64 sm:h-80 sm:w-80 lg:h-[360px] lg:w-[360px] rounded-full bg-white dark:bg-[#171B20] p-4 sm:p-6 shadow-[0_24px_60px_rgba(15,23,42,0.10)] dark:shadow-black/50 border border-[#EAECEF] dark:border-white/10">
                 <FoodImage
                   src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80"
-                  alt="Flavoro maxsus taomi"
+                  alt="Oson Qafe maxsus taomi"
                   className="h-full w-full rounded-full"
                 />
               </div>
@@ -139,16 +145,18 @@ export const HomePage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 }}
-                className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-6 w-48 sm:w-52 rounded-2xl bg-white border border-[#EAECEF] p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.12)]"
+                className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-6 w-48 sm:w-52 rounded-2xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/10 p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.12)] dark:shadow-black/60"
               >
-                <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D97706]">
+                <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D97706] dark:text-[#FFC107]">
                   <Flame size={12} className="fill-[#F59E0B] text-[#F59E0B]" />
                   Issiq taklif
                 </p>
-                <p className="font-display text-lg font-extrabold text-[#111318] mt-0.5">
+                <p className="font-display text-lg font-extrabold text-[#111318] dark:text-white mt-0.5">
                   20% CHEGIRMA
                 </p>
-                <p className="text-[11px] text-[#6B7280]">Birinchi buyurtmangizga</p>
+                <p className="text-[11px] text-[#6B7280] dark:text-[#A0A5AD]">
+                  Birinchi buyurtmangizga
+                </p>
                 <button
                   type="button"
                   onClick={handlePromoOrder}
@@ -165,13 +173,13 @@ export const HomePage: React.FC = () => {
       {/* Categories Section */}
       <section>
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318] dark:text-white">
             Toifalar
           </h2>
           <button
             type="button"
             onClick={() => setSelectedCategory('All')}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white cursor-pointer"
           >
             <span>Barchasi</span>
             <span className="h-5 w-5 rounded-full bg-[#FFC107] text-[#111318] flex items-center justify-center">
@@ -190,20 +198,20 @@ export const HomePage: React.FC = () => {
                 whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={() => setSelectedCategory(active ? 'All' : cat.id)}
-                className={`group flex flex-col items-center rounded-2xl bg-white p-3 border transition-all cursor-pointer ${
+                className={`group flex flex-col items-center rounded-2xl bg-white dark:bg-[#171B20] p-3 border transition-all cursor-pointer ${
                   active
-                    ? 'border-[#FFC107] ring-2 ring-[#FFC107]/40 bg-[#FFFDF5] shadow-md'
-                    : 'border-[#EAECEF] hover:border-[#D1D5DB] shadow-[0_4px_16px_rgba(15,23,42,0.03)]'
+                    ? 'border-[#FFC107] ring-2 ring-[#FFC107]/40 bg-[#FFFDF5] dark:bg-[#2A2210] shadow-md'
+                    : 'border-[#EAECEF] dark:border-white/[0.06] hover:border-[#D1D5DB] dark:hover:border-white/20 shadow-[0_4px_16px_rgba(15,23,42,0.03)] dark:shadow-black/25'
                 }`}
               >
-                <div className="w-full h-24 rounded-xl overflow-hidden bg-[#F5F6F8]">
+                <div className="w-full h-24 rounded-xl overflow-hidden bg-[#F5F6F8] dark:bg-[#111418]">
                   <FoodImage
                     src={cat.image}
                     alt={cat.label}
                     className="h-full w-full transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <span className="mt-2.5 font-display text-sm font-bold text-[#111318]">
+                <span className="mt-2.5 font-display text-sm font-bold text-[#111318] dark:text-white">
                   {cat.label}
                 </span>
               </motion.button>
@@ -216,14 +224,14 @@ export const HomePage: React.FC = () => {
       <section>
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318] dark:text-white">
               {selectedCategory === 'All' ? 'Barcha Taomlar' : selectedCategoryLabel}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setOnlyPopular((v) => !v)}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white cursor-pointer"
           >
             <span>{onlyPopular ? 'Barchasini ko‘rsatish' : 'Ommaboplari'}</span>
             <span className="h-5 w-5 rounded-full bg-[#FFC107] text-[#111318] flex items-center justify-center">

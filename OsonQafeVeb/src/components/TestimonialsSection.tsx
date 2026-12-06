@@ -12,7 +12,7 @@ export function TestimonialsSection({ onViewReviews }: TestimonialsSectionProps)
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[#171717]">
-            Mijozlarimiz fikri
+            Oson Qafe mijozlari fikri
           </h2>
           <button
             type="button"

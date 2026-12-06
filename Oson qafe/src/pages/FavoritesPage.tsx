@@ -13,10 +13,10 @@ export const FavoritesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318] dark:text-white">
           Sevimli Taomlar
         </h1>
-        <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+        <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A0A5AD] mt-1">
           Yoqtirgan fastfud taomlaringiz ({savedDishes.length} ta) avtomatik saqlanadi
         </p>
       </div>

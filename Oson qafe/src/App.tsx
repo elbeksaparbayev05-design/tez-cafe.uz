@@ -4,6 +4,7 @@ import { DesktopSidebar } from './components/layout/DesktopSidebar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { ToastContainer } from './components/layout/ToastContainer';
 import { TopBar } from './components/layout/TopBar';
+import { RoleAuthModal } from './components/ui/RoleAuthModal';
 import { AppProvider, useApp } from './context/AppContext';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -50,7 +51,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#111318] flex">
+    <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#080A0C] text-[#111318] dark:text-white flex transition-colors duration-200">
       <DesktopSidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
@@ -72,6 +73,7 @@ const AppShell: React.FC = () => {
       </div>
 
       <MobileBottomNav />
+      <RoleAuthModal />
       <ToastContainer />
     </div>
   );

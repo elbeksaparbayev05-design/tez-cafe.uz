@@ -145,10 +145,8 @@ export interface UserProfile {
   memberSince: string;
 }
 
-export type ThemeMode = 'light' | 'dark';
-
 export interface AppSettings {
-  theme: ThemeMode;
+  theme: 'light' | 'dark';
   pushNotifications: boolean;
   orderUpdatesSms: boolean;
   promoEmails: boolean;

@@ -186,7 +186,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Emily Davis',
     role: 'Tavsiya etilgan',
     quote:
-      'Yangi, mazali va issiq holda yetkazildi! Yummy — mening eng sevimli yetkazib berish xizmatim.',
+      'Yangi, mazali va issiq holda yetkazildi! Oson Qafe — mening eng sevimli yetkazib berish xizmatim.',
     avatar: '/images/avatar-emily.jpg',
     rating: 5,
   },

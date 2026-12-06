@@ -11,8 +11,8 @@ import type {
 } from '../types';
 
 export const SHOP_INFO = {
-  name: 'Flavoro',
-  kitchenName: 'Flavoro Oshxonasi',
+  name: 'Oson Qafe',
+  kitchenName: 'Oson Qafe Oshxonasi',
   address: 'Amir Temur ko‘chasi, 108-uy, Toshkent',
   deliveryTime: '20-30 daq',
   deliveryFee: 1.99,
@@ -337,7 +337,7 @@ export const PROMO_OFFERS: PromoOffer[] = [
     id: 'offer-welcome20',
     title: '20% CHEGIRMA',
     highlight: 'Birinchi buyurtmangizga',
-    subtitle: 'Flavoro do‘konidan ilk buyurtmangizda 20% chegirma oling',
+    subtitle: 'Oson Qafe do‘konidan ilk buyurtmangizda 20% chegirma oling',
     code: 'WELCOME20',
     discountType: 'percent',
     discountValue: 20,
@@ -480,7 +480,7 @@ export const DEFAULT_PAYMENT_METHODS: PaymentMethod[] = [
 
 export const DEFAULT_ORDERS: Order[] = [
   {
-    id: '#FLV12345678',
+    id: '#OQ12345678',
     coverImage:
       'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=400&q=80',
     items: [
@@ -523,7 +523,7 @@ export const DEFAULT_ORDERS: Order[] = [
       name: 'John Doe',
       rating: 4.9,
       phone: '+998 (90) 891-33-42',
-      vehicle: 'E-Skuter • FLV-408',
+      vehicle: 'E-Skuter • OQ-408',
       avatar:
         'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
     },
@@ -535,7 +535,7 @@ export const DEFAULT_ORDERS: Order[] = [
     ],
   },
   {
-    id: '#FLV98412031',
+    id: '#OQ98412031',
     coverImage:
       'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80',
     items: [
@@ -577,7 +577,7 @@ export const DEFAULT_ORDERS: Order[] = [
       name: 'Elena Gomez',
       rating: 4.9,
       phone: '+998 (90) 392-11-90',
-      vehicle: 'E-Velosiped • FLV-215',
+      vehicle: 'E-Velosiped • OQ-215',
       avatar:
         'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
     },
@@ -603,7 +603,7 @@ export const DEFAULT_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'notif-1',
     title: 'Kuryer John Doe yo‘lda!',
-    message: 'Flavoro buyurtmangiz (#FLV12345678) 8 daqiqada yetib keladi.',
+    message: 'Oson Qafe buyurtmangiz (#OQ12345678) 8 daqiqada yetib keladi.',
     time: '3 daq oldin',
     read: false,
     type: 'order',

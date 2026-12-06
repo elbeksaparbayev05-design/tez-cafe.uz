@@ -38,8 +38,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', showText = tr
         <Utensils size={iconSizes[size]} strokeWidth={2.4} />
       </span>
       {showText && (
-        <span className={`${textSizes[size]} font-display font-extrabold tracking-tight text-[#111318]`}>
-          Flavoro<span className="text-[#FFC107]">.</span>
+        <span
+          className={`${textSizes[size]} font-display font-extrabold tracking-tight text-[#111318] dark:text-white`}
+        >
+          Oson Qafe<span className="text-[#FFC107]">.</span>
         </span>
       )}
     </button>

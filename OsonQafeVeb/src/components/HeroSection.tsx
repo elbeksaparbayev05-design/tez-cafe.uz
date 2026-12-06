@@ -81,18 +81,18 @@ export function HeroSection({
             <h1 className="text-[40px] sm:text-[50px] lg:text-[56px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#171717]">
               Mazali taom,
               <br />
-              a&apos;lo{' '}
+              oson{' '}
               <span
                 className="font-script text-[#FFB800] font-normal text-[46px] sm:text-[56px] lg:text-[64px] inline-block -rotate-2 ml-1"
                 style={{ fontFamily: 'var(--font-script)' }}
               >
-                kayfiyat
+                tanlov
               </span>
             </h1>
 
             <p className="mt-4 sm:mt-5 text-[15px] sm:text-[16px] leading-relaxed text-[#858585] max-w-[420px]">
-              Eng yaxshi restoranlardan mazali taomlarni to‘g‘ridan-to‘g‘ri
-              eshigingizgacha yetkazib beramiz.
+              Oson Qafe oshxonasidan yangi va mazali taomlarni to‘g‘ridan-to‘g‘ri
+              eshigingizgacha tez yetkazib beramiz.
             </p>
 
             {/* CTA Buttons */}
@@ -133,7 +133,7 @@ export function HeroSection({
                     500+
                   </div>
                   <div className="text-[11px] font-medium text-[#858585]">
-                    Restoranlar
+                    Kunlik buyurtma
                   </div>
                 </div>
               </div>

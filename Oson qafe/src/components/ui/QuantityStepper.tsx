@@ -20,16 +20,16 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
       : 'h-9 w-9 text-sm rounded-full';
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-[#F3F4F6] p-1 border border-[#E5E7EB]">
+    <div className="inline-flex items-center gap-2 rounded-full bg-[#F3F4F6] dark:bg-[#111418] p-1 border border-[#E5E7EB] dark:border-white/10">
       <button
         type="button"
         onClick={onDecrement}
         aria-label="Miqdorni kamaytirish"
-        className={`${btnCls} flex items-center justify-center bg-white text-[#111318] hover:bg-[#E5E7EB] shadow-xs transition-colors cursor-pointer`}
+        className={`${btnCls} flex items-center justify-center bg-white dark:bg-[#1D2229] text-[#111318] dark:text-white hover:bg-[#E5E7EB] dark:hover:bg-[#272D36] shadow-xs transition-colors cursor-pointer`}
       >
         <Minus size={size === 'sm' ? 13 : 15} />
       </button>
-      <span className="min-w-[1.25rem] text-center text-sm font-bold text-[#111318]">
+      <span className="min-w-[1.25rem] text-center text-sm font-bold text-[#111318] dark:text-white">
         {quantity}
       </span>
       <button

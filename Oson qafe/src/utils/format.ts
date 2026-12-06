@@ -58,7 +58,7 @@ export function calculateCartPricing(
 
 export function generateOrderId(): string {
   const num = Math.floor(10000000 + Math.random() * 89999999);
-  return `#FLV${num}`;
+  return `#OQ${num}`;
 }
 
 export function formatCurrentTime(offsetMinutes = 0): string {

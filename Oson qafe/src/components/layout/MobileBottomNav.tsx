@@ -25,7 +25,7 @@ export const MobileBottomNav: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('cart')}
-            className="w-full flex items-center justify-between rounded-2xl bg-[#111318] px-4 py-3 text-white shadow-xl cursor-pointer"
+            className="w-full flex items-center justify-between rounded-2xl bg-[#111318] dark:bg-[#171B20] border border-transparent dark:border-white/10 px-4 py-3 text-white shadow-xl cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 text-sm font-bold">
               <ShoppingBag size={17} className="text-[#FFC107]" />
@@ -40,7 +40,7 @@ export const MobileBottomNav: React.FC = () => {
 
       <nav
         aria-label="Mobil pastki navigatsiya"
-        className="pointer-events-auto bg-white/95 backdrop-blur-xl border-t border-[#EAECEF] px-2 pb-[env(safe-area-inset-bottom)] shadow-lg"
+        className="pointer-events-auto bg-white/95 dark:bg-[#111418]/95 backdrop-blur-xl border-t border-[#EAECEF] dark:border-white/[0.08] px-2 pb-[env(safe-area-inset-bottom)] shadow-lg"
       >
         <div className="grid grid-cols-5 h-16">
           {tabs.map((tab) => {
@@ -56,7 +56,9 @@ export const MobileBottomNav: React.FC = () => {
                 type="button"
                 onClick={() => navigate(tab.id)}
                 className={`flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  active ? 'text-[#D97706] font-semibold' : 'text-[#6B7280] hover:text-[#111318]'
+                  active
+                    ? 'text-[#D97706] dark:text-[#FFC107] font-semibold'
+                    : 'text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white'
                 }`}
               >
                 <Icon size={20} />

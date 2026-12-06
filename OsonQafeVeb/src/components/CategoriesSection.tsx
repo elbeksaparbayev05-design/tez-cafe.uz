@@ -20,7 +20,7 @@ export function CategoriesSection({
         {/* Section Header */}
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[#171717]">
-            Kategoriyalar
+            Oson Qafe kategoriyalari
           </h2>
           <button
             type="button"

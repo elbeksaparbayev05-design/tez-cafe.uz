@@ -15,10 +15,10 @@ import type { Order, OrderStatus } from '../types';
 import { formatCurrency } from '../utils/format';
 
 const STATUS_BADGE: Record<OrderStatus, { label: string; cls: string }> = {
-  confirmed: { label: 'Tasdiqlandi', cls: 'bg-sky-100 text-sky-700' },
-  preparing: { label: 'Tayyorlanmoqda', cls: 'bg-[#FFF4CC] text-[#B45309]' },
-  on_the_way: { label: 'Yo‘lda', cls: 'bg-[#DCFCE7] text-[#15803D]' },
-  delivered: { label: 'Yetkazib berildi', cls: 'bg-[#DCFCE7] text-[#15803D]' },
+  confirmed: { label: 'Tasdiqlandi', cls: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400' },
+  preparing: { label: 'Tayyorlanmoqda', cls: 'bg-[#FFF4CC] text-[#B45309] dark:bg-[#FFC107]/15 dark:text-[#FFC107]' },
+  on_the_way: { label: 'Yo‘lda', cls: 'bg-[#DCFCE7] text-[#15803D] dark:bg-[#75B943]/15 dark:text-[#75B943]' },
+  delivered: { label: 'Yetkazib berildi', cls: 'bg-[#DCFCE7] text-[#15803D] dark:bg-[#75B943]/15 dark:text-[#75B943]' },
 };
 
 export const OrdersPage: React.FC = () => {
@@ -42,22 +42,22 @@ export const OrdersPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318] dark:text-white">
             Buyurtmalar
           </h1>
-          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A0A5AD] mt-1">
             Faol yetkazmalarni kuzating yoki avvalgi sevimli buyurtmalarni takrorlang
           </p>
         </div>
 
-        <div className="inline-flex rounded-full bg-white border border-[#EAECEF] p-1 self-start shadow-2xs">
+        <div className="inline-flex rounded-full bg-white dark:bg-[#111418] border border-[#EAECEF] dark:border-white/[0.07] p-1 self-start shadow-2xs">
           <button
             type="button"
             onClick={() => setTab('current')}
             className={`rounded-full px-5 py-2 text-xs font-bold transition-colors cursor-pointer ${
               tab === 'current'
                 ? 'bg-[#FFC107] text-[#111318]'
-                : 'text-[#6B7280] hover:text-[#111318]'
+                : 'text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white'
             }`}
           >
             Joriy ({currentOrders.length})
@@ -66,7 +66,9 @@ export const OrdersPage: React.FC = () => {
             type="button"
             onClick={() => setTab('past')}
             className={`rounded-full px-5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'past' ? 'bg-[#FFC107] text-[#111318]' : 'text-[#6B7280] hover:text-[#111318]'
+              tab === 'past'
+                ? 'bg-[#FFC107] text-[#111318]'
+                : 'text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white'
             }`}
           >
             Avvalgi ({pastOrders.length})
@@ -91,7 +93,7 @@ export const OrdersPage: React.FC = () => {
               return (
                 <div
                   key={order.id}
-                  className="rounded-3xl bg-white border border-[#EAECEF] p-5 space-y-5 shadow-xs"
+                  className="rounded-3xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/[0.06] p-5 space-y-5 shadow-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -101,13 +103,13 @@ export const OrdersPage: React.FC = () => {
                         className="h-14 w-14 rounded-2xl shrink-0"
                       />
                       <div>
-                        <h3 className="font-display text-base font-bold text-[#111318]">
+                        <h3 className="font-display text-base font-bold text-[#111318] dark:text-white">
                           Buyurtma {order.id}
                         </h3>
-                        <p className="text-xs text-[#6B7280] truncate max-w-[210px]">
+                        <p className="text-xs text-[#6B7280] dark:text-[#A0A5AD] truncate max-w-[210px]">
                           {order.items.map((i) => i.name).join(', ')}
                         </p>
-                        <p className="text-xs text-[#111318] font-medium mt-0.5">
+                        <p className="text-xs text-[#111318] dark:text-white/80 font-medium mt-0.5">
                           {order.estimatedDelivery}
                         </p>
                       </div>
@@ -119,7 +121,7 @@ export const OrdersPage: React.FC = () => {
 
                   {/* Horizontal 4-step tracker */}
                   <div className="relative flex items-center justify-between px-2">
-                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#EAECEF]" />
+                    <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#EAECEF] dark:bg-white/10" />
                     <div
                       style={{ width: `${(activeIdx / 3) * 84}%` }}
                       className="absolute left-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#FFC107] transition-all duration-500"
@@ -133,7 +135,7 @@ export const OrdersPage: React.FC = () => {
                           className={`relative z-10 h-9 w-9 rounded-full flex items-center justify-center transition-colors ${
                             done
                               ? 'bg-[#FFC107] text-[#111318] shadow-sm'
-                              : 'bg-[#F8F9FB] border border-[#E5E7EB] text-[#9CA3AF]'
+                              : 'bg-[#F8F9FB] dark:bg-[#111418] border border-[#E5E7EB] dark:border-white/15 text-[#9CA3AF]'
                           }`}
                         >
                           <Icon size={16} />
@@ -142,18 +144,18 @@ export const OrdersPage: React.FC = () => {
                     })}
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#EAECEF]">
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#EAECEF] dark:border-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => setDetailOrder(order)}
-                      className="text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
+                      className="text-xs font-semibold text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white cursor-pointer"
                     >
                       Tafsilotlarni ko‘rish ({order.items.length} ta taom)
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('tracking', { orderId: order.id })}
-                      className="rounded-full bg-[#111318] hover:bg-[#232730] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                      className="rounded-full bg-[#111318] dark:bg-[#FFC107] hover:bg-[#232730] dark:hover:bg-[#FFB300] px-4 py-2 text-xs font-bold text-white dark:text-[#111318] cursor-pointer"
                     >
                       Kuzatish →
                     </button>
@@ -176,7 +178,7 @@ export const OrdersPage: React.FC = () => {
           {pastOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-3xl bg-white border border-[#EAECEF] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xs"
+              className="rounded-3xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/[0.06] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3.5">
@@ -186,27 +188,29 @@ export const OrdersPage: React.FC = () => {
                     className="h-16 w-16 rounded-2xl shrink-0"
                   />
                   <div>
-                    <h3 className="font-display text-base font-bold text-[#111318]">
+                    <h3 className="font-display text-base font-bold text-[#111318] dark:text-white">
                       {order.items.map((i) => i.name).join(', ')}
                     </h3>
-                    <p className="text-xs text-[#6B7280] mt-0.5">
+                    <p className="text-xs text-[#6B7280] dark:text-[#A0A5AD] mt-0.5">
                       {order.id} • {order.createdAt}
                     </p>
                     <div className="flex items-center gap-2.5 mt-1.5">
-                      <span className="font-display text-sm font-extrabold text-[#111318]">
+                      <span className="font-display text-sm font-extrabold text-[#111318] dark:text-white">
                         {formatCurrency(order.total)}
                       </span>
-                      <span className="text-xs font-bold text-[#16A34A]">Yetkazib berildi</span>
+                      <span className="text-xs font-bold text-[#16A34A] dark:text-[#75B943]">
+                        Yetkazib berildi
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#EAECEF]">
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#EAECEF] dark:border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => setDetailOrder(order)}
-                  className="text-xs font-semibold text-[#6B7280] hover:text-[#111318] cursor-pointer"
+                  className="text-xs font-semibold text-[#6B7280] dark:text-[#A0A5AD] hover:text-[#111318] dark:hover:text-white cursor-pointer"
                 >
                   Buyurtma tafsilotlari
                 </button>
@@ -236,25 +240,29 @@ export const OrdersPage: React.FC = () => {
             <div className="space-y-2.5">
               {detailOrder.items.map((item) => (
                 <div key={item.cartItemId} className="flex justify-between text-xs">
-                  <span className="text-[#111318] font-medium">
+                  <span className="text-[#111318] dark:text-white font-medium">
                     {item.quantity}× {item.name}
                   </span>
-                  <span className="text-[#111318] font-bold">
+                  <span className="text-[#111318] dark:text-white font-bold">
                     {formatCurrency(item.unitTotal * item.quantity)}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="pt-3 border-t border-[#EAECEF] space-y-1.5 text-xs">
-              <div className="flex justify-between text-[#6B7280]">
+            <div className="pt-3 border-t border-[#EAECEF] dark:border-white/[0.08] space-y-1.5 text-xs">
+              <div className="flex justify-between text-[#6B7280] dark:text-[#A0A5AD]">
                 <span>To‘lov usuli</span>
-                <span className="text-[#111318] font-medium">{detailOrder.paymentMethodTitle}</span>
+                <span className="text-[#111318] dark:text-white font-medium">
+                  {detailOrder.paymentMethodTitle}
+                </span>
               </div>
-              <div className="flex justify-between text-[#6B7280]">
+              <div className="flex justify-between text-[#6B7280] dark:text-[#A0A5AD]">
                 <span>Manzil</span>
-                <span className="text-[#111318] font-medium">{detailOrder.address.street}</span>
+                <span className="text-[#111318] dark:text-white font-medium">
+                  {detailOrder.address.street}
+                </span>
               </div>
-              <div className="flex justify-between font-bold text-sm text-[#111318] pt-2">
+              <div className="flex justify-between font-bold text-sm text-[#111318] dark:text-white pt-2">
                 <span>Jami</span>
                 <span>{formatCurrency(detailOrder.total)}</span>
               </div>

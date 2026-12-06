@@ -55,13 +55,13 @@ export function Footer({ onSelectCategory, onOpenInfoModal }: FooterProps) {
                 />
               </span>
               <span className="text-[20px] font-extrabold tracking-tight text-[#171717]">
-                Yummy<span className="text-[#FFB800]">.</span>
+                Oson Qafe<span className="text-[#FFB800]">.</span>
               </span>
             </a>
 
             <p className="mt-3.5 text-[13px] leading-relaxed text-[#858585] max-w-[270px]">
-              Eng yaxshi oshxonalardan yangi va mazali taomlarni 30 daqiqa
-              ichida issiq holda eshigingizgacha yetkazib beramiz.
+              Oson Qafe oshxonasidan yangi va mazali taomlarni 30 daqiqa ichida
+              issiq holda eshigingizgacha yetkazib beramiz.
             </p>
 
             <div className="mt-5 flex items-center gap-2.5">
@@ -72,8 +72,8 @@ export function Footer({ onSelectCategory, onOpenInfoModal }: FooterProps) {
                   aria-label={label}
                   onClick={() =>
                     onOpenInfoModal(
-                      `Yummy — ${label}`,
-                      `Kunlik maxsus taomlar va chegirma promokodlari uchun @yummyfood sahifamizni ${label} tarmog‘ida kuzatib boring.`
+                      `Oson Qafe — ${label}`,
+                      `Kunlik maxsus taomlar va chegirma promokodlari uchun @osonqafe sahifamizni ${label} tarmog‘ida kuzatib boring.`
                     )
                   }
                   className="w-8 h-8 rounded-full bg-[#FAFAF7] border border-[#F0F0EB] flex items-center justify-center text-[#171717] hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors cursor-pointer"
@@ -150,19 +150,19 @@ export function Footer({ onSelectCategory, onOpenInfoModal }: FooterProps) {
               {[
                 {
                   label: 'Yordam markazi',
-                  body: 'Buyurtmangiz yoki menyu bo‘yicha savollaringiz bormi? 24/7 qo‘llab-quvvatlash xizmatimiz hello@yummyfood.com yoki +998 (71) 234-89-10 orqali doimo aloqada.',
+                  body: 'Buyurtmangiz yoki menyu bo‘yicha savollaringiz bormi? 24/7 qo‘llab-quvvatlash xizmatimiz info@osonqafe.uz yoki +998 (71) 234-89-10 orqali doimo aloqada.',
                 },
                 {
                   label: "Ko'p beriladigan savollar",
-                  body: 'O‘rtacha yetkazib berish vaqti 25–30 daqiqa. $25 dan yuqori buyurtmalar bepul yetkaziladi, YUMMY20 promokodi esa birinchi buyurtmaga 20% chegirma beradi.',
+                  body: 'O‘rtacha yetkazib berish vaqti 25–30 daqiqa. $25 dan yuqori buyurtmalar bepul yetkaziladi, OSON20 promokodi esa birinchi buyurtmaga 20% chegirma beradi.',
                 },
                 {
                   label: 'Maxfiylik siyosati',
-                  body: 'Yummy obuna ma’lumotlaringizni xavfsiz tarzda saqlaydi va uchinchi shaxslarga bermaydi.',
+                  body: 'Oson Qafe obuna ma’lumotlaringizni xavfsiz tarzda saqlaydi va uchinchi shaxslarga bermaydi.',
                 },
                 {
                   label: 'Foydalanish shartlari',
-                  body: 'Barcha menyu narxlari ko‘rsatilgan valyutada amal qiladi. YUMMY20 (20% CHEGIRMA) promokodi har bir buyurtmada bir marta qo‘llaniladi.',
+                  body: 'Barcha menyu narxlari ko‘rsatilgan valyutada amal qiladi. OSON20 (20% CHEGIRMA) promokodi har bir buyurtmada bir marta qo‘llaniladi.',
                 },
               ].map((item) => (
                 <li key={item.label}>
@@ -186,11 +186,11 @@ export function Footer({ onSelectCategory, onOpenInfoModal }: FooterProps) {
             <ul className="space-y-3 text-[13px] text-[#858585]">
               <li>
                 <a
-                  href="mailto:hello@yummyfood.com"
+                  href="mailto:info@osonqafe.uz"
                   className="inline-flex items-center gap-2 hover:text-[#171717] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#FFB800] shrink-0" />
-                  <span className="truncate">hello@yummyfood.com</span>
+                  <span className="truncate">info@osonqafe.uz</span>
                 </a>
               </li>
               <li>
@@ -212,8 +212,8 @@ export function Footer({ onSelectCategory, onOpenInfoModal }: FooterProps) {
 
         {/* Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#858585]">
-          <p>&copy; {CURRENT_YEAR} Yummy. Barcha huquqlar himoyalangan.</p>
-          <p>Mazali taomlar mehr bilan yetkaziladi.</p>
+          <p>&copy; {CURRENT_YEAR} Oson Qafe. Barcha huquqlar himoyalangan.</p>
+          <p>Oson Qafe — mazali taomlar mehr bilan yetkaziladi.</p>
         </div>
       </div>
     </footer>

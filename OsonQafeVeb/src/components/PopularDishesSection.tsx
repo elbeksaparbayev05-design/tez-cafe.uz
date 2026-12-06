@@ -24,8 +24,8 @@ export function PopularDishesSection({
   const categoryLabel =
     selectedCategory === 'all'
       ? showAllMenu
-        ? 'Barcha taomlar'
-        : 'Ommabop taomlar'
+        ? 'Oson Qafe barcha taomlari'
+        : 'Oson Qafe xitlari'
       : `${activeCat?.name ?? selectedCategory} menyusi`;
 
   return (

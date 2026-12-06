@@ -23,7 +23,7 @@ export function PromoBanner({ onOrderPromo }: PromoBannerProps) {
                 <span className="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center">
                   <Flame className="w-3 h-3 text-white fill-white" />
                 </span>
-                <span>Cheklangan taklif</span>
+                <span>Oson Qafe maxsus taklifi</span>
               </div>
 
               <h2 className="mt-2.5 text-[34px] sm:text-[42px] lg:text-[46px] font-extrabold text-white leading-[1.08] tracking-tight">

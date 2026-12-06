@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { vebApi } from '../services/api';
 
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [subscribers, setSubscribers] = useLocalStorage<string[]>(
-    'yummy_newsletter_subscribers',
+    'oson_qafe_newsletter_subscribers',
     []
   );
   const [status, setStatus] = useState<{
@@ -36,6 +37,7 @@ export function NewsletterSection() {
     }
 
     setSubscribers([...subscribers, trimmed]);
+    void vebApi.subscribeNewsletter(trimmed).catch(() => {});
     setStatus({
       type: 'success',
       message: 'Obuna muvaffaqiyatli yakunlandi! Yangiliklarni kuting.',
@@ -56,7 +58,7 @@ export function NewsletterSection() {
               className="w-28 sm:w-32 h-20 object-contain rounded-xl mix-blend-multiply shrink-0"
             />
             <h2 className="text-[16px] sm:text-[18px] font-bold text-[#171717] leading-snug max-w-[290px] text-left">
-              Eng so‘nggi chegirma va takliflardan xabardor bo‘ling
+              Oson Qafe chegirmalari va yangi taomlaridan xabardor bo‘ling
             </h2>
           </div>
 

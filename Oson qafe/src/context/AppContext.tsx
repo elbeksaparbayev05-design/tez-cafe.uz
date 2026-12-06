@@ -26,7 +26,13 @@ import type {
   UserProfile,
 } from '../types';
 import { calculateCartPricing, formatCurrentTime, generateOrderId } from '../utils/format';
-import { clearAppStorage, loadFromStorage, saveToStorage } from '../utils/storage';
+import { loadFromStorage, saveToStorage } from '../utils/storage';
+import {
+  type AuthUser,
+  getStoredCustomerToken,
+  osonQafeApi,
+  setStoredCustomerToken,
+} from '../services/api';
 
 interface NavigateParams {
   dishId?: string;
@@ -88,6 +94,11 @@ interface AppContextValue {
   isLoggedOut: boolean;
   logout: () => void;
   signBackIn: () => void;
+  authModalOpen: boolean;
+  openAuthModal: () => void;
+  closeAuthModal: () => void;
+  completeCustomerAuth: (user: AuthUser, token: string, toastMsg: string) => void;
+  redirectAdminToPanel: (adminToken: string) => void;
 
   // Toasts
   toasts: ToastMessage[];
@@ -125,7 +136,7 @@ const INITIAL_CART: CartItem[] = [
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [routeHistory, setRouteHistory] = useState<PageRoute[]>(['home']);
   const [selectedDishId, setSelectedDishId] = useState<string>('dish-cheese-burger');
-  const [selectedOrderId, setSelectedOrderId] = useState<string>('#FLV12345678');
+  const [selectedOrderId, setSelectedOrderId] = useState<string>('#OQ12345678');
   const [searchInitialQuery, setSearchInitialQuery] = useState<string>('');
 
   const [cart, setCart] = useState<CartItem[]>(() => loadFromStorage('cart', INITIAL_CART));
@@ -156,11 +167,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<string>(() =>
     loadFromStorage('selectedPaymentMethodId', DEFAULT_PAYMENT_METHODS[0].id),
   );
-  const [settings, setSettings] = useState<AppSettings>(() => loadFromStorage('settings', DEFAULT_SETTINGS));
+  const [settings, setSettings] = useState<AppSettings>(() => ({
+    ...DEFAULT_SETTINGS,
+    ...loadFromStorage('settings', DEFAULT_SETTINGS),
+  }));
   const [notifications, setNotifications] = useState<AppNotification[]>(() =>
     loadFromStorage('notifications', DEFAULT_NOTIFICATIONS),
   );
   const [isLoggedOut, setIsLoggedOut] = useState<boolean>(false);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const route = routeHistory[routeHistory.length - 1] ?? 'home';
@@ -179,9 +194,73 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     const isDark = settings.theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#080A0C' : '#FFFFFF');
+    }
   }, [settings.theme]);
   useEffect(() => saveToStorage('notifications', notifications), [notifications]);
+
+  // Check #authToken= or stored customer token on startup
+  useEffect(() => {
+    let active = true;
+    const hash = window.location.hash;
+    let token = getStoredCustomerToken();
+    const cameFromRedirect = hash.includes('authToken=');
+    if (cameFromRedirect) {
+      const parsed = new URLSearchParams(hash.slice(1)).get('authToken');
+      if (parsed) {
+        token = parsed;
+        setStoredCustomerToken(parsed);
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+    if (!token) return;
+    osonQafeApi
+      .getMe(token)
+      .then((res) => {
+        if (!active) return;
+        if (res.user.role === 'customer') {
+          setProfile((prev) => ({
+            ...prev,
+            name: res.user.name,
+            email: res.user.email,
+            phone: res.user.phone || prev.phone,
+          }));
+          setIsLoggedOut(false);
+          if (cameFromRedirect) {
+            navigate('home');
+            showToast(`Xush kelibsiz, ${res.user.name}!`);
+          }
+        }
+      })
+      .catch(() => {
+        setStoredCustomerToken(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Sync live orders with shared OsonQafeBackend
+  useEffect(() => {
+    let active = true;
+    const syncOrders = async () => {
+      try {
+        const remoteOrders = await osonQafeApi.getOrders();
+        if (!active || remoteOrders.length === 0) return;
+        setOrders(remoteOrders);
+      } catch {
+        // Offline fallback uses localStorage
+      }
+    };
+    void syncOrders();
+    const timer = window.setInterval(syncOrders, 4000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, []);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -340,12 +419,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const advanceOrderStatus = useCallback((orderId: string) => {
     const sequence: OrderStatus[] = ['confirmed', 'preparing', 'on_the_way', 'delivered'];
+    let updatedNextStatus: OrderStatus | null = null;
     setOrders((prev) =>
       prev.map((order) => {
         if (order.id !== orderId) return order;
         const idx = sequence.indexOf(order.status);
         if (idx === -1 || idx >= sequence.length - 1) return order;
         const nextStatus = sequence[idx + 1];
+        updatedNextStatus = nextStatus;
         const nextTimeline = order.timeline.map((step) => {
           if (step.status === nextStatus) {
             return { ...step, completed: true, time: formatCurrentTime() };
@@ -359,6 +440,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         };
       }),
     );
+    if (updatedNextStatus) {
+      void osonQafeApi.updateOrderStatus(orderId, updatedNextStatus).catch(() => {});
+    }
   }, []);
 
   const placeOrder = useCallback(
@@ -387,7 +471,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           name: 'John Doe',
           rating: 4.9,
           phone: '+1 (555) 891-3342',
-          vehicle: 'E-Skuter • FLV-408',
+          vehicle: 'E-Skuter • OQ-408',
           avatar:
             'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
         },
@@ -400,6 +484,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
 
       setOrders((prev) => [newOrder, ...prev]);
+      void osonQafeApi.createOrder(newOrder, profile).catch(() => {});
       setLastConfirmedOrderId(newOrder.id);
       setSelectedOrderId(newOrder.id);
       setNotifications((prev) => [
@@ -417,7 +502,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActivePromo(null);
       return newOrder;
     },
-    [cart, addresses, paymentMethods, pricing, activePromo, orderNote, clearCart],
+    [cart, addresses, paymentMethods, pricing, activePromo, orderNote, clearCart, profile],
   );
 
   // Automatic simulated progression for the latest confirmed/preparing order
@@ -449,7 +534,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const updateProfile = useCallback(
     (updates: Partial<UserProfile>) => {
-      setProfile((prev) => ({ ...prev, ...updates }));
+      setProfile((prev) => {
+        const next = { ...prev, ...updates };
+        void osonQafeApi.syncProfile(next).catch(() => {});
+        return next;
+      });
       showToast('Profil yangilandi');
     },
     [showToast],
@@ -507,21 +596,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const logout = useCallback(() => {
+    void osonQafeApi.logout().catch(() => {});
+    setStoredCustomerToken(null);
     setIsLoggedOut(true);
-    showToast('Flavoro hisobidan chiqildi', 'Istalgan vaqt qayta kirishingiz mumkin', 'info');
+    showToast('Oson Qafe hisobidan chiqildi', 'Istalgan vaqt qayta kirishingiz mumkin', 'info');
   }, [showToast]);
 
   const signBackIn = useCallback(() => {
-    clearAppStorage();
-    setCart(INITIAL_CART);
-    setOrders(DEFAULT_ORDERS);
-    setProfile(DEFAULT_PROFILE);
-    setAddresses(DEFAULT_ADDRESSES);
-    setPaymentMethods(DEFAULT_PAYMENT_METHODS);
-    setIsLoggedOut(false);
-    navigate('home');
-    showToast(`Xush kelibsiz, ${DEFAULT_PROFILE.name.split(' ')[0]}!`);
-  }, [navigate, showToast]);
+    setAuthModalOpen(true);
+  }, []);
+
+  const openAuthModal = useCallback(() => setAuthModalOpen(true), []);
+  const closeAuthModal = useCallback(() => setAuthModalOpen(false), []);
+
+  const completeCustomerAuth = useCallback(
+    (user: AuthUser, token: string, toastMsg: string) => {
+      setStoredCustomerToken(token);
+      setProfile((prev) => ({
+        ...prev,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || prev.phone,
+      }));
+      setIsLoggedOut(false);
+      setAuthModalOpen(false);
+      navigate('home');
+      showToast(toastMsg);
+    },
+    [navigate, showToast],
+  );
+
+  const redirectAdminToPanel = useCallback(
+    (adminToken: string) => {
+      const adminBase = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5179';
+      setAuthModalOpen(false);
+      showToast('Admin panelga yo‘naltirilmoqda...');
+      window.location.href = `${adminBase}/#authToken=${encodeURIComponent(adminToken)}`;
+    },
+    [showToast],
+  );
 
   const value: AppContextValue = {
     route,
@@ -569,6 +682,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     isLoggedOut,
     logout,
     signBackIn,
+    authModalOpen,
+    openAuthModal,
+    closeAuthModal,
+    completeCustomerAuth,
+    redirectAdminToPanel,
     toasts,
     showToast,
     dismissToast,

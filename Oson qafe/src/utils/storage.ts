@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'flavoro_light_uz_v1_';
+const STORAGE_PREFIX = 'oson_qafe_uz_v1_';
 
 export function loadFromStorage<T>(key: string, fallback: T): T {
   try {

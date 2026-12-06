@@ -27,7 +27,7 @@ export const DishCard: React.FC<DishCardProps> = ({ dish, layout = 'grid' }) => 
       <motion.div
         whileHover={{ y: -2 }}
         onClick={openFoodDetails}
-        className="group flex items-center gap-3.5 rounded-2xl bg-white border border-[#EAECEF] hover:border-[#FFC107] p-3 shadow-xs hover:shadow-md transition-all cursor-pointer"
+        className="group flex items-center gap-3.5 rounded-2xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/[0.06] hover:border-[#FFC107] p-3 shadow-xs hover:shadow-md transition-all cursor-pointer"
       >
         <FoodImage
           src={dish.image}
@@ -35,14 +35,14 @@ export const DishCard: React.FC<DishCardProps> = ({ dish, layout = 'grid' }) => 
           className="h-16 w-16 shrink-0 rounded-xl"
         />
         <div className="min-w-0 flex-1">
-          <h4 className="font-display text-sm font-bold text-[#111318] truncate group-hover:text-[#D97706] transition-colors">
+          <h4 className="font-display text-sm font-bold text-[#111318] dark:text-white truncate group-hover:text-[#D97706] dark:group-hover:text-[#FFC107] transition-colors">
             {dish.name}
           </h4>
-          <p className="text-xs text-[#6B7280] truncate mt-0.5">
+          <p className="text-xs text-[#6B7280] dark:text-[#A0A5AD] truncate mt-0.5">
             {categoryLabel} • {dish.prepTime}
           </p>
           <div className="flex items-center gap-2 mt-1.5">
-            <span className="text-sm font-extrabold text-[#111318]">
+            <span className="text-sm font-extrabold text-[#111318] dark:text-white">
               {formatCurrency(dish.price)}
             </span>
             {dish.originalPrice && (
@@ -72,9 +72,9 @@ export const DishCard: React.FC<DishCardProps> = ({ dish, layout = 'grid' }) => 
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
       onClick={openFoodDetails}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-[#EAECEF] hover:border-[#FFC107]/80 p-3 shadow-[0_6px_22px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] transition-all cursor-pointer"
+      className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#171B20] border border-[#EAECEF] dark:border-white/[0.06] hover:border-[#FFC107]/80 p-3 shadow-[0_6px_22px_rgba(15,23,42,0.04)] dark:shadow-black/30 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] transition-all cursor-pointer"
     >
-      <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#F5F6F8]">
+      <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#F5F6F8] dark:bg-[#111418]">
         <FoodImage
           src={dish.image}
           alt={dish.name}
@@ -88,17 +88,17 @@ export const DishCard: React.FC<DishCardProps> = ({ dish, layout = 'grid' }) => 
             toggleFavoriteDish(dish.id);
           }}
           aria-label={isFav ? 'Sevimlilardan olish' : 'Sevimlilarga saqlash'}
-          className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-white/95 backdrop-blur-xs border border-[#EAECEF] flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+          className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-white/95 dark:bg-[#080A0C]/80 backdrop-blur-xs border border-[#EAECEF] dark:border-white/10 flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
         >
           <Heart
             size={15}
-            className={isFav ? 'fill-[#EF4444] text-[#EF4444]' : 'text-[#6B7280]'}
+            className={isFav ? 'fill-[#EF4444] text-[#EF4444]' : 'text-[#6B7280] dark:text-white'}
           />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col pt-3 px-1">
-        <h3 className="font-display text-[15px] font-bold text-[#111318] line-clamp-1 group-hover:text-[#D97706] transition-colors">
+        <h3 className="font-display text-[15px] font-bold text-[#111318] dark:text-white line-clamp-1 group-hover:text-[#D97706] dark:group-hover:text-[#FFC107] transition-colors">
           {dish.name}
         </h3>
 
@@ -108,7 +108,7 @@ export const DishCard: React.FC<DishCardProps> = ({ dish, layout = 'grid' }) => 
 
         <div className="mt-3.5 pt-2 flex items-center justify-between gap-2">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base font-display font-extrabold text-[#111318]">
+            <span className="text-base font-display font-extrabold text-[#111318] dark:text-white">
               {formatCurrency(dish.price)}
             </span>
             {dish.originalPrice && (
