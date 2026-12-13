@@ -1,0 +1,13 @@
+{
+  "name": "@oson-qafe/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "build": "node --check server.mjs",
+    "typecheck": "node --check server.mjs",
+    "lint": "node --check server.mjs"
+  }
+}

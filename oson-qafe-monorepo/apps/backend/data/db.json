@@ -1,0 +1,1141 @@
+{
+  "settings": {
+    "cafeName": "Oson Qafe",
+    "ownerEmail": "osonQafe@gmail.com",
+    "autoAccept": true,
+    "soundAlert": true,
+    "deliveryFee": 1.99,
+    "freeDeliveryOver": 25,
+    "stations": [
+      {
+        "id": "s1",
+        "name": "Salat va sovuq taomlar bo'limi",
+        "active": true,
+        "orders": 0
+      },
+      {
+        "id": "s2",
+        "name": "Issiq taomlar va lapsha grili",
+        "active": true,
+        "orders": 0
+      },
+      {
+        "id": "s3",
+        "name": "Yetkazib berish va qadoqlash bo'limi",
+        "active": true,
+        "orders": 0
+      }
+    ],
+    "stationLoad": 88
+  },
+  "dishes": [
+    {
+      "id": "dish-1797186330175",
+      "webId": "dish-1797186330175",
+      "name": "Mastava",
+      "category": "Drinks",
+      "price": 3,
+      "rating": 4.8,
+      "reviewCount": 1,
+      "prepTime": "20-40 daq",
+      "calories": "800 kkal",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubzXl7HOfjXqf_Pnb-f9u_0lSIKX0HZi3bWtw_JZVrA&s=10",
+      "webImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubzXl7HOfjXqf_Pnb-f9u_0lSIKX0HZi3bWtw_JZVrA&s=10",
+      "description": "Oson Qafe maxsus taomi.",
+      "ingredients": [
+        "Yangi masalliqlar",
+        "Maxsus sous"
+      ],
+      "extras": [],
+      "nutrition": {
+        "calories": 500,
+        "protein": "24g",
+        "carbs": "45g",
+        "fat": "20g"
+      },
+      "isPopular": true,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-cheese-burger",
+      "webId": "cheese-burger",
+      "name": "Chizburger",
+      "category": "Burger",
+      "price": 8.99,
+      "originalPrice": 10.99,
+      "rating": 4.8,
+      "reviewCount": 120,
+      "prepTime": "15-20 daq",
+      "calories": "620 kkal",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/cheese-burger.jpg",
+      "description": "Grilda pishirilgan sersuv mol goвЂshti kotleti, eritilgan chedder pishlogвЂi, yangi salat bargi, pomidor va maxsus uy sousi yumshoq briosha bulochkada.",
+      "ingredients": [
+        "Mol goвЂshti kotleti",
+        "Chedder pishlogвЂi",
+        "Briosha bulochka",
+        "Salat bargi",
+        "Pomidor",
+        "Uy sousi"
+      ],
+      "extras": [
+        {
+          "id": "ext-cheese",
+          "name": "QoвЂshimcha pishloq",
+          "price": 1
+        },
+        {
+          "id": "ext-bacon",
+          "name": "Dudlangan goвЂsht",
+          "price": 1.5
+        },
+        {
+          "id": "ext-patty",
+          "name": "QoвЂshimcha kotlet",
+          "price": 2
+        },
+        {
+          "id": "ext-fries-side",
+          "name": "Kartoshka fri",
+          "price": 2.49
+        }
+      ],
+      "nutrition": {
+        "calories": 620,
+        "protein": "34g",
+        "carbs": "42g",
+        "fat": "34g"
+      },
+      "isPopular": true,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-pepperoni-pizza",
+      "webId": "pepperoni-pizza",
+      "name": "Pepperoni Pitsa",
+      "category": "Pizza",
+      "price": 12.99,
+      "originalPrice": 14.99,
+      "rating": 4.7,
+      "reviewCount": 98,
+      "prepTime": "20-25 daq",
+      "calories": "820 kkal",
+      "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/pepperoni-pizza-clean.jpg",
+      "description": "OвЂtin pechida pishirilgan qarsildoq xamir, San Marzano pomidor sousi, choвЂziluvchan motsarella va qizartirilgan pepperoni boвЂlaklari.",
+      "ingredients": [
+        "Yupqa xamir",
+        "Pomidor sousi",
+        "Motsarella",
+        "Pepperoni",
+        "Yangi rayhon"
+      ],
+      "extras": [
+        {
+          "id": "ext-cheese",
+          "name": "QoвЂshimcha motsarella",
+          "price": 1.5
+        },
+        {
+          "id": "ext-jalapeno",
+          "name": "Xalapenyo",
+          "price": 0.75
+        }
+      ],
+      "nutrition": {
+        "calories": 820,
+        "protein": "36g",
+        "carbs": "84g",
+        "fat": "36g"
+      },
+      "isPopular": true,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-alfredo-pasta",
+      "webId": "creamy-alfredo-pasta",
+      "name": "Qaymoqli Alfredo pasta",
+      "category": "Pasta",
+      "price": 10.99,
+      "rating": 4.9,
+      "reviewCount": 132,
+      "prepTime": "18-22 daq",
+      "calories": "710 kkal",
+      "image": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/alfredo-pasta-clean.jpg",
+      "description": "Al dente pishirilgan pasta, Parmezan pishlogвЂi va qovurilgan sarimsoqli mayin qaymoqli sous, yangi maydalangan qora murch va koвЂkatlar bilan.",
+      "ingredients": [
+        "Pasta",
+        "Parmezan pishlogвЂi",
+        "Mayin qaymoq",
+        "Sarimsoq",
+        "Yangi koвЂkatlar"
+      ],
+      "extras": [
+        {
+          "id": "ext-chicken",
+          "name": "Gril tovuq",
+          "price": 2.5
+        }
+      ],
+      "nutrition": {
+        "calories": 710,
+        "protein": "26g",
+        "carbs": "74g",
+        "fat": "34g"
+      },
+      "isPopular": true,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-caesar-salad",
+      "webId": "chicken-caesar-salad",
+      "name": "Tovuqli Sezar salati",
+      "category": "Salad",
+      "price": 9.99,
+      "rating": 4.6,
+      "reviewCount": 76,
+      "prepTime": "12-15 daq",
+      "calories": "460 kkal",
+      "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/caesar-salad-clean.jpg",
+      "description": "Grilda pishirilgan tovuq filesi, qarsildoq romen salati barglari, sarimsoqli suxariklar, parmezan qirindisi va klassik Sezar sousi.",
+      "ingredients": [
+        "Gril tovuq",
+        "Romen salati",
+        "Suxariklar",
+        "Parmezan",
+        "Sezar sousi"
+      ],
+      "extras": [
+        {
+          "id": "ext-avocado",
+          "name": "Avokado",
+          "price": 1.5
+        }
+      ],
+      "nutrition": {
+        "calories": 460,
+        "protein": "34g",
+        "carbs": "22g",
+        "fat": "26g"
+      },
+      "isPopular": true,
+      "isRecommended": false,
+      "available": true
+    },
+    {
+      "id": "dish-margherita-pizza",
+      "webId": "margherita-pizza",
+      "name": "Margarita Pitsa",
+      "category": "Pizza",
+      "price": 11.49,
+      "rating": 4.8,
+      "reviewCount": 84,
+      "prepTime": "18-22 daq",
+      "calories": "740 kkal",
+      "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/margherita-pizza.jpg",
+      "description": "Klassik Neapolitan uslubidagi xamir, maydalangan italyan pomidorlari, yangi motsarella pishlogвЂi, xushboвЂy rayhon va zaytun moyi.",
+      "ingredients": [
+        "Neapolitan xamir",
+        "Motsarella",
+        "Pomidor",
+        "Rayhon",
+        "Zaytun moyi"
+      ],
+      "extras": [],
+      "nutrition": {
+        "calories": 740,
+        "protein": "29g",
+        "carbs": "82g",
+        "fat": "30g"
+      },
+      "isPopular": false,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-strawberry-cheesecake",
+      "webId": "strawberry-cheesecake",
+      "name": "Qulupnayli chizkeyk",
+      "category": "Desserts",
+      "price": 6.99,
+      "rating": 4.9,
+      "reviewCount": 64,
+      "prepTime": "10 daq",
+      "calories": "410 kkal",
+      "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/cat-dessert.jpg",
+      "description": "Mayin pishloqli asos va yangi qulupnay sousi bilan bezatilgan klassik chizkeyk.",
+      "ingredients": [
+        "Krem-pishloq",
+        "Qulupnay",
+        "Qarsildoq asos",
+        "Vanil"
+      ],
+      "extras": [],
+      "nutrition": {
+        "calories": 410,
+        "protein": "8g",
+        "carbs": "44g",
+        "fat": "22g"
+      },
+      "isPopular": false,
+      "isRecommended": true,
+      "available": true
+    },
+    {
+      "id": "dish-mint-lemonade",
+      "webId": "fresh-mint-lemonade",
+      "name": "Yalpizli limonad",
+      "category": "Drinks",
+      "price": 4.49,
+      "rating": 4.7,
+      "reviewCount": 53,
+      "prepTime": "5 daq",
+      "calories": "120 kkal",
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+      "webImage": "/images/cat-drink.jpg",
+      "description": "Yangi siqilgan limon sharbati, muzdek gazlangan suv va xushboвЂy yalpiz barglari.",
+      "ingredients": [
+        "Limon",
+        "Yalpiz",
+        "Muz",
+        "Shakar siropi"
+      ],
+      "extras": [],
+      "nutrition": {
+        "calories": 120,
+        "protein": "0g",
+        "carbs": "28g",
+        "fat": "0g"
+      },
+      "isPopular": false,
+      "isRecommended": false,
+      "available": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "#OQ33646063",
+      "dish": "Mastava",
+      "dishType": "stir-noodles",
+      "price": 4.99,
+      "date": "13 Dek 2026",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "Elbek Saparboyev",
+      "customerEmail": "elbeksaparboyev@osonqafe.uz",
+      "channel": "Onlayn",
+      "source": "Oson qafe",
+      "tableOrAddress": "123 Main Street, 4B-xonadon",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubzXl7HOfjXqf_Pnb-f9u_0lSIKX0HZi3bWtw_JZVrA&s=10",
+      "items": [
+        {
+          "cartItemId": "dish-1797186330175__",
+          "dishId": "dish-1797186330175",
+          "name": "Mastava",
+          "category": "Drinks",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubzXl7HOfjXqf_Pnb-f9u_0lSIKX0HZi3bWtw_JZVrA&s=10",
+          "basePrice": 3,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 3
+        }
+      ],
+      "subtotal": 3,
+      "deliveryFee": 1.99,
+      "discount": 0,
+      "total": 4.99,
+      "address": {
+        "id": "addr-1",
+        "label": "Uy",
+        "street": "123 Main Street, 4B-xonadon",
+        "cityZip": "Toshkent, 100001",
+        "instructions": "#4B qo‘ng‘iroqni bosing, javob bo‘lmasa eshik oldida qoldiring",
+        "isDefault": true
+      },
+      "paymentMethodTitle": "Naqd to‘lov",
+      "estimatedDelivery": "20-30 daq",
+      "createdAt": "Bugun • 23:26",
+      "courier": {
+        "name": "John Doe",
+        "rating": 4.9,
+        "phone": "+998 (90) 891-33-42",
+        "vehicle": "E-Skuter • OQ-408",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      },
+      "timeline": [
+        {
+          "status": "confirmed",
+          "label": "Buyurtma tasdiqlandi",
+          "time": "23:26",
+          "completed": true
+        },
+        {
+          "status": "preparing",
+          "label": "Taom tayyorlanmoqda",
+          "time": "23:26",
+          "completed": true
+        },
+        {
+          "status": "on_the_way",
+          "label": "Yo‘lda",
+          "time": "23:53",
+          "completed": true
+        },
+        {
+          "status": "delivered",
+          "label": "Yetkazib berildi",
+          "time": "23:53",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "#OQ57602480",
+      "dish": "Chizburger",
+      "dishType": "beef-bowl",
+      "price": 18.37,
+      "date": "13 Dek 2026",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "Elbek Saparboyev",
+      "customerEmail": "elbeksaparboyev@osonqafe.uz",
+      "channel": "Onlayn",
+      "source": "Oson qafe",
+      "tableOrAddress": "74 Bog‘ishamol ko‘chasi, 9A-xona",
+      "coverImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+      "items": [
+        {
+          "cartItemId": "dish-cheese-burger__",
+          "dishId": "dish-cheese-burger",
+          "name": "Chizburger",
+          "category": "Burger",
+          "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 8.99,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 8.99
+        },
+        {
+          "cartItemId": "dish-margherita-pizza__",
+          "dishId": "dish-margherita-pizza",
+          "name": "Margarita Pitsa",
+          "category": "Pizza",
+          "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 11.49,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 11.49
+        }
+      ],
+      "subtotal": 20.48,
+      "deliveryFee": 1.99,
+      "discount": 4.1,
+      "total": 18.37,
+      "promoCode": "OSON20",
+      "address": {
+        "id": "addr-3",
+        "label": "Dam olish uyi",
+        "street": "74 Bog‘ishamol ko‘chasi, 9A-xona",
+        "cityZip": "Toshkent, 100049",
+        "instructions": "Eshik kodi 4490#",
+        "isDefault": false
+      },
+      "paymentMethodTitle": "Naqd to‘lov",
+      "estimatedDelivery": "20-30 daq",
+      "createdAt": "Bugun • 23:19",
+      "courier": {
+        "name": "John Doe",
+        "rating": 4.9,
+        "phone": "+998 (90) 891-33-42",
+        "vehicle": "E-Skuter • OQ-408",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      },
+      "timeline": [
+        {
+          "status": "confirmed",
+          "label": "Buyurtma tasdiqlandi",
+          "time": "23:19",
+          "completed": true
+        },
+        {
+          "status": "preparing",
+          "label": "Taom tayyorlanmoqda",
+          "time": "23:23",
+          "completed": true
+        },
+        {
+          "status": "on_the_way",
+          "label": "Yo‘lda",
+          "time": "23:53",
+          "completed": true
+        },
+        {
+          "status": "delivered",
+          "label": "Yetkazib berildi",
+          "time": "23:53",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "#OQ91456947",
+      "dish": "Chizburger",
+      "dishType": "beef-bowl",
+      "price": 32.97,
+      "date": "06 Dek 2026",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "elbek",
+      "customerEmail": "oson@gmail.com",
+      "channel": "Onlayn",
+      "source": "Oson qafe",
+      "tableOrAddress": "123 Main Street, 4B-xonadon",
+      "coverImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+      "items": [
+        {
+          "cartItemId": "dish-cheese-burger__",
+          "dishId": "dish-cheese-burger",
+          "name": "Chizburger",
+          "category": "Burger",
+          "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 8.99,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 8.99
+        },
+        {
+          "cartItemId": "dish-pepperoni-pizza__",
+          "dishId": "dish-pepperoni-pizza",
+          "name": "Pepperoni Pitsa",
+          "category": "Pizza",
+          "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 12.99,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 12.99
+        },
+        {
+          "cartItemId": "dish-alfredo-pasta__",
+          "dishId": "dish-alfredo-pasta",
+          "name": "Qaymoqli Alfredo Pasta",
+          "category": "Pasta",
+          "image": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 10.99,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 10.99
+        }
+      ],
+      "subtotal": 32.97,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 32.97,
+      "address": {
+        "id": "addr-1",
+        "label": "Uy",
+        "street": "123 Main Street, 4B-xonadon",
+        "cityZip": "Toshkent, 100001",
+        "instructions": "#4B qo‘ng‘iroqni bosing, javob bo‘lmasa eshik oldida qoldiring",
+        "isDefault": true
+      },
+      "paymentMethodTitle": "Naqd to‘lov",
+      "estimatedDelivery": "20-30 daq",
+      "createdAt": "Bugun • 17:34",
+      "courier": {
+        "name": "John Doe",
+        "rating": 4.9,
+        "phone": "+1 (555) 891-3342",
+        "vehicle": "E-Skuter • OQ-408",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      },
+      "timeline": [
+        {
+          "status": "confirmed",
+          "label": "Buyurtma tasdiqlandi",
+          "time": "17:34",
+          "completed": true
+        },
+        {
+          "status": "preparing",
+          "label": "Taom tayyorlanmoqda",
+          "time": "17:34",
+          "completed": true
+        },
+        {
+          "status": "on_the_way",
+          "label": "Yo‘lda",
+          "time": "23:53",
+          "completed": true
+        },
+        {
+          "status": "delivered",
+          "label": "Yetkazib berildi",
+          "time": "23:53",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "#OQ12345678",
+      "dish": "Tovuqli salat",
+      "dishType": "chicken-salad",
+      "price": 12.7,
+      "date": "06 Avg 2024",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "Malika Karimova",
+      "customerEmail": "malika.k@mail.uz",
+      "channel": "Onlayn",
+      "source": "Oson qafe",
+      "tableOrAddress": "Chilonzor 12, 44-xonadon",
+      "coverImage": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=900&q=80",
+      "items": [
+        {
+          "cartItemId": "dish-caesar-salad__",
+          "dishId": "dish-caesar-salad",
+          "name": "Tovuqli Sezar salati",
+          "category": "Salad",
+          "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=900&q=80",
+          "basePrice": 9.99,
+          "selectedExtras": [],
+          "quantity": 1,
+          "unitTotal": 12.7
+        }
+      ],
+      "subtotal": 12.7,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 12.7,
+      "paymentMethodTitle": "Payme / Karta",
+      "estimatedDelivery": "20-30 daq",
+      "createdAt": "Bugun вЂў 15:42",
+      "address": {
+        "id": "addr-1",
+        "label": "Uy",
+        "street": "Chilonzor 12, 44-xonadon",
+        "cityZip": "Toshkent"
+      },
+      "courier": {
+        "name": "John Doe",
+        "rating": 4.9,
+        "phone": "+998 (90) 891-33-42",
+        "vehicle": "E-Skuter вЂў OQ-408",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      },
+      "timeline": [
+        {
+          "status": "confirmed",
+          "label": "Buyurtma tasdiqlandi",
+          "time": "15:42",
+          "completed": true
+        },
+        {
+          "status": "preparing",
+          "label": "Taom tayyorlanmoqda",
+          "time": "15:45",
+          "completed": true
+        },
+        {
+          "status": "on_the_way",
+          "label": "YoвЂlda",
+          "time": "23:23",
+          "completed": true
+        },
+        {
+          "status": "delivered",
+          "label": "Yetkazib berildi",
+          "time": "23:23",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "ORD-2402",
+      "dish": "Sezar lapsha",
+      "dishType": "caesar-noodles",
+      "price": 12.7,
+      "date": "06 Avg 2024",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "Jasur Alimov",
+      "customerEmail": "jasur.alimov@gmail.com",
+      "channel": "Zalda",
+      "source": "OsonQafeAdmin",
+      "tableOrAddress": "Stol #07",
+      "coverImage": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
+      "items": [],
+      "subtotal": 12.7,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 12.7,
+      "paymentMethodTitle": "Naqd",
+      "estimatedDelivery": "Zalda",
+      "createdAt": "Bugun вЂў 14:18"
+    },
+    {
+      "id": "ORD-2403",
+      "dish": "Qovurilgan lapsha",
+      "dishType": "stir-noodles",
+      "price": 14.7,
+      "date": "06 Avg 2024",
+      "adminStatus": "Bajarildi",
+      "status": "delivered",
+      "customer": "Dilnoza Saidova",
+      "customerEmail": "dilnoza.s@inbox.uz",
+      "channel": "Onlayn",
+      "source": "OsonQafeVeb",
+      "tableOrAddress": "Yunusobod 4, 19-uy",
+      "coverImage": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
+      "items": [],
+      "subtotal": 14.7,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 14.7,
+      "paymentMethodTitle": "Click",
+      "estimatedDelivery": "25 daq",
+      "createdAt": "Bugun вЂў 13:05"
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUST-109",
+      "name": "Elbek Saparboyev",
+      "email": "elbeksaparboyev@osonqafe.uz",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "channel": "Onlayn",
+      "visits": 3,
+      "totalSpent": 23.36,
+      "favoriteDish": "Mastava",
+      "lastOrder": "13 Dek 2026"
+    },
+    {
+      "id": "CUST-108",
+      "name": "elbeksaparbayev",
+      "email": "elbek@gmail.com",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "channel": "Onlayn",
+      "visits": 1,
+      "totalSpent": 0,
+      "favoriteDish": "Chizburger",
+      "lastOrder": "09 Dek 2026"
+    },
+    {
+      "id": "CUST-107",
+      "name": "elbek",
+      "email": "oson@gmail.com",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "channel": "Onlayn",
+      "visits": 2,
+      "totalSpent": 32.97,
+      "favoriteDish": "Chizburger",
+      "lastOrder": "06 Dek 2026"
+    },
+    {
+      "id": "CUST-106",
+      "name": "sdvsdvcds",
+      "email": "tadibia97@gmail.com",
+      "address": "cdscdsc",
+      "channel": "Onlayn",
+      "visits": 1,
+      "totalSpent": 0,
+      "favoriteDish": "Chizburger",
+      "lastOrder": "06 Dek 2026"
+    },
+    {
+      "id": "CUST-101",
+      "name": "Malika Karimova",
+      "email": "malika.k@mail.uz",
+      "address": "Chilonzor 12, 44-xonadon",
+      "channel": "Onlayn",
+      "visits": 28,
+      "totalSpent": 412.5,
+      "favoriteDish": "Tovuqli salat",
+      "lastOrder": "06 Avg 2024"
+    },
+    {
+      "id": "CUST-102",
+      "name": "Jasur Alimov",
+      "email": "jasur.alimov@gmail.com",
+      "address": "Stol #07",
+      "channel": "Zalda",
+      "visits": 42,
+      "totalSpent": 685.2,
+      "favoriteDish": "Sezar lapsha",
+      "lastOrder": "06 Avg 2024"
+    },
+    {
+      "id": "CUST-103",
+      "name": "Dilnoza Saidova",
+      "email": "dilnoza.s@inbox.uz",
+      "address": "Yunusobod 4, 19-uy",
+      "channel": "Onlayn",
+      "visits": 19,
+      "totalSpent": 289.4,
+      "favoriteDish": "Qovurilgan lapsha",
+      "lastOrder": "06 Avg 2024"
+    },
+    {
+      "id": "CUST-104",
+      "name": "Azizbek Tursunov",
+      "email": "azizbek.t@gmail.com",
+      "address": "Stol #03",
+      "channel": "Zalda",
+      "visits": 31,
+      "totalSpent": 520,
+      "favoriteDish": "Teriyaki go'shtli boul",
+      "lastOrder": "06 Avg 2024"
+    },
+    {
+      "id": "CUST-105",
+      "name": "Nigora Rahimova",
+      "email": "nigora.r@yandex.com",
+      "address": "Mirzo Ulug'bek 88",
+      "channel": "Onlayn",
+      "visits": 15,
+      "totalSpent": 247.8,
+      "favoriteDish": "Losos poke boul",
+      "lastOrder": "05 Avg 2024"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1797186404795",
+      "sender": "Elbek Saparboyev",
+      "role": "Oson qafe • Onlayn",
+      "avatarBg": "#FFF5D6",
+      "initials": "ES",
+      "subject": "Yangi buyurtma #OQ33646063",
+      "preview": "Mastava ($4.99) — 123 Main Street, 4B-xonadon",
+      "time": "Hozirgina",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Oson qafe orqali yangi buyurtma: Mastava ($4.99). Manzil/Stol: 123 Main Street, 4B-xonadon",
+          "time": "23:26"
+        }
+      ]
+    },
+    {
+      "id": "msg-1797185989789",
+      "sender": "Elbek Saparboyev",
+      "role": "Oson qafe • Onlayn",
+      "avatarBg": "#FFF5D6",
+      "initials": "ES",
+      "subject": "Yangi buyurtma #OQ57602480",
+      "preview": "tugadi",
+      "time": "Hozirgina",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Oson qafe orqali yangi buyurtma: Chizburger ($18.37). Manzil/Stol: 74 Bog‘ishamol ko‘chasi, 9A-xona",
+          "time": "23:19"
+        },
+        {
+          "from": "me",
+          "text": "tugadi",
+          "time": "23:23"
+        }
+      ]
+    },
+    {
+      "id": "msg-1796560459547",
+      "sender": "elbek",
+      "role": "Oson qafe • Onlayn",
+      "avatarBg": "#FFF5D6",
+      "initials": "E",
+      "subject": "Yangi buyurtma #OQ91456947",
+      "preview": "Chizburger ($32.97) — 123 Main Street, 4B-xonadon",
+      "time": "Hozirgina",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Oson qafe orqali yangi buyurtma: Chizburger ($32.97). Manzil/Stol: 123 Main Street, 4B-xonadon",
+          "time": "17:34"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "sender": "Oshpaz Rustam",
+      "role": "Bosh oshxona bo'limi",
+      "avatarBg": "#FFF5D6",
+      "initials": "OR",
+      "subject": "Tovuqli salat partiyasi #4",
+      "preview": "Kechki smena uchun avokado sousi kam qoldi.",
+      "time": "2 daq oldin",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Salom JD, avokado sousidan faqat 12 porsiya qoldi.",
+          "time": "15:40"
+        },
+        {
+          "from": "them",
+          "text": "18:00 gacha yana yangi partiya tayyorlaylikmi?",
+          "time": "15:42"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "sender": "Malika Karimova",
+      "role": "VIP Onlayn mijoz",
+      "avatarBg": "#EBF5FF",
+      "initials": "MK",
+      "subject": "Buyurtma #OQ12345678 izohi",
+      "preview": "Iltimos, kunjut sousini alohida idishda solib bering!",
+      "time": "18 daq oldin",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Assalomu alaykum! Tovuqli salatimning sousini alohida solib bera olasizmi?",
+          "time": "15:24"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "sender": "OsonPay To'lovlar",
+      "role": "Hisob-kitob xabarnomasi",
+      "avatarBg": "#EBF8F1",
+      "initials": "OP",
+      "subject": "Kunlik to'lov o'tkazildi",
+      "preview": "#8841-partiya ($4,820.50) hisob raqamingizga tushdi.",
+      "time": "1 soat oldin",
+      "unread": false,
+      "messages": [
+        {
+          "from": "them",
+          "text": "Kunlik hisob-kitob #8841 ($4,820.50) muvaffaqiyatli o'tkazildi.",
+          "time": "14:10"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep-july-2024",
+      "title": "Iyul hisoboti",
+      "year": "2024",
+      "totalRevenue": "$277,000",
+      "ordersCount": 11000,
+      "createdAt": "01 Avg 2024"
+    },
+    {
+      "id": "rep-june-2024",
+      "title": "Iyun hisoboti",
+      "year": "2024",
+      "totalRevenue": "$254,300",
+      "ordersCount": 10240,
+      "createdAt": "01 Iyl 2024"
+    },
+    {
+      "id": "rep-may-2024",
+      "title": "May hisoboti",
+      "year": "2024",
+      "totalRevenue": "$231,800",
+      "ordersCount": 9650,
+      "createdAt": "01 Iyn 2024"
+    }
+  ],
+  "subscribers": [],
+  "users": [
+    {
+      "id": "usr-admin-1",
+      "username": "admin",
+      "name": "Mr JD",
+      "email": "admin@osonqafe.uz",
+      "phone": "+998901112233",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "role": "admin",
+      "passwordHash": "1dc820cbfdf6667e57290129db3c360d:e7ecfdee60bc6442dbd2066c4c28a3bd7f5ce5e41e9362c8645213a9e44aaae4f9dfadb146a7bbef1d28958fa048aed99242a5386e439f145ff1e9806cb1b8f8",
+      "createdAt": "2026-01-01"
+    },
+    {
+      "id": "usr-cust-1",
+      "username": "olivia",
+      "name": "Olivia Wilson",
+      "email": "olivia@osonqafe.uz",
+      "phone": "+998901234567",
+      "address": "Amir Temur ko'chasi 108, 4-xonadon, Toshkent",
+      "role": "customer",
+      "passwordHash": "0849f1df46750d551b1068ff6a9fb299:6cdd2e68789d6ae5c74c9242ea7579975f216fa258a476cf1cb04935267a150f0632368202fe7abb8fe9da0559454938dcc8c8da4834092b3b90329a117d0a8c",
+      "createdAt": "2026-02-01"
+    },
+    {
+      "id": "usr-1796559626850",
+      "username": "oson",
+      "name": "elbek",
+      "email": "oson@gmail.com",
+      "phone": "+998906492423",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "role": "customer",
+      "passwordHash": "db7b73ffddccf2c5693421d085fdb561:4053a05bb274657bc114c62c61505314c4081c08a443ccca1d8663bd07d7375ed0f2c4299b740f42b8be60b905ed5e9e1367b1177abec98290136ae27ebe0f57",
+      "createdAt": "06 Dek 2026"
+    },
+    {
+      "id": "usr-1796810818882",
+      "username": "elbek",
+      "name": "elbeksaparbayev",
+      "email": "elbek@gmail.com",
+      "phone": "+998605484295",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "role": "customer",
+      "passwordHash": "15bb2a1aee967beb1a1b7652ddd6fd13:c70b9025b4392dc19a5425a5e4e22ef3a7c75b69a8d36d20c963d4ec4e66d68e3e6d6604e62c0ba05cc14768578e17f2fa09e398e7288fef12ad6336765ebd31",
+      "createdAt": "09 Dek 2026"
+    },
+    {
+      "id": "usr-1796988231218",
+      "username": "elbeksaparboyev",
+      "name": "Elbek Saparboyev",
+      "email": "elbeksaparboyev@osonqafe.uz",
+      "phone": "+9986058754",
+      "address": "Amir Temur ko'chasi 108, Toshkent",
+      "role": "customer",
+      "passwordHash": "8ac6fdd626baccb0e91f96cbc2fd5477:9ed64f522b689fc791032bec434c993305f6ea65448981defd7ed502fe3792d3a302b8e56d17be559ec8c32fe742e8140278790b50008937afa304a5c6d0e484",
+      "createdAt": "11 Dek 2026"
+    }
+  ],
+  "sessions": [
+    {
+      "jti": "939a8a0f-78e7-4a9a-900f-5efc8d92281c",
+      "userId": "usr-1796559626850",
+      "role": "customer",
+      "expiresAt": 1797243612495
+    },
+    {
+      "jti": "7f849492-22cf-48a1-bb1d-c71b7c0c8a7d",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797243662152
+    },
+    {
+      "jti": "8d075a92-37c3-4817-966d-1004890aae6b",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797243722636
+    },
+    {
+      "jti": "4baa877c-b2f3-407c-b8bc-aba5c75f04bb",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797243824811
+    },
+    {
+      "jti": "93434551-026e-4fdb-8f35-43b367b44871",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797243923437
+    },
+    {
+      "jti": "9fd7be01-1a64-4b4b-905e-dd7a02ed23e6",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797243939776
+    },
+    {
+      "jti": "0dbcc616-95fe-4429-94b5-614a7d8b18d4",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797244019519
+    },
+    {
+      "jti": "6be8bdd8-cf5b-4af3-8f14-015e12d3c416",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797415183876
+    },
+    {
+      "jti": "73dc3972-0f3b-4fec-bc35-1f20a7d6c89f",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797592826446
+    },
+    {
+      "jti": "ea7cbb95-d413-4853-ac40-8f57edc7a0eb",
+      "userId": "usr-1796988231218",
+      "role": "customer",
+      "expiresAt": 1797593031591
+    },
+    {
+      "jti": "292f0919-13ba-4879-8b18-953b04f6daa3",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797593057661
+    },
+    {
+      "jti": "cf4eb7ca-92a9-4762-9d99-75afd11a6851",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797596813920
+    },
+    {
+      "jti": "5e800a50-d881-419c-aee1-d155e037afc9",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797596814193
+    },
+    {
+      "jti": "73f841b5-8ecd-44d0-8403-85cd45b77e53",
+      "userId": "usr-cust-1",
+      "role": "customer",
+      "expiresAt": 1797596814454
+    },
+    {
+      "jti": "5ccda397-cff4-4066-b2dd-c9030730f280",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797596872635
+    },
+    {
+      "jti": "912eae0f-7543-4ffc-83e2-b6b942e85075",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797596919580
+    },
+    {
+      "jti": "57679e89-25df-404a-be7b-5b7717a478c8",
+      "userId": "usr-cust-1",
+      "role": "customer",
+      "expiresAt": 1797596919886
+    },
+    {
+      "jti": "2c01ecf7-88ce-4f40-9f74-1a4e1880fccb",
+      "userId": "usr-cust-1",
+      "role": "customer",
+      "expiresAt": 1797596961134
+    },
+    {
+      "jti": "29061c2b-c375-44da-9afe-d9a61c1fd1ce",
+      "userId": "usr-1796988231218",
+      "role": "customer",
+      "expiresAt": 1797790636034
+    },
+    {
+      "jti": "bb9a7492-c6f6-4b7c-ba85-635fa7f5ea4c",
+      "userId": "usr-1796988231218",
+      "role": "customer",
+      "expiresAt": 1797790775663
+    },
+    {
+      "jti": "42db1596-1da2-4525-ab16-9bc02941a96a",
+      "userId": "usr-admin-1",
+      "role": "admin",
+      "expiresAt": 1797791902381
+    }
+  ],
+  "resetCodes": []
+}

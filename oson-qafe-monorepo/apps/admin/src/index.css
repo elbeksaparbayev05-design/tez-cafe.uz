@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    background-color: #F7F7F8;
+    color: #111111;
+  }
+
+  html.dark {
+    background-color: #080A0C;
+    color: #FFFFFF;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F7F7F8;
+    color: #111111;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #080A0C;
+    color: #FFFFFF;
+  }
+}
+
+.font-accent-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.hatched-bar {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    #FBBF06,
+    #FBBF06 4.5px,
+    #FFD23F 4.5px,
+    #FFD23F 7px
+  );
+}
+
+/* Dark theme harmonization for admin cards & inputs */
+html.dark {
+  color-scheme: dark;
+}
+
+:where(html.dark) .bg-white {
+  background-color: #171B20;
+}
+
+:where(html.dark) .focus\:bg-white:focus {
+  background-color: #111418;
+}
+
+:where(html.dark) .bg-\[\#F7F7F8\],
+:where(html.dark) .bg-\[\#FAFAFB\],
+:where(html.dark) .bg-\[\#F3F3F6\],
+:where(html.dark) .bg-\[\#F2F2F5\],
+:where(html.dark) .bg-\[\#F1F1F4\],
+:where(html.dark) .bg-\[\#F4F4F7\] {
+  background-color: #111418;
+}
+
+:where(html.dark) .border-\[\#EAEAEF\],
+:where(html.dark) .border-\[\#EFEFF3\],
+:where(html.dark) .border-\[\#F0F0F4\],
+:where(html.dark) .border-\[\#F1F1F4\],
+:where(html.dark) .border-\[\#F4F4F7\],
+:where(html.dark) .border-\[\#E8E8EE\] {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:where(html.dark) .border-\[\#D8D8E0\],
+:where(html.dark) .border-\[\#D2D2DC\],
+:where(html.dark) .hover\:border-\[\#D8D8E0\]:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+:where(html.dark) .divide-\[\#F4F4F7\] > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+:where(html.dark) .text-\[\#111111\] {
+  color: #FFFFFF;
+}
+
+:where(html.dark) .bg-\[\#FBBF06\].text-\[\#111111\],
+:where(html.dark) .bg-\[\#FBBF06\] .text-\[\#111111\] {
+  color: #111111;
+}
+
+:where(html.dark) .text-\[\#55555D\],
+:where(html.dark) .text-\[\#686870\],
+:where(html.dark) .text-\[\#75757D\],
+:where(html.dark) .text-\[\#8E8E96\] {
+  color: #A0A5AD;
+}
+
+:where(html.dark) .hover\:bg-\[\#F7F7F8\]:hover,
+:where(html.dark) .hover\:bg-\[\#FAFAFB\]:hover,
+:where(html.dark) .hover\:bg-\[\#F3F3F6\]:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DFDFE4;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #232830;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4C4CC;
+}
